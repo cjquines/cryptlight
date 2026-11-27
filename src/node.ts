@@ -4,7 +4,7 @@ import { type Plan, Wordset } from "./wordset.js";
 
 export type NodeId = string;
 
-type UnaryOp =
+export type UnaryOp =
   | "anagram"
   | "behead"
   | "centers"
@@ -20,7 +20,7 @@ type UnaryOp =
   | "suffix"
   | "wordlike";
 
-type BinaryOp =
+export type BinaryOp =
   "concat" | "delete" | "deleteAll" | "insert" | "intersect" | "overlap";
 
 type NodeBase = {
