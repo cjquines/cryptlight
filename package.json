@@ -39,6 +39,7 @@
   ],
   "scripts": {
     "build:abbreviations": "tsx scripts/build-abbreviations.ts",
+    "build:dsl": "lezer-generator src/dsl/dsl.grammar --typeScript --output src/dsl/parser.ts",
     "build:indicators": "tsx scripts/build-indicators.ts",
     "build:tsc": "tsc --build tsconfig.build.json",
     "format": "prettier --write .",
@@ -49,6 +50,7 @@
     "typecheck": "tsc --build tsconfig.json"
   },
   "dependencies": {
+    "@lezer/lr": "^1.4.13",
     "compromise": "^14.20.0",
     "cromulence": "^0.6.3",
     "regjsgen": "^0.8.0",
@@ -56,6 +58,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lezer/generator": "^1.8.1",
     "@types/node": "^26.6.6",
     "@vitest/eslint-plugin": "^1.6.28",
     "csv-parse": "^7.0.3",

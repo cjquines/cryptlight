@@ -1,0 +1,64 @@
+@top Program { expression }
+
+@skip { space }
+
+@precedence {
+  postfix,
+  prefix @right,
+  concat @left,
+  intersect @left
+}
+
+expression {
+  Word |
+  Any |
+  Parenthesized |
+  Postfix |
+  Call |
+  Index |
+  Prefix |
+  SigilPrefix |
+  Concat |
+  Intersect
+}
+
+// TODO: is it bad if adjacent words become a single phrase?
+// because otherwise, why do we have quotes...
+Word { identifier+ | quoted }
+
+Parenthesized { "(" expression ")" }
+
+// TODO: is the asymmetry between lookup being a sigil,
+// and literal being distinguished via all-caps, okay?
+Postfix { expression !postfix (Anagram | Reverse | Lookup) }
+Anagram { "*" }
+Reverse { "<" }
+Lookup { "?" }
+
+Call { expression !postfix "." OpName ArgList? }
+OpName { identifier }
+ArgList { "(" (Argument ("," Argument)*)? ")" }
+Argument { expression | Number }
+
+Index { expression !postfix "[" Number "]" }
+
+Prefix { OpName ":" !prefix expression }
+
+SigilPrefix { (Anagram | Reverse) !prefix expression }
+
+Concat { expression !concat "+" expression }
+
+Intersect { expression !intersect "=" expression }
+
+@tokens {
+  space { @whitespace+ }
+  letter { $[a-zA-ZÀ-ɏ] }
+  identifier { letter (letter | $['’\-])* }
+  quoted { '"' !["]+ '"' }
+  Number { "-"? $[0-9]+ }
+  // `_` or `_(??A???)`: one token, so `?` inside isn't the lookup sigil.
+  Any { "_" ("(" ![)]* ")")? }
+  "." "(" ")" "[" "]" ":" "+" "=" "*" "<" "?" ","
+}
+
+@detectDelim
