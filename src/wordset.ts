@@ -17,6 +17,22 @@ export type DerivationData = {
   parents: DerivationData[];
 };
 
+/**
+ * The words each node in `derivation` produced, keyed by node id: the first,
+ * if it produced several.
+ */
+export function nodeValues(derivation: DerivationData): Map<string, string> {
+  const values = new Map<string, string>();
+  const visit = (d: DerivationData) => {
+    if (d.node !== null && !values.has(d.node)) {
+      values.set(d.node, d.words.join(" "));
+    }
+    d.parents.forEach(visit);
+  };
+  visit(derivation);
+  return values;
+}
+
 /** A string of "words" and how they were produced. */
 export class WordDerivation {
   private _words: string[] | undefined;

@@ -86,6 +86,16 @@ export type Node = NodeBase &
     | { op: "union"; children: Node[] }
   );
 
+/** Every node in the tree under `node`, `node` first. */
+export function* walk(node: Node): Generator<Node> {
+  yield node;
+  if ("children" in node) {
+    for (const child of node.children) {
+      yield* walk(child);
+    }
+  }
+}
+
 /**
  * Build a Wordnet from a node. flatMap nodes evaluate JS, so only build
  * trusted nodes.
