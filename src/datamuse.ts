@@ -338,6 +338,26 @@ export function* queryParts(
 
 const cache = new Map<string, Promise<DatamuseResult[]>>();
 
+/** FNV-1a, as hex. */
+function hash(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  }
+  return (h >>> 0).toString(16);
+}
+
+/**
+ * Names this page's origin, for a cache key; see `datamuse`. A hash, since
+ * Datamuse's firewall rejects queries with URLs like http://localhost:5173 in
+ * them. Undefined outside browsers, which don't send an Origin header.
+ */
+const originKey = (() => {
+  const origin = (globalThis as { location?: { origin: string } }).location
+    ?.origin;
+  return origin === undefined ? undefined : hash(origin);
+})();
+
 const RETRY_DELAYS_MS = [1000, 4000, 16000];
 
 /**
@@ -398,6 +418,11 @@ export async function datamuse(
     ...queryParts(params),
     // datamuse keys can appear in public-facing apps
     ["k", "dm_Hd8M1eo7zwVG1m8RJiLXE8tc0SJFhdZu"] as const,
+    // Datamuse echoes the request's Origin into Access-Control-Allow-Origin,
+    // and CloudFront caches that for a day without varying on Origin, so a
+    // query first made from another origin fails CORS for us. An unused
+    // parameter naming our origin gives us our own cache entries.
+    ...(originKey === undefined ? [] : [["origin", originKey] as const]),
   ]
     .map(([key, value]) => {
       const encoded = encodeURIComponent(value);
