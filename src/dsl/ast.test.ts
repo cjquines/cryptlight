@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { patternToRegex, toAST } from "./ast.js";
+import { DslError, patternToRegex, toAST } from "./ast.js";
 
 function unspanned(x: unknown): unknown {
   if (Array.isArray(x)) {
@@ -145,7 +145,16 @@ describe("ast", () => {
     "",
     "x[m]",
   ])("syntax error throws: %j", (q) => {
-    expect(() => toAST(q)).toThrow();
+    expect(() => toAST(q)).toThrow(DslError);
+  });
+
+  test("errors carry spans", () => {
+    expect(() => toAST("pets + (dogs")).toThrow(
+      expect.objectContaining({ span: { from: 12, to: 12 } }),
+    );
+    expect(() => toAST("pets + _(a!)")).toThrow(
+      expect.objectContaining({ span: { from: 7, to: 12 } }),
+    );
   });
 
   test("spans", () => {

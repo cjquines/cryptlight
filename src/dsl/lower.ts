@@ -1,4 +1,5 @@
 import type { Node, NodeId } from "../node.js";
+import { DslError } from "./ast.js";
 import type { Any, Arg, Binary, Call, Expr, Span } from "./ast.js";
 import type { LoweredArg } from "./ops.js";
 import { OP_BY_NAME } from "./ops.js";
@@ -157,19 +158,23 @@ function lowerBinary(
   }
 }
 
-function lowerCall(call: Call, id: NodeId, warnings: Warning[]): Node {
+function lowerCall(
+  call: Call & { span: Span },
+  id: NodeId,
+  warnings: Warning[],
+): Node {
   const { recv, op, args } = call;
 
   if (op === "lookup") {
     if (recv.type !== "word") {
-      throw new Error(`? can only mark a word as a lookup`);
+      throw new DslError("? can only mark a word as a lookup", call.span);
     }
     return { id, op: "synonym", text: recv.text };
   }
 
   const def = OP_BY_NAME.get(op);
   if (!def) {
-    throw new Error(`unknown op: ${op}`);
+    throw new DslError(`unknown op: ${op}`, call.span);
   }
 
   const loweredArg = (arg: Arg): LoweredArg =>
@@ -177,9 +182,17 @@ function lowerCall(call: Call, id: NodeId, warnings: Warning[]): Node {
       ? { type: "num", value: arg.value }
       : { type: "node", node: lowerExpr(arg.expr, "other", warnings) };
 
-  return def.lower(
-    lowerExpr(recv, def.literalReceiver ? "literal" : "other", warnings),
-    args.map(loweredArg),
-    id,
+  const loweredRecv = lowerExpr(
+    recv,
+    def.literalReceiver ? "literal" : "other",
+    warnings,
   );
+  const loweredArgs = args.map(loweredArg);
+  try {
+    return def.lower(loweredRecv, loweredArgs, id);
+  } catch (error) {
+    // The ops table doesn't know spans; attribute its errors to this call.
+    if (error instanceof DslError) throw error;
+    throw new DslError((error as Error).message, call.span);
+  }
 }

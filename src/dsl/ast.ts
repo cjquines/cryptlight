@@ -89,11 +89,12 @@ const unmixable: Record<string, string[]> = {
   From: ["Concat", "Minus", "From"],
 };
 
-function checkMixing(input: string, node: SyntaxNode): void {
+function checkMixing(node: SyntaxNode): void {
   for (const child of exprChildren(node)) {
     if (unmixable[node.name]?.includes(child.name)) {
-      throw new Error(
-        `ambiguous ${binaryOps[child.name]} inside ${binaryOps[node.name]}, add parens at ${child.from}: ${input}`,
+      throw new DslError(
+        `ambiguous ${binaryOps[child.name]} inside ${binaryOps[node.name]}, add parens`,
+        { from: child.from, to: child.to },
       );
     }
   }
@@ -115,6 +116,17 @@ export type Expr = (
   Word | Any | Call | Binary | Intersect | Slice | Each | Hole
 ) & { span: Span };
 export type Span = { from: number; to: number };
+
+/** An error in a query, at `span` of the input. */
+export class DslError extends Error {
+  readonly span: Span;
+
+  constructor(message: string, span: Span) {
+    super(message);
+    this.name = "DslError";
+    this.span = span;
+  }
+}
 
 const exprNodes = new Set([
   "Word",
@@ -188,7 +200,14 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
     }
     case "Any": {
       const raw = text(node);
-      const pattern = raw === "_" ? null : patternToRegex(raw.slice(2, -1));
+      let pattern: string | null = null;
+      if (raw !== "_") {
+        try {
+          pattern = patternToRegex(raw.slice(2, -1));
+        } catch (error) {
+          throw new DslError((error as Error).message, span);
+        }
+      }
       return { type: "any", pattern, span };
     }
     case "Parenthesized": {
@@ -255,7 +274,7 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
     case "Minus":
     case "From":
     case "Union": {
-      checkMixing(input, node);
+      checkMixing(node);
       const [left, right] = exprChildren(node);
       return {
         type: "binary",
@@ -345,20 +364,23 @@ function argsToAST(input: string, argList: SyntaxNode): Arg[] {
   return args;
 }
 
-/** Parse an expression. Throws on a syntax error. */
+/** Parse an expression. Throws a DslError on a syntax error. */
 export function toAST(input: string): Expr {
   const tree = parser.parse(input);
-  // Lezer recovers inserts error nodes; throw if they exist.
+  // Lezer recovers by inserting error nodes; throw if they exist.
   tree.iterate({
     enter: (node) => {
       if (node.type.isError) {
-        throw new Error(`syntax error at ${node.from}: ${input}`);
+        throw new DslError(`syntax error at ${node.from}`, {
+          from: node.from,
+          to: node.to,
+        });
       }
     },
   });
   const top = tree.topNode.firstChild;
   if (!top) {
-    throw new Error(`empty query: ${input}`);
+    throw new DslError("empty query", { from: 0, to: input.length });
   }
   return nodeToAST(input, top);
 }

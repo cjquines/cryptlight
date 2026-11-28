@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from "vitest";
 import type { Node } from "../node.js";
 import { Wordset } from "../wordset.js";
-import { toAST } from "./ast.js";
+import { DslError, toAST } from "./ast.js";
 import { lower, query } from "./dsl.js";
 
 const lowered = (input: string) => lower(toAST(input)).node;
@@ -193,6 +193,16 @@ describe("warnings", () => {
     expect(warnings('"tad"')).toEqual(["literal-at-top"]);
     expect(warnings('escort = "tad"')).toEqual(["literal-at-top"]);
     expect(warnings('"tad" + profit')).toEqual([]);
+  });
+
+  test.each([
+    ["pets + dogs.nope", { from: 7, to: 16 }],
+    ["pets + dogs.head(3)", { from: 7, to: 19 }],
+    ["(pets + dogs)? + cats", { from: 0, to: 14 }],
+  ])("errors carry the span of the bad call: %j", (input, span) => {
+    expect(() => lower(toAST(input))).toThrow(
+      expect.objectContaining({ constructor: DslError, span }),
+    );
   });
 });
 
