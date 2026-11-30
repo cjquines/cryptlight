@@ -1,39 +1,51 @@
 import type { Node, NodeId } from "../node.js";
-import type { Any, Arg, Call, Expr, Span } from "./ast.js";
-import type { Default, LoweredArg } from "./ops.js";
+import type { Any, Arg, Binary, Call, Expr, Span } from "./ast.js";
+import type { LoweredArg } from "./ops.js";
 import { OP_BY_NAME } from "./ops.js";
 
-/** How a plain word reads in some position, after resolving `inherit`. */
-type Context = Exclude<Default, "inherit">;
-
-/** A node's id: the span of the query it came from. */
 function spanId({ from, to }: Span): NodeId {
   return `${from}-${to}`;
 }
 
+export type Warning = {
+  span: Span;
+  code: "bare-in-literal-position" | "literal-at-top";
+};
+
 /**
- * Lower an expression to a Node. Each node's id is the span it came from, as
- * `from-to`, so results and plans can be traced back to the query text.
- *
- * Whether a plain word is a literal or a lookup depends on where it is: each
- * op declares a default for its receiver and its word arguments, and the top
- * level and both sides of `=` are lookups. `+` passes along the default of
- * where it is, so `(a + b)*` has literals and `a + b` has lookups. An
- * all-caps word (`LOG`) is always a literal; `word?` is always a lookup.
- *
- * `x = _(??A???)` lowers to a `match` on x, not an intersection: Intersect
- * doesn't share one side's pattern with the other, but Match pushes its
- * pattern down, so x (and both sides of `d = w = _(…)`) are planned with it.
+ * Lower an expression to a Node, and raise any warnings. The only non-obvious
+ * lowering is something like `x = _(??A???)`, which lowers to a `match` on x,
+ * not an `intersection`.
  */
-export function lower(expr: Expr): Node {
-  return lowerExpr(expr, "lookup");
+export function lower(expr: Expr): { node: Node; warnings: Warning[] } {
+  const warnings: Warning[] = [];
+  const node = lowerExpr(expr, "top", warnings);
+  return { node, warnings };
 }
 
-function lowerExpr(expr: Expr, context: Context): Node {
+/**
+ * Where an expression sits, for warnings: at the top (or a side of `=`), in a
+ * position that's almost always literal, or anywhere else.
+ *
+ * TODO: i really dislike this design. things should know which *context* they
+ * appear in instead, and we should also have an *expected type* of things
+ * in a given context?
+ */
+type Position = "top" | "literal" | "other";
+
+function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
   const id = spanId(expr.span);
+  const go = (e: Expr, p: Position = "other") => lowerExpr(e, p, warnings);
+
   switch (expr.type) {
     case "word": {
-      const literal = expr.caps || context === "literal";
+      const literal = expr.caps || expr.quoted;
+      if (literal && pos === "top") {
+        warnings.push({ span: expr.span, code: "literal-at-top" });
+      }
+      if (!literal && pos === "literal") {
+        warnings.push({ span: expr.span, code: "bare-in-literal-position" });
+      }
       return { id, op: literal ? "literal" : "synonym", text: expr.text };
     }
     case "any": {
@@ -51,38 +63,64 @@ function lowerExpr(expr: Expr, context: Context): Node {
       const [l, r] = [expr.left, expr.right];
       // One side is a pattern (or bare `_`): match the other side against it.
       if (l.type === "any" && r.type !== "any") {
-        return matchAgainst(l, r, id);
+        return matchAgainst(l, r, id, warnings);
       }
       if (r.type === "any" && l.type !== "any") {
-        return matchAgainst(r, l, id);
+        return matchAgainst(r, l, id, warnings);
       }
-      const left = lowerExpr(expr.left, "lookup");
-      const right = lowerExpr(expr.right, "lookup");
+      const left = go(l, "top");
+      const right = go(r, "top");
       // Intersect materializes its left side and checks the right against
       // it, so the order the sides are typed in shouldn't decide that.
       const [first, second] =
         cost(right) < cost(left) ? [right, left] : [left, right];
       return { id, op: "intersect", children: [first, second] };
     }
+    case "binary": {
+      return lowerBinary(expr.op, go(expr.left), go(expr.right), id);
+    }
+    case "slice": {
+      return {
+        id,
+        op: "slice",
+        selections: [expr.selection],
+        mode: "keep",
+        children: [go(expr.recv, "literal")],
+      };
+    }
+    case "each": {
+      return {
+        id,
+        op: "eachWord",
+        body: go(expr.body),
+        children: [go(expr.recv, "literal")],
+      };
+    }
+    case "hole": {
+      return { id: `${id}/word`, op: "word" };
+    }
     case "call": {
-      return lowerCall(expr, id, context);
+      return lowerCall(expr, id, warnings);
     }
   }
 }
 
-function matchAgainst(any: Any, other: Expr, id: NodeId): Node {
+/** Lowering an `=` to match. */
+function matchAgainst(
+  any: Any,
+  other: Expr,
+  id: NodeId,
+  warnings: Warning[],
+): Node {
   return {
     id,
     op: "match",
     pattern: any.pattern ?? "^.*$",
-    children: [lowerExpr(other, "lookup")],
+    children: [lowerExpr(other, "top", warnings)],
   };
 }
 
-/**
- * A rough rank of how expensive a node is to materialize: words are cheap,
- * everything else isn't. (A bare `_` side never gets here; see above.)
- */
+/** How expensive materializing a node is. */
 function cost(node: Node): number {
   switch (node.op) {
     case "literal":
@@ -94,37 +132,53 @@ function cost(node: Node): number {
   }
 }
 
-function resolve(d: Default, context: Context): Context {
-  return d === "inherit" ? context : d;
+function lowerBinary(
+  op: Binary["op"],
+  left: Node,
+  right: Node,
+  id: NodeId,
+): Node {
+  switch (op) {
+    case "in":
+      return { id, op: "insert", children: [right, left] };
+    case "around":
+      return { id, op: "insert", children: [left, right] };
+    case "+":
+      return { id, op: "concat", children: [left, right] };
+    case "-":
+      return { id, op: "delete", children: [left, right] };
+    case "from":
+      return { id, op: "delete", children: [right, left] };
+    case "|": {
+      // TODO: we should flatten concat as well
+      const flat = (n: Node) => (n.op === "union" ? n.children : [n]);
+      return { id, op: "union", children: [...flat(left), ...flat(right)] };
+    }
+  }
 }
 
-function lowerCall(call: Call, id: NodeId, context: Context): Node {
+function lowerCall(call: Call, id: NodeId, warnings: Warning[]): Node {
   const { recv, op, args } = call;
+
+  if (op === "lookup") {
+    if (recv.type !== "word") {
+      throw new Error(`? can only mark a word as a lookup`);
+    }
+    return { id, op: "synonym", text: recv.text };
+  }
+
   const def = OP_BY_NAME.get(op);
   if (!def) {
     throw new Error(`unknown op: ${op}`);
   }
 
-  // `?` / `syn:` force a word to be a lookup, overriding its position's
-  // default. They act on the raw word, before it would otherwise be lowered.
-  if (def.forcesLookup) {
-    if (recv.type !== "word") {
-      throw new Error(`${op} can only mark a word as a lookup`);
-    }
-    if (args.length !== 0) {
-      throw new Error(`${op} expects 0 argument(s), got ${args.length}`);
-    }
-    return { id, op: "synonym", text: recv.text };
-  }
-
-  const argContext = resolve(def.args ?? "lookup", context);
   const loweredArg = (arg: Arg): LoweredArg =>
     arg.type === "num"
       ? { type: "num", value: arg.value }
-      : { type: "node", node: lowerExpr(arg.expr, argContext) };
+      : { type: "node", node: lowerExpr(arg.expr, "other", warnings) };
 
-  return def.lower!(
-    lowerExpr(recv, resolve(def.receiver, context)),
+  return def.lower(
+    lowerExpr(recv, def.literalReceiver ? "literal" : "other", warnings),
     args.map(loweredArg),
     id,
   );

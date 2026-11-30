@@ -4,6 +4,28 @@ import { type Plan, Wordset } from "./wordset.js";
 
 export type NodeId = string;
 
+/** `/` gives all roundings, `//` floors. */
+export type IndexExpr =
+  | number
+  | "n"
+  | { op: "+" | "-" | "*" | "/" | "//"; left: IndexExpr; right: IndexExpr };
+
+/** Letters at list of indices, or a Python-style range. */
+export type Selection =
+  | { kind: "at"; indices: IndexExpr[] }
+  | {
+      kind: "range";
+      start: IndexExpr | null;
+      stop: IndexExpr | null;
+      step: IndexExpr | null;
+    };
+
+/** A whole-phrase slice (compare eachWord). */
+export type SliceSpec = {
+  selections: Selection[];
+  mode: "keep" | "delete";
+};
+
 export type UnaryOp =
   | "anagram"
   | "behead"
@@ -14,7 +36,6 @@ export type UnaryOp =
   | "moveLetter"
   | "prefix"
   | "reverse"
-  | "rotate"
   | "spoonerism"
   | "substring"
   | "suffix"
@@ -42,6 +63,11 @@ export type Node = NodeBase &
     | { op: "wordlist" }
     | { op: UnaryOp; children: [of: Node] }
     | { op: "alternate"; offset: 0 | 1; children: [of: Node] }
+    | ({ op: "slice"; children: [of: Node] } & SliceSpec)
+    | { op: "eachWord"; body: Node; children: [of: Node] }
+    /** The word eachWord applies its body to. TODO: better op name? hole? */
+    | { op: "word" }
+    | { op: "rotate"; shift: number | null; children: [of: Node] }
     | { op: "remove" | "select"; indices: number[]; children: [of: Node] }
     | { op: "match"; pattern: string; children: [of: Node] }
     | {
@@ -61,12 +87,15 @@ export type Node = NodeBase &
   );
 
 /**
- * Build the Wordset `node` describes. Every Wordset created has its `id` set
- * to the node it came from.
- *
- * `flatMap` nodes evaluate their `fn` as JS, so only build trusted nodes.
+ * Build a Wordnet from a node. flatMap nodes evaluate JS, so only build
+ * trusted nodes.
  */
 export function build(root: Node): Wordset {
+  return buildTree(root, null);
+}
+
+/** Build `root`, with `word` standing in for `word` leaves (see eachWord). */
+function buildTree(root: Node, word: Wordset | null): Wordset {
   const seen = new Set<NodeId>();
 
   const tag = (wordset: Wordset, id: NodeId): Wordset => {
@@ -89,7 +118,7 @@ export function build(root: Node): Wordset {
       }
       wordset = visit(node.children[0]);
     } else {
-      wordset = tag(buildOp(node, visit), node.id);
+      wordset = tag(buildOp(node, visit, word), node.id);
     }
 
     if (node.exclude) {
@@ -101,8 +130,21 @@ export function build(root: Node): Wordset {
   return visit(root);
 }
 
-function buildOp(node: Node, visit: (node: Node) => Wordset): Wordset {
+function buildOp(
+  node: Node,
+  visit: (node: Node) => Wordset,
+  word: Wordset | null,
+): Wordset {
   switch (node.op) {
+    case "word":
+      if (!word) {
+        throw new Error(`word leaf outside eachWord: ${node.id}`);
+      }
+      return word;
+    case "eachWord": {
+      const { body } = node;
+      return visit(node.children[0]).eachWord((w) => buildTree(body, w));
+    }
     case "literal":
       return Wordset.literal(node.text);
     case "synonym":
@@ -115,6 +157,12 @@ function buildOp(node: Node, visit: (node: Node) => Wordset): Wordset {
       return Wordset.wordlist();
     case "alternate":
       return visit(node.children[0]).alternate(node.offset);
+    case "slice": {
+      const { selections, mode } = node;
+      return visit(node.children[0]).slice({ selections, mode });
+    }
+    case "rotate":
+      return visit(node.children[0]).rotate(node.shift ?? undefined);
     case "remove":
     case "select":
       return visit(node.children[0])[node.op](node.indices);
@@ -157,7 +205,7 @@ function compileFn(source: string): (words: string[]) => Iterable<string> {
   return fn as (words: string[]) => Iterable<string>;
 }
 
-/** A Plan as plain data, one entry per node. */
+/** Serializable plan for each node. */
 export type PlanData = {
   node: NodeId;
   pattern: string;
@@ -169,8 +217,8 @@ export type PlanData = {
 };
 
 /**
- * A plan of a built wordset as plain data. Wordsets the build added around a
- * node (an exclude around its op) are collapsed into one entry for the node.
+ * Serialize a wordset plan. Wordsets added around a node (an exclude around
+ * its op) are collapsed.
  */
 export function planToJSON(plan: Plan): PlanData {
   const id = plan.node.id;

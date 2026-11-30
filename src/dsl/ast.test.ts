@@ -19,16 +19,16 @@ const shape = (input: string) => unspanned(toAST(input));
 
 describe("ast", () => {
   test("sigils and prefix desugar to calls", () => {
-    expect(shape("pets*")).toEqual({
+    expect(shape('"pets"*')).toEqual({
       type: "call",
       op: "anagram",
       args: [],
-      recv: { type: "word", text: "pets", caps: false },
+      recv: { type: "word", text: "pets", caps: false, quoted: true },
     });
     expect(shape("profit<")).toEqual(shape("profit.reverse"));
     expect(shape("<profit")).toEqual(shape("profit.reverse"));
     expect(shape("*profit")).toEqual(shape("profit*"));
-    expect(shape("head:pets")).toEqual(shape("pets.head"));
+    expect(shape("first:pets")).toEqual(shape("pets.first"));
   });
 
   test("words", () => {
@@ -36,11 +36,11 @@ describe("ast", () => {
       type: "word",
       text: "Asian language",
       caps: false,
+      quoted: false,
     });
     expect(shape("tree trunk's")).toMatchObject({ text: "tree trunk's" });
-    expect(shape("LOG")).toMatchObject({ caps: true });
-    expect(shape('"TREE TRUNK\'S"')).toMatchObject({ caps: true });
-    expect(shape("Log")).toMatchObject({ caps: false });
+    expect(shape("LOG")).toMatchObject({ caps: true, quoted: false });
+    expect(shape('"tad"')).toMatchObject({ caps: false, quoted: true });
   });
 
   test("quotes hold punctuation and digits", () => {
@@ -56,28 +56,113 @@ describe("ast", () => {
     }
   });
 
-  test.each(["pets +", "pets.", "(pets", '"pets', "pets ! dogs", "pets _", ""])(
-    "syntax error throws instead of recovering: %j",
-    (q) => {
-      expect(() => toAST(q)).toThrow();
-    },
-  );
+  test("binary operators", () => {
+    expect(shape("a in b")).toMatchObject({
+      type: "binary",
+      op: "in",
+      left: { text: "a" },
+      right: { text: "b" },
+    });
+    expect(shape("a - b")).toMatchObject({ op: "-" });
+    expect(shape("a | b")).toMatchObject({ op: "|" });
+    expect(shape("a + b in c")).toMatchObject({
+      op: "+",
+      right: { op: "in" },
+    });
+  });
+
+  test.each([
+    "a + b - c",
+    "a - b + c",
+    "a in b in c",
+    "a in b around c",
+    "a + b from c",
+    "a from b from c",
+  ])("illegal associativity throws: %s", (q) => {
+    expect(() => toAST(q)).toThrow(/parens/);
+  });
+
+  test.each([
+    "(a + b) - c",
+    "a + (b - c)",
+    "a + b + c",
+    "a - b - c",
+    "(a in b) in c",
+  ])("allowed associativity okay: %s", (q) => {
+    expect(() => toAST(q)).not.toThrow();
+  });
+
+  test("slices", () => {
+    expect(shape('"gems"[:2]')).toMatchObject({
+      type: "slice",
+      selection: { kind: "range", start: null, stop: 2, step: null },
+    });
+    expect(shape("x[1::2]")).toMatchObject({
+      selection: { kind: "range", start: 1, stop: null, step: 2 },
+    });
+    expect(shape("x[0, -1]")).toMatchObject({
+      selection: { kind: "at", indices: [0, -1] },
+    });
+    expect(shape("x[[1]]")).toMatchObject({
+      type: "each",
+      recv: { text: "x" },
+      body: {
+        type: "slice",
+        recv: { type: "hole" },
+        selection: { kind: "at", indices: [1] },
+      },
+    });
+    expect(shape("x[[.heart<]]")).toMatchObject({
+      type: "each",
+      body: {
+        type: "call",
+        op: "reverse",
+        recv: { type: "call", op: "heart", recv: { type: "hole" } },
+      },
+    });
+    expect(shape("x[(n-1)//2 : n/2]")).toMatchObject({
+      selection: {
+        start: {
+          op: "//",
+          left: { op: "-", left: "n", right: 1 },
+          right: 2,
+        },
+        stop: { op: "/", left: "n", right: 2 },
+      },
+    });
+    expect(shape("x[-n]")).toMatchObject({
+      selection: { indices: [{ op: "-", left: 0, right: "n" }] },
+    });
+  });
+
+  test.each([
+    "pets +",
+    "pets.",
+    "(pets",
+    '"pets',
+    "pets ! dogs",
+    "pets _",
+    "",
+    "x[m]",
+  ])("syntax error throws: %j", (q) => {
+    expect(() => toAST(q)).toThrow();
+  });
 
   test("spans", () => {
-    expect(toAST("pets.head + in")).toMatchObject({
-      span: { from: 0, to: 14 },
-      recv: { span: { from: 0, to: 9 }, recv: { span: { from: 0, to: 4 } } },
-      args: [{ expr: { span: { from: 12, to: 14 } } }],
+    expect(toAST("pets.first + on")).toMatchObject({
+      span: { from: 0, to: 15 },
+      left: { span: { from: 0, to: 10 }, recv: { span: { from: 0, to: 4 } } },
+      right: { span: { from: 13, to: 15 } },
     });
   });
 
   test("args", () => {
-    expect(shape("x.select(0, 2, 4)")).toMatchObject({
-      op: "select",
+    expect(shape("x.drop(0, 2, -1)")).toMatchObject({
+      op: "drop",
       args: [
         { type: "num", value: 0 },
         { type: "num", value: 2 },
-        { type: "num", value: 4 },
+        { type: "num", value: -1 },
       ],
     });
   });

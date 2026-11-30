@@ -1,11 +1,18 @@
 import type { SyntaxNode } from "@lezer/common";
+import type { IndexExpr, Selection } from "../node.js";
 import { parser } from "./parser.js";
 
 /**
- * An all-caps word is always literal; otherwise it's either literal or synonym
- * depending on context; see `lower`.
+ * A word or phrase, possibly quoted, possibly in caps;
+ * `lower` converts to either literal or lookup.
+ * TODO: we should be consistent abotu use of "synonym" and "lookup"
  */
-export type Word = { type: "word"; text: string; caps: boolean };
+export type Word = {
+  type: "word";
+  text: string;
+  caps: boolean;
+  quoted: boolean;
+};
 
 function isCaps(text: string): boolean {
   return /\p{L}/u.test(text) && text === text.toUpperCase();
@@ -38,10 +45,7 @@ export function patternToRegex(input: string): string {
   return `^${parts.join("")}$`;
 }
 
-/**
- * `recv.op(args)`. Sigils, prefix ops, infix ops, and indexing all desugar to
- * calls.
- */
+/** `recv.op(args)`. Sigils and prefix ops desugar to calls. */
 export type Call = { type: "call"; recv: Expr; op: string; args: Arg[] };
 export type Arg = { type: "expr"; expr: Expr } | { type: "num"; value: number };
 
@@ -59,22 +63,76 @@ function sigil(node: SyntaxNode): string {
   return sigilToOp[s!.name]!;
 }
 
+/** `left op right`. */
+export type Binary = {
+  type: "binary";
+  op: "in" | "around" | "+" | "-" | "from" | "|";
+  left: Expr;
+  right: Expr;
+};
+
+const binaryOps: Record<string, Binary["op"]> = {
+  In: "in",
+  Around: "around",
+  Concat: "+",
+  Minus: "-",
+  From: "from",
+  Union: "|",
+};
+
+/** Illegal associativity: must be disambiguated with parens. */
+const unmixable: Record<string, string[]> = {
+  In: ["In", "Around"],
+  Around: ["In", "Around"],
+  Concat: ["Minus", "From"],
+  Minus: ["Concat", "From"],
+  From: ["Concat", "Minus", "From"],
+};
+
+function checkMixing(input: string, node: SyntaxNode): void {
+  for (const child of exprChildren(node)) {
+    if (unmixable[node.name]?.includes(child.name)) {
+      throw new Error(
+        `ambiguous ${binaryOps[child.name]} inside ${binaryOps[node.name]}, add parens at ${child.from}: ${input}`,
+      );
+    }
+  }
+}
+
 /** `left = right`. */
 export type Intersect = { type: "intersect"; left: Expr; right: Expr };
 
-export type Expr = (Word | Any | Call | Intersect) & { span: Span };
+/** `recv[selection]`. */
+export type Slice = { type: "slice"; recv: Expr; selection: Selection };
+
+/** `recv[[body]]`. */
+export type Each = { type: "each"; recv: Expr; body: Expr };
+
+/** What an Each body is applied to. */
+export type Hole = { type: "hole" };
+
+export type Expr = (
+  Word | Any | Call | Binary | Intersect | Slice | Each | Hole
+) & { span: Span };
 export type Span = { from: number; to: number };
 
 const exprNodes = new Set([
   "Word",
+  "Literal",
   "Any",
   "Parenthesized",
   "Postfix",
   "Call",
-  "Index",
+  "Slice",
+  "EachWord",
   "Prefix",
   "SigilPrefix",
+  "In",
+  "Around",
   "Concat",
+  "Minus",
+  "From",
+  "Union",
   "Intersect",
 ]);
 
@@ -86,6 +144,14 @@ function exprChildren(node: SyntaxNode): SyntaxNode[] {
     }
   }
   return children;
+}
+
+function children(node: SyntaxNode): SyntaxNode[] {
+  const out: SyntaxNode[] = [];
+  for (let c = node.firstChild; c; c = c.nextSibling) {
+    out.push(c);
+  }
+  return out;
 }
 
 function nodeToAST(input: string, node: SyntaxNode): Expr {
@@ -101,11 +167,24 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
 
   switch (node.name) {
     case "Word": {
-      const raw = text(node);
-      const word = raw.startsWith('"')
-        ? raw.slice(1, -1)
-        : raw.replaceAll(/\s+/g, " ");
-      return { type: "word", text: word, caps: isCaps(word), span };
+      const word = text(node).replaceAll(/\s+/g, " ");
+      return {
+        type: "word",
+        text: word,
+        caps: isCaps(word),
+        quoted: false,
+        span,
+      };
+    }
+    case "Literal": {
+      const word = text(node).slice(1, -1);
+      return {
+        type: "word",
+        text: word,
+        caps: isCaps(word),
+        quoted: true,
+        span,
+      };
     }
     case "Any": {
       const raw = text(node);
@@ -127,18 +206,64 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
         argList ? argsToAST(input, argList) : [],
       );
     }
-    case "Index": {
-      const value = parseInt(text(node.getChild("Number")!), 10);
-      return call(exprChildren(node)[0]!, "index", [{ type: "num", value }]);
-    }
     case "Prefix": {
       return call(exprChildren(node)[0]!, text(node.getChild("OpName")!));
     }
-    case "Concat": {
+    case "Slice": {
+      return {
+        type: "slice",
+        recv: nodeToAST(input, exprChildren(node)[0]!),
+        selection: selectionToAST(
+          input,
+          node.getChild("SliceBody")!.firstChild!,
+        ),
+        span,
+      };
+    }
+    case "EachWord": {
+      let body: Expr = { type: "hole", span };
+      const sliceBody = node.getChild("SliceBody");
+      if (sliceBody) {
+        const selection = selectionToAST(input, sliceBody.firstChild!);
+        body = { type: "slice", recv: body, selection, span };
+      } else {
+        for (const step of node
+          .getChild("WordChain")!
+          .getChildren("WordStep")) {
+          const opName = step.getChild("OpName");
+          const argList = step.getChild("ArgList");
+          const recv: Expr = body;
+          body = {
+            type: "call",
+            recv,
+            op: opName ? text(opName) : sigil(step),
+            args: argList ? argsToAST(input, argList) : [],
+            span: { from: span.from, to: step.to },
+          };
+        }
+      }
+      return {
+        type: "each",
+        recv: nodeToAST(input, exprChildren(node)[0]!),
+        body,
+        span,
+      };
+    }
+    case "In":
+    case "Around":
+    case "Concat":
+    case "Minus":
+    case "From":
+    case "Union": {
+      checkMixing(input, node);
       const [left, right] = exprChildren(node);
-      return call(left!, "concat", [
-        { type: "expr", expr: nodeToAST(input, right!) },
-      ]);
+      return {
+        type: "binary",
+        op: binaryOps[node.name]!,
+        left: nodeToAST(input, left!),
+        right: nodeToAST(input, right!),
+        span,
+      };
     }
     case "Intersect": {
       const [left, right] = exprChildren(node);
@@ -155,11 +280,62 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
   }
 }
 
+function selectionToAST(input: string, body: SyntaxNode): Selection {
+  if (body.name === "IndexList") {
+    return {
+      kind: "at",
+      indices: body.getChildren("IndexExpr").map((e) => indexToAST(input, e)),
+    };
+  }
+  const slots: (IndexExpr | null)[] = [null, null, null];
+  let slot = 0;
+  for (const child of children(body)) {
+    if (child.name === ":") {
+      slot++;
+    } else if (child.name === "IndexExpr") {
+      slots[slot] = indexToAST(input, child);
+    }
+  }
+  const [start, stop, step] = slots;
+  return { kind: "range", start: start!, stop: stop!, step: step! };
+}
+
+function indexToAST(input: string, node: SyntaxNode): IndexExpr {
+  const inner = node.name === "IndexExpr" ? node.firstChild! : node;
+  const text = input.slice(inner.from, inner.to);
+  switch (inner.name) {
+    case "Number":
+      return parseInt(text, 10);
+    case "IndexName":
+      return "n";
+    case "IndexParens":
+    case "IndexNeg": {
+      const value = indexToAST(input, inner.getChild("IndexExpr")!);
+      if (inner.name === "IndexParens") {
+        return value;
+      }
+      return typeof value === "number"
+        ? -value
+        : { op: "-", left: 0, right: value };
+    }
+    case "IndexBinary": {
+      const [left, op, right] = children(inner);
+      return {
+        op: op!.name as "+" | "-" | "*" | "/" | "//",
+        left: indexToAST(input, left!),
+        right: indexToAST(input, right!),
+      };
+    }
+    default:
+      throw new Error(`unexpected index node: ${inner.name}`);
+  }
+}
+
 function argsToAST(input: string, argList: SyntaxNode): Arg[] {
   const args: Arg[] = [];
   for (const arg of argList.getChildren("Argument")) {
     const child = arg.firstChild!;
-    if (child.name === "Number") {
+    if (child.name === "Integer") {
       const value = parseInt(input.slice(child.from, child.to), 10);
       args.push({ type: "num", value });
     } else {

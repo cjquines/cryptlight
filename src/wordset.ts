@@ -5,6 +5,7 @@ import * as Iter from "./iterable.js";
 import { datamuse } from "./datamuse.js";
 import { inflect, lemmatize, uninflect } from "./nlp.js";
 import { Pattern } from "./pattern.js";
+import type { IndexExpr, Selection, SliceSpec } from "./node.js";
 import { anagrams, Interval, interval, subsequences, Yielder } from "./util.js";
 
 /** A WordDerivation as plain data. */
@@ -415,11 +416,11 @@ export abstract class Wordset {
   /**
    * Move one letter to another position: LAST gives SLAT, ASLT, ...
    *
-   * Acts on the phrase as a whole. Compare with `rotate`, which only moves
-   * a letter between the ends.
+   * Acts on the phrase as a whole. Compare with `rotate`, which moves a block
+   * of letters from one end to the other.
    */
   moveLetter(): Wordset {
-    return new MoveLetter(this, "any");
+    return new MoveLetter(this);
   }
 
   /**
@@ -491,11 +492,27 @@ export abstract class Wordset {
   }
 
   /**
-   * Move the first letter to the end, or the last letter to the front:
-   * LAST gives ASTL and TLAS.
+   * Rotate the first `shift` letters to the end: (-th)IS(TH).
+   *
+   * Without `shift`, does all possible rotations. `shift` can be negative.
+   * Technically a special case of anagrams.
    */
-  rotate(): Wordset {
-    return new MoveLetter(this, "ends");
+  rotate(shift?: number): Wordset {
+    return new Rotate(this, shift ?? null);
+  }
+
+  /**
+   * Apply `f` to each word of each phrase and join the results.
+   */
+  eachWord(f: (word: Wordset) => Wordset): Wordset {
+    return new EachWord(this, f);
+  }
+
+  /**
+   * Python-style slicing by index. General case of prefix, select, evens, etc.
+   */
+  slice(spec: SliceSpec): Wordset {
+    return new IndexSlice(this, spec);
   }
 
   /**
@@ -1581,12 +1598,10 @@ class Insert extends Wordset {
 
 class MoveLetter extends Wordset {
   private parent: Wordset;
-  private moves: "any" | "ends";
 
-  constructor(parent: Wordset, moves: "any" | "ends") {
+  constructor(parent: Wordset) {
     super();
     this.parent = parent;
-    this.moves = moves;
   }
 
   _length(): Interval {
@@ -1594,11 +1609,6 @@ class MoveLetter extends Wordset {
   }
 
   private *targets(n: number): Generator<[number, number]> {
-    if (this.moves === "ends") {
-      yield [0, n - 1];
-      yield [n - 1, 0];
-      return;
-    }
     for (const from of interval(0, n - 1)) {
       for (const to of interval(0, n - 1)) {
         if (from !== to) {
@@ -2278,6 +2288,240 @@ class Slice extends Wordset {
             parents: [item],
           }).ifMatches(pattern);
         }
+      }
+    }
+  }
+}
+
+/** All possible indices for indexing `expr` into a word of length `n`. */
+function evalIndex(expr: IndexExpr, n: number): number[] {
+  if (typeof expr === "number") {
+    return [expr];
+  }
+  if (expr === "n") {
+    return [n];
+  }
+  const out = new Set<number>();
+  for (const a of evalIndex(expr.left, n)) {
+    for (const b of evalIndex(expr.right, n)) {
+      switch (expr.op) {
+        case "+":
+          out.add(a + b);
+          break;
+        case "-":
+          out.add(a - b);
+          break;
+        case "*":
+          out.add(a * b);
+          break;
+        case "/":
+          if (b !== 0) {
+            out.add(Math.floor(a / b));
+            out.add(Math.ceil(a / b));
+          }
+          break;
+        case "//":
+          if (b !== 0) {
+            out.add(Math.floor(a / b));
+          }
+          break;
+      }
+    }
+  }
+  return [...out];
+}
+
+/** Every way `selection` can pick letters from a word of length `n`. */
+function* selected(selection: Selection, n: number): Generator<Set<number>> {
+  if (selection.kind === "at") {
+    const options = selection.indices.map((expr) => evalIndex(expr, n));
+    for (const indices of Iter.product(...options)) {
+      const normal = indices.map((i) => (i < 0 ? n + i : i));
+      if (normal.every((i) => i >= 0 && i < n)) {
+        yield new Set(normal);
+      }
+    }
+    return;
+  }
+
+  const bound = (expr: IndexExpr | null, fallback: number) =>
+    expr === null ? [fallback] : evalIndex(expr, n);
+  const clamp = (i: number) => Math.min(n, Math.max(0, i < 0 ? n + i : i));
+  for (const start of bound(selection.start, 0)) {
+    for (const stop of bound(selection.stop, n)) {
+      for (const step of bound(selection.step, 1)) {
+        if (step <= 0) {
+          throw new Error(`slice step must be positive, got ${step}`);
+        }
+        const run = new Set<number>();
+        for (let i = clamp(start); i < clamp(stop); i += step) {
+          run.add(i);
+        }
+        yield run;
+      }
+    }
+  }
+}
+
+class IndexSlice extends Wordset {
+  private parent: Wordset;
+  private spec: SliceSpec;
+
+  constructor(parent: Wordset, spec: SliceSpec) {
+    super();
+    this.parent = parent;
+    this.spec = spec;
+  }
+
+  _length(): Interval {
+    return Interval.of(1, Math.max(1, this.parent.length.max));
+  }
+
+  /** The distinct sets of surviving letters for a word of length `n`. */
+  private survivors(n: number): Set<number>[] {
+    const all = new Map<string, Set<number>>();
+    for (const selection of this.spec.selections) {
+      for (const picked of selected(selection, n)) {
+        if (picked.size === 0) {
+          continue;
+        }
+        const kept =
+          this.spec.mode === "keep"
+            ? picked
+            : new Set(interval(0, n - 1).filter((i) => !picked.has(i)));
+        if (kept.size > 0) {
+          all.set([...kept].sort((a, b) => a - b).join(","), kept);
+        }
+      }
+    }
+    return [...all.values()];
+  }
+
+  _plan({ pattern }: RunArgs): PlanStep[] {
+    return [
+      {
+        node: this.parent,
+        args: {
+          pattern: Pattern.from(
+            this.parent.length.meet(Interval.of(pattern.length.min, Infinity)),
+          ),
+        },
+      },
+    ];
+  }
+
+  async *_run(
+    { pattern }: RunArgs,
+    runChild: RunChild,
+  ): AsyncIterable<WordDerivation | null> {
+    for await (const item of runChild(this.parent)) {
+      const words = [item.joined];
+      const perWord = words.map((word) => this.survivors(word.length));
+      const seen = new Set<string>();
+      for (const survivors of Iter.product(...perWord)) {
+        const derivation = new WordDerivation({
+          ...renderMask(words, survivors, this.spec.mode),
+          parents: [item],
+        });
+        if (!seen.has(derivation.joined)) {
+          seen.add(derivation.joined);
+          yield derivation.ifMatches(pattern);
+        }
+      }
+    }
+  }
+}
+
+class EachWord extends Wordset {
+  private parent: Wordset;
+  private f: (word: Wordset) => Wordset;
+
+  constructor(parent: Wordset, f: (word: Wordset) => Wordset) {
+    super();
+    this.parent = parent;
+    this.f = f;
+  }
+
+  _length(): Interval {
+    return Interval.nonnegative;
+  }
+
+  _plan(): PlanStep[] {
+    return [
+      {
+        node: this.parent,
+        args: { pattern: Pattern.from(this.parent.length) },
+      },
+    ];
+  }
+
+  async *_run(
+    { pattern }: RunArgs,
+    runChild: RunChild,
+  ): AsyncIterable<WordDerivation | null> {
+    for await (const item of runChild(this.parent)) {
+      const perWord = await Promise.all(
+        item.words.map(async (word) => this.f(Wordset.literal(word)).all()),
+      );
+      const seen = new Set<string>();
+      for (const parts of Iter.product(...perWord)) {
+        const derivation = new WordDerivation({
+          words: parts.map((part) => part.joined),
+          description: parts.map((part) => part.description).join(" "),
+          parents: [item],
+        });
+        if (!seen.has(derivation.joined)) {
+          seen.add(derivation.joined);
+          yield derivation.ifMatches(pattern);
+        }
+      }
+    }
+  }
+}
+
+class Rotate extends Wordset {
+  private parent: Wordset;
+  private shift: number | null;
+
+  constructor(parent: Wordset, shift: number | null) {
+    super();
+    this.parent = parent;
+    this.shift = shift;
+  }
+
+  _length(): Interval {
+    return this.parent.length;
+  }
+
+  _plan({ pattern }: RunArgs): PlanStep[] {
+    return [
+      { node: this.parent, args: { pattern: Pattern.from(pattern.length) } },
+    ];
+  }
+
+  async *_run(
+    { pattern }: RunArgs,
+    runChild: RunChild,
+  ): AsyncIterable<WordDerivation | null> {
+    for await (const item of runChild(this.parent)) {
+      const word = item.joined;
+      const n = word.length;
+      const shifts =
+        this.shift === null
+          ? interval(1, n - 1)
+          : [((this.shift % n) + n) % n].filter((k) => k !== 0);
+      const seen = new Set<string>([word]);
+      for (const k of shifts) {
+        const result = word.slice(k) + word.slice(0, k);
+        if (seen.has(result)) {
+          continue;
+        }
+        seen.add(result);
+        yield new WordDerivation({
+          words: [result],
+          description: `${result} (${word.toLowerCase()} rotated)`,
+          parents: [item],
+        }).ifMatches(pattern);
       }
     }
   }

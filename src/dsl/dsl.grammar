@@ -5,31 +5,44 @@
 @precedence {
   postfix,
   prefix @right,
-  concat @left,
-  intersect @left
+  in @left,
+  add @left,
+  union @left,
+  intersect @left,
+  times @left,
+  plus @left,
+  neg
 }
 
 expression {
   Word |
+  Literal |
   Any |
   Parenthesized |
   Postfix |
   Call |
-  Index |
+  Slice |
+  EachWord |
   Prefix |
   SigilPrefix |
+  In |
+  Around |
   Concat |
+  Minus |
+  From |
+  Union |
   Intersect
 }
 
 // TODO: is it bad if adjacent words become a single phrase?
-// because otherwise, why do we have quotes...
-Word { identifier+ | quoted }
+Word { identifier+ }
+
+Literal { quoted }
 
 Parenthesized { "(" expression ")" }
 
 // TODO: is the asymmetry between lookup being a sigil,
-// and literal being distinguished via all-caps, okay?
+// and literal being distinguished via quotes, okay?
 Postfix { expression !postfix (Anagram | Reverse | Lookup) }
 Anagram { "*" }
 Reverse { "<" }
@@ -38,27 +51,66 @@ Lookup { "?" }
 Call { expression !postfix "." OpName ArgList? }
 OpName { identifier }
 ArgList { "(" (Argument ("," Argument)*)? ")" }
-Argument { expression | Number }
+Argument { expression | Integer }
+Integer { "-"? Number }
 
-Index { expression !postfix "[" Number "]" }
+Slice { expression !postfix "[" SliceBody "]" }
+SliceBody { IndexList | Range }
+IndexList { IndexExpr ("," IndexExpr)* }
+Range { IndexExpr? ":" IndexExpr? (":" IndexExpr?)? }
+IndexExpr {
+  Number |
+  IndexName |
+  IndexParens |
+  IndexNeg |
+  IndexBinary
+}
+IndexName { indexName }
+IndexParens { "(" IndexExpr ")" }
+IndexNeg { !neg "-" IndexExpr }
+IndexBinary {
+  IndexExpr !times ("*" | "/" | "//") IndexExpr |
+  IndexExpr !plus ("+" | "-") IndexExpr
+}
+
+// TODO: should call this something like Map or whatever
+EachWord { expression !postfix "[[" (SliceBody | WordChain) "]]" }
+WordChain { WordStep+ }
+WordStep { "." OpName ArgList? | Anagram | Reverse }
 
 Prefix { OpName ":" !prefix expression }
 
 SigilPrefix { (Anagram | Reverse) !prefix expression }
 
-Concat { expression !concat "+" expression }
+In { expression !in kw<"in"> expression }
+
+Around { expression !in kw<"around"> expression }
+
+Concat { expression !add "+" expression }
+
+Minus { expression !add "-" expression }
+
+From { expression !add kw<"from"> expression }
+
+Union { expression !union "|" expression }
 
 Intersect { expression !intersect "=" expression }
+
+kw<term> { @specialize[@name={term}]<identifier, term> }
 
 @tokens {
   space { @whitespace+ }
   letter { $[a-zA-ZÀ-ɏ] }
   identifier { letter (letter | $['’\-])* }
   quoted { '"' !["]+ '"' }
-  Number { "-"? $[0-9]+ }
-  // `_` or `_(??A???)`: one token, so `?` inside isn't the lookup sigil.
+  Number { $[0-9]+ }
+  // Only `n` (the word's length), so `n-1` isn't a hyphenated word.
+  indexName { "n" }
+  // `_` or `_(??A???)`. One token, so `?` isn't a lookup sigil.
   Any { "_" ("(" ![)]* ")")? }
-  "." "(" ")" "[" "]" ":" "+" "=" "*" "<" "?" ","
+  "//" "/"
+  "[[" "]]"
+  "." "(" ")" "[" "]" ":" "+" "-" "=" "|" "*" "<" "?" ","
 }
 
 @detectDelim

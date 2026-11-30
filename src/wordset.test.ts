@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 import * as AsyncIter from "./asyncIterable.js";
 import { runAPITests } from "./testUtil.js";
 import { Interval } from "./util.js";
+import type { IndexExpr, Selection, SliceSpec } from "./node.js";
 import { Wordset } from "./wordset.js";
 
 describe("wordset", () => {
@@ -391,11 +392,110 @@ describe("wordset", () => {
   });
 
   test("rotate", async () => {
+    const joined = async (w: Wordset) =>
+      (await w.all()).map((result) => result.joined);
+    expect(await joined(Wordset.literal("last").rotate())).toEqual([
+      "ASTL",
+      "STLA",
+      "TLAS",
+    ]);
+    expect(await joined(Wordset.literal("tsar").rotate(2))).toEqual(["ARTS"]);
+    expect(await joined(Wordset.literal("tops").rotate(-1))).toEqual(["STOP"]);
+    expect(await joined(Wordset.literal("tops").rotate(4))).toEqual([]);
+  });
+
+  describe("slice", () => {
+    const joined = async (w: Wordset) =>
+      (await w.all()).map((result) => result.joined);
+    const range = (
+      start: IndexExpr | null,
+      stop: IndexExpr | null,
+      step: IndexExpr | null = null,
+    ): Selection => ({ kind: "range", start, stop, step });
+    const keep = (selections: Selection[]) =>
+      ({ selections, mode: "keep" }) as const;
+
+    test("python-style ranges", async () => {
+      expect(
+        await joined(Wordset.literal("gems").slice(keep([range(null, 2)]))),
+      ).toEqual(["GE"]);
+      expect(
+        await joined(Wordset.literal("agogo").slice(keep([range(1, null, 2)]))),
+      ).toEqual(["GG"]);
+      expect(
+        await joined(Wordset.literal("deviant").slice(keep([range(1, -1)]))),
+      ).toEqual(["EVIAN"]);
+    });
+
+    test("listed indices", async () => {
+      expect(
+        await joined(
+          Wordset.literal("salzburg").slice(
+            keep([{ kind: "at", indices: [0, -1] }]),
+          ),
+        ),
+      ).toEqual(["SG"]);
+    });
+
+    test("n/2 gives both roundings, n//2 floors", async () => {
+      const half: IndexExpr = { op: "/", left: "n", right: 2 };
+      const floor: IndexExpr = { op: "//", left: "n", right: 2 };
+
+      expect(
+        await joined(
+          Wordset.literal("deviant").slice(keep([range(null, half)])),
+        ),
+      ).toEqual(["DEV", "DEVI"]);
+      expect(
+        await joined(Wordset.literal("more").slice(keep([range(null, half)]))),
+      ).toEqual(["MO"]);
+      expect(
+        await joined(
+          Wordset.literal("deviant").slice(keep([range(null, floor)])),
+        ),
+      ).toEqual(["DEV"]);
+    });
+
+    test("delete mode", async () => {
+      expect(
+        await Wordset.literal("rebel")
+          .slice({ selections: [range(2, 3)], mode: "delete" })
+          .all(),
+      ).toEqual([
+        expect.objectContaining({ words: ["REEL"], description: "RE(-b)EL" }),
+      ]);
+    });
+
+    test("slices the whole phrase", async () => {
+      const second = keep([{ kind: "at", indices: [1] }]);
+      expect(
+        await joined(Wordset.literal("pine elm yew").slice(second)),
+      ).toEqual(["I"]);
+    });
+  });
+
+  test("eachWord", async () => {
+    const second: SliceSpec = {
+      selections: [{ kind: "at", indices: [1] }],
+      mode: "keep",
+    };
     expect(
-      (await Wordset.literal("last").rotate().all()).map(
-        (result) => result.joined,
-      ),
-    ).toEqual(["ASTL", "TLAS"]);
+      await Wordset.literal("pine elm yew")
+        .eachWord((w) => w.slice(second))
+        .all(),
+    ).toEqual([
+      expect.objectContaining({
+        words: ["I", "L", "E"],
+        description: "_I_ _L_ _E_",
+      }),
+    ]);
+    expect(
+      (
+        await Wordset.literal("ab cd")
+          .eachWord((w) => w.reverse())
+          .all()
+      ).map((d) => d.joined),
+    ).toEqual(["BADC"]);
   });
 
   test("reverse", async () => {

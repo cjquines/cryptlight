@@ -11,60 +11,74 @@ function parses(input: string, spec: string) {
 describe("parser", () => {
   test("postfix sigils", () => {
     parses(
-      `tad* + profit<`,
-      `Program(Concat(Postfix(Word, Anagram), Postfix(Word, Reverse)))`,
+      `"tad"* + profit<`,
+      `Program(Concat(Postfix(Literal, Anagram), Postfix(Word, Reverse)))`,
     );
-    parses(`sailor?<`, `Program(Postfix(Postfix(Word, Lookup), Reverse))`);
+    parses(`"mine, informally"?`, `Program(Postfix(Literal, Lookup))`);
   });
 
-  test("prefix sigils", () => {
+  test("prefix sigils and prefix ops", () => {
     parses(
-      `*(opens + often.prefix)`,
-      `Program(SigilPrefix(Anagram, Parenthesized(Concat(Word, Call(Word, OpName)))))`,
+      `*("opens" + "often".prefix)`,
+      `Program(SigilPrefix(Anagram, Parenthesized(Concat(Literal, Call(Literal, OpName)))))`,
     );
     parses(
-      `<tad + profit`,
-      `Program(Concat(SigilPrefix(Reverse, Word), Word))`,
+      `prefix:"shivering" + tree trunk`,
+      `Program(Concat(Prefix(OpName, Literal), Word))`,
     );
   });
 
   test("adjacent words form one phrase", () => {
     parses(`tree trunk's`, `Program(Word)`);
+  });
+
+  test("in binds tighter than + and -", () => {
     parses(
-      `prefix:shivering + tree trunk = Asian language`,
-      `Program(Intersect(Concat(Prefix(OpName, Word), Word), Word))`,
+      `"finish".first + "unsewn".ends in milne`,
+      `Program(Concat(Call(Literal, OpName), In(Call(Literal, OpName), in, Word)))`,
     );
-    parses(`tree trunk?`, `Program(Postfix(Word, Lookup))`);
+    parses(`rice cake - heavy`, `Program(Minus(Word, Word))`);
   });
 
-  test("any", () => {
-    parses(`_ + LOG`, `Program(Concat(Any, Word))`);
+  test("union and intersect", () => {
+    parses(`a | b = c`, `Program(Intersect(Union(Word, Word), Word))`);
   });
 
-  test("prefix binds tighter than concat", () => {
-    parses(`head:pets + in`, `Program(Concat(Prefix(OpName, Word), Word))`);
-  });
-
-  test("call binds tighter than prefix", () => {
+  test("slices", () => {
     parses(
-      `centers:laze.reverse`,
-      `Program(Prefix(OpName, Call(Word, OpName)))`,
+      `"gems"[:2]`,
+      `Program(Slice(Literal, "[", SliceBody(Range(":", IndexExpr(Number))), "]"))`,
+    );
+    parses(
+      `"salzburg"[0, -1]`,
+      `Program(Slice(Literal, "[", SliceBody(IndexList(IndexExpr(Number), ",", IndexExpr(IndexNeg(IndexExpr(Number))))), "]"))`,
+    );
+    parses(
+      `x[[1]]`,
+      `Program(EachWord(Word, "[[", SliceBody(IndexList(IndexExpr(Number))), "]]"))`,
+    );
+    parses(
+      `x[[.heart<]]`,
+      `Program(EachWord(Word, "[[", WordChain(WordStep(".", OpName), WordStep(Reverse)), "]]"))`,
+    );
+    parses(
+      `x[(n-1)//2:]`,
+      `Program(Slice(Word, "[", SliceBody(Range(IndexExpr(IndexBinary(IndexExpr(IndexParens(IndexExpr(IndexBinary(IndexExpr(IndexName), IndexExpr(Number))))), IndexExpr(Number))), ":")), "]"))`,
     );
   });
 
   test("method call with expression and number args", () => {
     parses(
-      `apps.around(laze.centers)`,
-      `Program(Call(Word, OpName, ArgList(Argument(Call(Word, OpName)))))`,
+      `"friend".drop(2, -1)`,
+      `Program(Call(Literal, OpName, ArgList(Argument(Integer(Number)), Argument(Integer(Number)))))`,
     );
     parses(
-      `x.select(0, 2, 4)`,
-      `Program(Call(Word, OpName, ArgList(Argument(Number), Argument(Number), Argument(Number))))`,
+      `band.replace(x, y)`,
+      `Program(Call(Word, OpName, ArgList(Argument(Word), Argument(Word))))`,
     );
   });
 
-  test("index and intersect", () => {
-    parses(`might[-1]`, `Program(Index(Word, Number))`);
-    parses(`pets.head = dogs`, `Program(Intersect(Call(Word, OpName), Word))`);
+  test("any", () => {
+    parses(`_ + LOG`, `Program(Concat(Any, Word))`);
   });
 });

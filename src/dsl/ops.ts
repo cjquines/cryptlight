@@ -1,43 +1,35 @@
-import type { BinaryOp, Node, NodeId, UnaryOp } from "../node.js";
+import type {
+  IndexExpr,
+  Node,
+  NodeId,
+  Selection,
+  SliceSpec,
+  UnaryOp,
+} from "../node.js";
 
-/**
- * An op argument after lowering: either a number literal or a Node (an
- * expression argument that's already been lowered). `lower.ts` produces these
- * before dispatching, so the ops table never needs to lower expressions itself.
- */
+/** An op argument after lowering: either a number literal or a Node. */
 export type LoweredArg =
   { type: "num"; value: number } | { type: "node"; node: Node };
 
-/**
- * Lower a call of an op to a Node with `id`: `recv` is already lowered, `args`
- * already reduced.
- */
+/** Lower a call of an op to a Node with `id`. */
 type OpLower = (recv: Node, args: LoweredArg[], id: NodeId) => Node;
 
-/**
- * How a plain (not all-caps, not `?`) word is read in some position: as a
- * literal, a lookup, or whatever the position the op itself is in reads as.
- */
-export type Default = "literal" | "lookup" | "inherit";
-
 export type OpDef = {
-  /** Canonical DSL name — what `word.NAME` uses. */
+  /** `word.NAME` */
   name: string;
-  /** Alternate spellings that behave identically (e.g. `around` → insert). */
-  aliases?: string[];
-  /** One-line description; completion detail text. Lifted from Wordset docs. */
+  /** One-line description, used in completion details. */
   doc: string;
-  /** Param hint for completion, e.g. "word", "…index", "" for nullary. */
+  /**
+   * Param description, used in completion details, e.g. "word", "…index", "".
+   * TODO: allow this to be optional in the spec, rather than requiring ""
+   */
   params: string;
-  /** How to lower it. Omitted for the lookup-forcers, which act on the word
-   *  *before* it's lowered and so are handled specially in lower.ts. */
-  lower?: OpLower;
-  /** lookup / synonym / syn: force the receiver word to be a lookup. */
-  forcesLookup?: boolean;
-  /** How a plain word is read as this op's receiver. */
-  receiver: Default;
-  /** How a plain word is read as a word argument. */
-  args?: Default;
+  lower: OpLower;
+  /**
+   * If this op's receiver is usually a literal.
+   * TODO: the boolean is a bit unseemly, we should probably use "literal" | "lookup"
+   */
+  literalReceiver?: boolean;
 };
 
 // Argument validators + combinators.
@@ -81,18 +73,6 @@ function numbers(op: string, args: LoweredArg[]): number[] {
   });
 }
 
-function oneNumber(op: string, args: LoweredArg[]): number {
-  expectArgs(op, args, 1);
-  return numbers(op, args)[0]!;
-}
-
-function offset(n: number): 0 | 1 {
-  if (n !== 0 && n !== 1) {
-    throw new Error(`alternate expects an offset of 0 or 1, got ${n}`);
-  }
-  return n;
-}
-
 function replaceAt(op: string, r: Node, args: LoweredArg[], id: NodeId): Node {
   if (args.length < 2) {
     throw new Error(`${op} expects indices and a replacement word`);
@@ -117,267 +97,265 @@ const nullary =
     return fn(r, id);
   };
 
-const unary = (op: UnaryOp): OpLower =>
-  nullary(op, (r, id) => ({ id, op, children: [r] }));
+const unary = (name: string, op: UnaryOp): OpLower =>
+  nullary(name, (r, id) => ({ id, op, children: [r] }));
 
-const selectIndices = (op: string, indices: number[]): OpLower =>
-  nullary(op, (r, id) => ({ id, op: "select", indices, children: [r] }));
+const indicesOp = (
+  name: string,
+  op: "select" | "remove",
+  indices: number[],
+): OpLower => nullary(name, (r, id) => ({ id, op, indices, children: [r] }));
 
-const nodeArg =
-  (op: string, fn: (r: Node, x: Node, id: NodeId) => Node): OpLower =>
-  (r, a, id) =>
-    fn(r, oneNode(op, a), id);
+const alternate = (name: string, offset: 0 | 1): OpLower =>
+  nullary(name, (r, id) => ({ id, op: "alternate", offset, children: [r] }));
 
-const binary = (op: BinaryOp): OpLower =>
-  nodeArg(op, (r, x, id) => ({ id, op, children: [r, x] }));
-
-const indicesArg =
-  (op: "select" | "remove"): OpLower =>
-  (r, a, id) => ({
+const slice = (
+  name: string,
+  selections: Selection[],
+  mode: SliceSpec["mode"],
+): OpLower =>
+  nullary(name, (r, id) => ({
     id,
-    op,
-    indices: numbers(op, a),
+    op: "slice",
+    selections,
+    mode,
     children: [r],
-  });
+  }));
 
 const twoNodeArg =
   (op: "replace" | "replaceAll"): OpLower =>
   (r, a, id) => ({ id, op, children: [r, ...twoNodes(op, a)] });
 
-/** The single source of truth for DSL ops: name, docs, and how to lower. */
+const range = (start: IndexExpr | null, stop: IndexExpr | null): Selection => ({
+  kind: "range",
+  start,
+  stop,
+  step: null,
+});
+
+const heartStart: IndexExpr = {
+  op: "//",
+  left: { op: "-", left: "n", right: 1 },
+  right: 2,
+};
+const heart = range(heartStart, { op: "-", left: "n", right: heartStart });
+
+const halfway: IndexExpr = { op: "/", left: "n", right: 2 };
+
+/**
+ * Source of truth for DSL ops. Operators (`in`, `+`, `-`, `|`, `=`), slices,
+ * and `?` are handled in lower.ts.
+ */
 export const OPS: OpDef[] = [
-  // nullary cryptic transformations
+  // cryptic transformations
   {
     name: "anagram",
     params: "",
-    doc: "Anagrams: THIS*",
-    lower: unary("anagram"),
-    receiver: "literal",
+    doc: "Anagram: THIS*",
+    lower: unary("anagram", "anagram"),
+    literalReceiver: true,
   },
   {
     name: "reverse",
     params: "",
     doc: "Reverse: SIHT<",
-    lower: unary("reverse"),
-    receiver: "lookup",
+    lower: unary("reverse", "reverse"),
   },
   {
-    name: "substring",
+    name: "hidden",
     params: "",
     doc: "Hidden word: _HI_",
-    lower: unary("substring"),
-    receiver: "literal",
+    lower: unary("hidden", "substring"),
+    literalReceiver: true,
   },
   {
     name: "homophone",
     params: "",
-    doc: 'Homophone: "THIS"',
-    lower: unary("homophone"),
-    receiver: "lookup",
+    doc: "Homophone",
+    lower: unary("homophone", "homophone"),
   },
   {
-    name: "prefix",
-    params: "",
-    doc: "Proper prefix of each word: TH_",
-    lower: unary("prefix"),
-    receiver: "literal",
+    name: "rotate",
+    params: "shift?",
+    doc: "Rotate letters: (-t)HIS(T)",
+    lower: (r, a, id) => {
+      if (a.length > 1) {
+        throw new Error(`rotate expects 0 or 1 argument(s), got ${a.length}`);
+      }
+      const shift = a.length === 0 ? null : numbers("rotate", a)[0]!;
+      return { id, op: "rotate", shift, children: [r] };
+    },
   },
-  {
-    name: "suffix",
-    params: "",
-    doc: "Proper suffix of each word: _IS",
-    lower: unary("suffix"),
-    receiver: "literal",
-  },
-  {
-    name: "behead",
-    params: "",
-    doc: "Delete a leading substring: (-t)HIS",
-    lower: unary("behead"),
-    receiver: "inherit",
-  },
-  {
-    name: "curtail",
-    params: "",
-    doc: "Delete a trailing substring: THI(-s)",
-    lower: unary("curtail"),
-    receiver: "inherit",
-  },
-  {
-    name: "ends",
-    params: "",
-    doc: "Delete a middle substring: T(-hi)S",
-    lower: unary("ends"),
-    receiver: "literal",
-  },
-  {
-    name: "centers",
-    params: "",
-    doc: "Center letters of each word: _HI_",
-    lower: unary("centers"),
-    receiver: "literal",
-  },
+  // TODO: actually represent this in the dsl
   {
     name: "wordlike",
     params: "",
     doc: "Keep only word-like results",
-    lower: unary("wordlike"),
-    receiver: "inherit",
+    lower: unary("wordlike", "wordlike"),
   },
+
+  // exact positional ops
   {
-    name: "head",
+    name: "first",
     params: "",
     doc: "First letter of each word: T_",
-    lower: selectIndices("head", [0]),
-    receiver: "literal",
+    lower: indicesOp("first", "select", [0]),
+    literalReceiver: true,
   },
   {
-    name: "tail",
+    name: "last",
     params: "",
     doc: "Last letter of each word: _S",
-    lower: selectIndices("tail", [-1]),
-    receiver: "literal",
+    lower: indicesOp("last", "select", [-1]),
+    literalReceiver: true,
+  },
+  {
+    name: "behead",
+    params: "",
+    doc: "Drop the first letter: (-t)HIS",
+    lower: indicesOp("behead", "remove", [0]),
+  },
+  {
+    name: "curtail",
+    params: "",
+    doc: "Drop the last letter: THI(-s)",
+    lower: indicesOp("curtail", "remove", [-1]),
+  },
+  {
+    name: "ends",
+    params: "",
+    doc: "First and last letters: T_S",
+    lower: indicesOp("ends", "select", [0, -1]),
+    literalReceiver: true,
+  },
+  {
+    name: "inner",
+    params: "",
+    doc: "Drop first and last letters: (-t)HI(-s)",
+    lower: indicesOp("inner", "remove", [0, -1]),
+  },
+  {
+    name: "heart",
+    params: "",
+    doc: "Middle letter or two: _HI_",
+    lower: slice("heart", [heart], "keep"),
+    literalReceiver: true,
+  },
+  {
+    name: "heartless",
+    params: "",
+    doc: "Drop the middle letter or two: T(-hi)S",
+    lower: slice("heartless", [heart], "delete"),
+  },
+  {
+    name: "evens",
+    params: "",
+    doc: "Letters 2, 4, …: tHiS",
+    lower: alternate("evens", 1),
+    literalReceiver: true,
+  },
+  {
+    name: "odds",
+    params: "",
+    doc: "Letters 1, 3, …: ThIs",
+    lower: alternate("odds", 0),
+    literalReceiver: true,
+  },
+  {
+    name: "firstHalf",
+    params: "",
+    doc: "First half: TH_",
+    lower: slice("firstHalf", [range(null, halfway)], "keep"),
+    literalReceiver: true,
+  },
+  {
+    name: "secondHalf",
+    params: "",
+    doc: "Second half: _IS",
+    lower: slice("secondHalf", [range(halfway, null)], "keep"),
+    literalReceiver: true,
+  },
+  {
+    name: "half",
+    params: "",
+    doc: "First or second half: TH_ or _IS",
+    lower: slice("half", [range(null, halfway), range(halfway, null)], "keep"),
+    literalReceiver: true,
   },
 
-  // one-wordset ops
+  // any-length positional ops
   {
-    name: "concat",
-    params: "word",
-    doc: "Concat: THIS+OTHER",
-    lower: binary("concat"),
-    receiver: "inherit",
-    args: "inherit",
+    name: "prefix",
+    params: "",
+    doc: "Any proper prefix of each word: TH_",
+    lower: unary("prefix", "prefix"),
+    literalReceiver: true,
   },
   {
-    name: "insert",
-    aliases: ["around"],
-    params: "word",
-    doc: "Containment: TH(OTHER)IS",
-    lower: binary("insert"),
-    receiver: "lookup",
-    args: "lookup",
+    name: "suffix",
+    params: "",
+    doc: "Any proper suffix of each word: _IS",
+    lower: unary("suffix", "suffix"),
   },
   {
-    name: "inside",
-    params: "word",
-    doc: "Insert this into other: O(THIS)THER",
-    lower: nodeArg("inside", (r, x, id) => ({
-      id,
-      op: "insert",
-      children: [x, r],
-    })),
-    receiver: "lookup",
-    args: "lookup",
+    name: "core",
+    params: "",
+    doc: "Drop the same number of letters from each end: _HI_",
+    lower: unary("core", "centers"),
+    literalReceiver: true,
   },
   {
-    name: "delete",
-    params: "word",
-    doc: "Delete a subsequence: TH(-other)IS",
-    lower: binary("delete"),
-    receiver: "inherit",
-    args: "lookup",
-  },
-  {
-    name: "deleteAll",
-    params: "word",
-    doc: "Delete every appearance of a subsequence",
-    lower: binary("deleteAll"),
-    receiver: "inherit",
-    args: "lookup",
-  },
-  {
-    name: "union",
-    params: "word",
-    doc: "Union of two wordsets",
-    lower: nodeArg("union", (r, x, id) => ({
-      id,
-      op: "union",
-      children: [r, x],
-    })),
-    receiver: "inherit",
-    args: "inherit",
+    name: "gut",
+    params: "",
+    doc: "Delete any middle substring: T(-hi)S",
+    lower: unary("gut", "ends"),
+    literalReceiver: true,
   },
 
-  // number ops
+  // index ops
   {
-    name: "index",
-    params: "index",
-    doc: "Keep the letter at one index",
+    name: "drop",
+    params: "…index",
+    doc: "Drop letters at indices: TH(-i)S",
     lower: (r, a, id) => ({
       id,
-      op: "select",
-      indices: [oneNumber("index", a)],
+      op: "remove",
+      indices: numbers("drop", a),
       children: [r],
     }),
-    receiver: "literal",
-  },
-  {
-    name: "select",
-    params: "…index",
-    doc: "Keep letters at indices: _I_",
-    lower: indicesArg("select"),
-    receiver: "literal",
-  },
-  {
-    name: "remove",
-    params: "…index",
-    doc: "Remove letters at indices: TH_S",
-    lower: indicesArg("remove"),
-    receiver: "lookup",
-  },
-  {
-    name: "alternate",
-    params: "offset",
-    doc: "Alternating letters: ThIs or tHiS",
-    lower: (r, a, id) => ({
-      id,
-      op: "alternate",
-      offset: offset(oneNumber("alternate", a)),
-      children: [r],
-    }),
-    receiver: "literal",
-  },
-
-  // replacement ops
-  {
-    name: "replace",
-    params: "word, word",
-    doc: "Replace a subsequence: T(from→TO)S",
-    lower: twoNodeArg("replace"),
-    receiver: "lookup",
-    args: "lookup",
-  },
-  {
-    name: "replaceAll",
-    params: "word, word",
-    doc: "Replace every appearance of a subsequence",
-    lower: twoNodeArg("replaceAll"),
-    receiver: "lookup",
-    args: "lookup",
   },
   {
     name: "replaceAt",
     params: "…index, word",
     doc: "Replace letters at indices with a word",
     lower: (r, a, id) => replaceAt("replaceAt", r, a, id),
-    receiver: "lookup",
-    args: "lookup",
   },
 
-  // lookup-forcers (handled specially in lower.ts, before lowering the word)
+  // word-argument ops
   {
-    name: "synonym",
-    aliases: ["syn", "lookup"],
-    params: "",
-    doc: "Force a lookup (synonym/abbreviation)",
-    forcesLookup: true,
-    receiver: "lookup",
+    name: "replace",
+    params: "word, word",
+    doc: "Replace a subsequence: T(from→TO)S",
+    lower: twoNodeArg("replace"),
+  },
+  {
+    name: "replaceAll",
+    params: "word, word",
+    doc: "Replace every appearance of a subsequence",
+    lower: twoNodeArg("replaceAll"),
+  },
+  {
+    name: "deleteAll",
+    params: "word",
+    doc: "Delete every appearance of a subsequence",
+    lower: (r, a, id) => ({
+      id,
+      op: "deleteAll",
+      children: [r, oneNode("deleteAll", a)],
+    }),
   },
 ];
 
-/** Every op name and alias mapped to its definition. */
 export const OP_BY_NAME = new Map<string, OpDef>(
-  OPS.flatMap((op) =>
-    [op.name, ...(op.aliases ?? [])].map((n) => [n, op] as const),
-  ),
+  OPS.map((op) => [op.name, op] as const),
 );

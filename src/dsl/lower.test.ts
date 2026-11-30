@@ -4,7 +4,11 @@ import { Wordset } from "../wordset.js";
 import { toAST } from "./ast.js";
 import { lower, query } from "./dsl.js";
 
-/** Each word in `input`'s lowering, as `TEXT` (literal) or `text?` (lookup). */
+const lowered = (input: string) => lower(toAST(input)).node;
+const warnings = (input: string) =>
+  lower(toAST(input)).warnings.map((w) => w.code);
+
+/** Lower an input word to either literal or lookup. */
 function words(input: string): string[] {
   const out: string[] = [];
   const visit = (node: Node) => {
@@ -16,93 +20,123 @@ function words(input: string): string[] {
       node.children.forEach(visit);
     }
   };
-  visit(lower(toAST(input)));
+  visit(lowered(input));
   return out;
 }
 
 describe("lower", () => {
-  test("a plain word at the top or beside = is a lookup", () => {
-    expect(words("fruits")).toEqual(["fruits?"]);
-    expect(words("apple = fruits")).toEqual(["apple?", "fruits?"]);
-  });
-
-  test("caps forces a literal, ? forces a lookup", () => {
-    expect(words("LOG")).toEqual(["LOG"]);
-    // = puts the cheaper side first.
-    expect(words("_ + LOG = TAGALOG")).toEqual(["TAGALOG", "LOG"]);
-    expect(words("pets?.head")).toEqual(["pets?"]);
-  });
-
-  test("ops have their own defaults", () => {
-    expect(words("pets.head")).toEqual(["PETS"]);
-    expect(words("pets*")).toEqual(["PETS"]);
-    expect(words("profit<")).toEqual(["profit?"]);
-    expect(words("apps.around(laze)")).toEqual(["apps?", "laze?"]);
-  });
-
-  test("+ passes along the default of where it is", () => {
+  test("bare words are lookups; quotes and caps are literals", () => {
     expect(words("weight + time period")).toEqual(["weight?", "time period?"]);
-    expect(words("(apostle + second rate?)*")).toEqual([
-      "APOSTLE",
-      "second rate?",
-    ]);
-    expect(words("prefix:shivering + tree trunk = Asian language")).toEqual([
-      "asian language?",
-      "SHIVERING",
-      "tree trunk?",
-    ]);
-    expect(words('*("opens menus" + often.prefix) + confused')).toEqual([
-      "OPENS MENUS",
-      "OFTEN",
-      "confused?",
-    ]);
+    expect(words('"tad"* + LOG')).toEqual(["TAD", "LOG"]);
+    expect(words("profit<")).toEqual(["profit?"]);
   });
 
-  test("delete's receiver inherits", () => {
-    expect(words("(relaxes + opens.delete(often[0]))*")).toEqual([
-      "RELAXES",
-      "OPENS",
-      "OFTEN",
+  test("? forces a lookup, even on quoted or caps words", () => {
+    expect(words('"mine, informally"? + brilliance')).toEqual([
+      "mine, informally?",
+      "brilliance?",
     ]);
-    expect(words("Drain.delete(energy)")).toEqual(["drain?", "energy?"]);
+    expect(words("NASA?")).toEqual(["nasa?"]);
+  });
+
+  test("in, -, and | lower to insert, delete, and union", () => {
+    expect(lowered("a in b")).toMatchObject({
+      op: "insert",
+      children: [{ text: "b" }, { text: "a" }],
+    });
+    expect(lowered("a - b")).toMatchObject({
+      op: "delete",
+      children: [{ text: "a" }, { text: "b" }],
+    });
+    expect(lowered("b around a")).toMatchObject({
+      op: "insert",
+      children: [{ text: "b" }, { text: "a" }],
+    });
+    expect(lowered("b from a")).toMatchObject({
+      op: "delete",
+      children: [{ text: "a" }, { text: "b" }],
+    });
+    expect(lowered("a | b | (c | d)")).toMatchObject({
+      op: "union",
+      children: [{ text: "a" }, { text: "b" }, { text: "c" }, { text: "d" }],
+    });
+  });
+
+  test("named positional ops", () => {
+    expect(lowered("x.first")).toMatchObject({ op: "select", indices: [0] });
+    expect(lowered("x.behead")).toMatchObject({ op: "remove", indices: [0] });
+    expect(lowered("x.ends")).toMatchObject({ op: "select", indices: [0, -1] });
+    expect(lowered("x.inner")).toMatchObject({
+      op: "remove",
+      indices: [0, -1],
+    });
+    expect(lowered("x.evens")).toMatchObject({ op: "alternate", offset: 1 });
+    expect(lowered("x.core")).toMatchObject({ op: "centers" });
+    expect(lowered("x.gut")).toMatchObject({ op: "ends" });
+    expect(lowered("x.hidden")).toMatchObject({ op: "substring" });
+    expect(lowered("x.heartless")).toMatchObject({
+      op: "slice",
+      mode: "delete",
+    });
+    expect(lowered("x.rotate")).toMatchObject({ op: "rotate", shift: null });
+    expect(lowered("x.rotate(2)")).toMatchObject({ op: "rotate", shift: 2 });
+  });
+
+  test("slices", () => {
+    expect(lowered('"gems"[:2]')).toMatchObject({
+      op: "slice",
+      mode: "keep",
+      selections: [{ kind: "range", start: null, stop: 2, step: null }],
+    });
+    expect(lowered("x[[1]]")).toMatchObject({
+      op: "eachWord",
+      body: {
+        op: "slice",
+        selections: [{ kind: "at", indices: [1] }],
+        children: [{ op: "word" }],
+      },
+      children: [{ op: "synonym", text: "x" }],
+    });
+    expect(lowered("x[[.heart<]]")).toMatchObject({
+      op: "eachWord",
+      body: {
+        op: "reverse",
+        children: [{ op: "slice", children: [{ op: "word" }] }],
+      },
+    });
   });
 
   test("ids are spans", () => {
-    expect(lower(toAST("pets.head"))).toEqual({
-      id: "0-9",
+    expect(lowered('"pets".first')).toEqual({
+      id: "0-12",
       op: "select",
       indices: [0],
-      children: [{ id: "0-4", op: "literal", text: "pets" }],
+      children: [{ id: "0-6", op: "literal", text: "pets" }],
     });
   });
 
   test("= materializes the cheaper side", () => {
     const sides = (input: string) => {
-      const node = lower(toAST(input));
+      const node = lowered(input);
       return node.op === "intersect" ? node.children.map((c) => c.op) : [];
     };
-    expect(sides("tad* = escort")).toEqual(["synonym", "anagram"]);
-    expect(sides("escort = tad*")).toEqual(["synonym", "anagram"]);
+    expect(sides('"tad"* = escort')).toEqual(["synonym", "anagram"]);
+    expect(sides('escort = "tad"*')).toEqual(["synonym", "anagram"]);
   });
 
   test("= _(pattern) matches the other side against the pattern", () => {
-    expect(lower(toAST("x = _(5 5)"))).toEqual({
+    expect(lowered("x = _(5 5)")).toEqual({
       id: "0-10",
       op: "match",
       pattern: "^.{5}.{5}$",
       children: [{ id: "0-1", op: "synonym", text: "x" }],
     });
-    expect(lower(toAST("_(??A???) = x"))).toMatchObject({
-      op: "match",
-      children: [{ op: "synonym" }],
-    });
-    // Left-associative, so the pattern wraps the definition and wordplay.
-    expect(lower(toAST("escort = tad* = _(6)"))).toMatchObject({
+    expect(lowered('escort = "tad"* = _(6)')).toMatchObject({
       op: "match",
       pattern: "^.{6}$",
       children: [{ op: "intersect" }],
     });
-    expect(lower(toAST("x = _"))).toMatchObject({
+    expect(lowered("x = _")).toMatchObject({
       op: "match",
       pattern: "^.*$",
       children: [{ op: "synonym" }],
@@ -110,7 +144,7 @@ describe("lower", () => {
   });
 
   test("_(pattern) elsewhere is a match around any", () => {
-    expect(lower(toAST("_(4) + LOG"))).toMatchObject({
+    expect(lowered("_(4) + LOG")).toMatchObject({
       op: "concat",
       children: [
         {
@@ -126,9 +160,39 @@ describe("lower", () => {
 
   test("bad ops and args throw", () => {
     expect(() => query("pets.nope")).toThrow(/unknown op/);
-    expect(() => query("pets.head(3)")).toThrow(/expects 0/);
-    expect(() => query("pets.alternate(2)")).toThrow(/offset of 0 or 1/);
+    expect(() => query("pets.first(3)")).toThrow(/expects 0/);
+    expect(() => query("pets.rotate(1, 2)")).toThrow(/0 or 1/);
     expect(() => query("(pets + dogs)?")).toThrow(/lookup/);
+    expect(() => query("pets.around(dogs)")).toThrow(/syntax error/);
+  });
+});
+
+describe("warnings", () => {
+  test("bare words where literals are expected", () => {
+    expect(warnings("tad*")).toEqual(["bare-in-literal-position"]);
+    expect(warnings("unbroken chain.hidden")).toEqual([
+      "bare-in-literal-position",
+    ]);
+    expect(warnings("x[0]")).toEqual(["bare-in-literal-position"]);
+    expect(warnings("finish.first")).toEqual(["bare-in-literal-position"]);
+    expect(warnings("torrid news[[.heart]]")).toEqual([
+      "bare-in-literal-position",
+    ]);
+  });
+
+  test("no warning when marked, or where lookups are common", () => {
+    expect(warnings('"tad"*')).toEqual([]);
+    expect(warnings("TAD*")).toEqual([]);
+    expect(warnings("tad?*")).toEqual([]);
+    expect(warnings("profit<")).toEqual([]);
+    expect(warnings("noble.behead")).toEqual([]);
+    expect(warnings("rice cake - heavy")).toEqual([]);
+  });
+
+  test("a literal as the whole query", () => {
+    expect(warnings('"tad"')).toEqual(["literal-at-top"]);
+    expect(warnings('escort = "tad"')).toEqual(["literal-at-top"]);
+    expect(warnings('"tad" + profit')).toEqual([]);
   });
 });
 
@@ -140,46 +204,37 @@ describe("query", () => {
     });
   });
 
-  test("head/tail and index lower to select", async () => {
-    expect(await query("pets.head").all()).toEqual([
-      expect.objectContaining({ words: ["P"], description: "P_" }),
+  const joined = async (input: string) =>
+    (await query(input).all()).map((d) => d.joined);
+
+  test("query works", async () => {
+    expect(await joined('"rebel".heartless')).toEqual(["REEL"]);
+    expect(await joined('"deviant".inner<')).toEqual(["NAIVE"]);
+    expect(await joined('"shrieked".half<')).toContain("DEKE");
+    expect(await joined('"agogo".evens')).toEqual(["GG"]);
+    expect(await joined('"tsar".rotate(2)')).toEqual(["ARTS"]);
+    expect(await joined('"more".half in "salzburg".ends')).toEqual([
+      "SMOG",
+      "SREG",
     ]);
-    expect(await query("might[-1]").all()).toEqual([
-      expect.objectContaining({ words: ["T"], description: "_T" }),
-    ]);
-    const joined = async (input: string) =>
-      (await query(input).all()).map((d) => d.joined);
-    expect(await joined("pets[0]")).toEqual(await joined("pets.head"));
+    expect(await joined('"friend".drop(2, 5)')).toEqual(["FREN"]);
+    expect(await joined('"pine elm yew"[[1]]')).toEqual(["ILE"]);
+    expect(await joined('"any major tycoons"[[.heart]]')).toEqual(["NJO"]);
+    expect(await joined('"torrid news"[[.heart]]<')).toEqual(["WERR"]);
+    expect(await joined('"shrieked".secondHalf<')).toEqual(["DEKE"]);
+    expect(await joined('"deviant".firstHalf')).toEqual(["DEV", "DEVI"]);
   });
 
-  test("around and inside are the two containment directions", async () => {
-    expect(await query("APPS.around(LAZE)").all()).toEqual([
-      expect.objectContaining({
-        words: ["ALAZEPPS"],
-        description: "A(LAZE)PPS",
-      }),
-      expect.objectContaining({
-        words: ["APLAZEPS"],
-        description: "AP(LAZE)PS",
-      }),
-      expect.objectContaining({
-        words: ["APPLAZES"],
-        description: "APP(LAZE)S",
-      }),
+  test("in works", async () => {
+    expect(await query('"us" in "claim"').all()).toEqual([
+      expect.objectContaining({ description: "C(US)LAIM" }),
+      expect.objectContaining({ description: "CL(US)AIM" }),
+      expect.objectContaining({ description: "CLA(US)IM" }),
+      expect.objectContaining({ description: "CLAI(US)M" }),
     ]);
-    expect(await query("APPS.inside(LAZE)").all()).toEqual([
-      expect.objectContaining({
-        words: ["LAPPSAZE"],
-        description: "L(APPS)AZE",
-      }),
-      expect.objectContaining({
-        words: ["LAAPPSZE"],
-        description: "LA(APPS)ZE",
-      }),
-      expect.objectContaining({
-        words: ["LAZAPPSE"],
-        description: "LAZ(APPS)E",
-      }),
-    ]);
+  });
+
+  test("first is both whole and mapped", async () => {
+    expect(await joined('"giant cave".first')).toEqual(["GC", "G"]);
   });
 });
