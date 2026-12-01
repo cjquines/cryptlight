@@ -65,8 +65,8 @@ export type Node = NodeBase &
     | { op: "alternate"; offset: 0 | 1; children: [of: Node] }
     | ({ op: "slice"; children: [of: Node] } & SliceSpec)
     | { op: "eachWord"; body: Node; children: [of: Node] }
-    /** The word eachWord applies its body to. TODO: better op name? hole? */
-    | { op: "word" }
+    /** The word eachWord applies its body to. */
+    | { op: "hole" }
     | { op: "rotate"; shift: number | null; children: [of: Node] }
     | { op: "remove" | "select"; indices: number[]; children: [of: Node] }
     | { op: "match"; pattern: string; children: [of: Node] }
@@ -94,7 +94,7 @@ export function build(root: Node): Wordset {
   return buildTree(root, null);
 }
 
-/** Build `root`, with `word` standing in for `word` leaves (see eachWord). */
+/** Build `root`, with `word` standing in for `hole` leaves (see eachWord). */
 function buildTree(root: Node, word: Wordset | null): Wordset {
   const seen = new Set<NodeId>();
 
@@ -136,9 +136,9 @@ function buildOp(
   word: Wordset | null,
 ): Wordset {
   switch (node.op) {
-    case "word":
+    case "hole":
       if (!word) {
-        throw new Error(`word leaf outside eachWord: ${node.id}`);
+        throw new Error(`hole outside eachWord: ${node.id}`);
       }
       return word;
     case "eachWord": {

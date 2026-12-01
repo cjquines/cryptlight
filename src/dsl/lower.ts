@@ -1,6 +1,6 @@
 import type { Node, NodeId } from "../node.js";
 import { DslError } from "./ast.js";
-import type { Any, Arg, Binary, Call, Expr, Span } from "./ast.js";
+import type { Arg, Binary, Call, Expr, Pattern, Span } from "./ast.js";
 import type { LoweredArg } from "./ops.js";
 import { OP_BY_NAME } from "./ops.js";
 
@@ -49,7 +49,7 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
       }
       return { id, op: literal ? "literal" : "synonym", text: expr.text };
     }
-    case "any": {
+    case "pattern": {
       const any: Node = { id, op: "any", length: [0, null] };
       return expr.pattern === null
         ? any
@@ -63,10 +63,10 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
     case "intersect": {
       const [l, r] = [expr.left, expr.right];
       // One side is a pattern (or bare `_`): match the other side against it.
-      if (l.type === "any" && r.type !== "any") {
+      if (l.type === "pattern" && r.type !== "pattern") {
         return matchAgainst(l, r, id, warnings);
       }
-      if (r.type === "any" && l.type !== "any") {
+      if (r.type === "pattern" && l.type !== "pattern") {
         return matchAgainst(r, l, id, warnings);
       }
       const left = go(l, "top");
@@ -98,7 +98,7 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
       };
     }
     case "hole": {
-      return { id: `${id}/word`, op: "word" };
+      return { id: `${id}/hole`, op: "hole" };
     }
     case "call": {
       return lowerCall(expr, id, warnings);
@@ -108,7 +108,7 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
 
 /** Lowering an `=` to match. */
 function matchAgainst(
-  any: Any,
+  pattern: Pattern,
   other: Expr,
   id: NodeId,
   warnings: Warning[],
@@ -116,7 +116,7 @@ function matchAgainst(
   return {
     id,
     op: "match",
-    pattern: any.pattern ?? "^.*$",
+    pattern: pattern.pattern ?? "^.*$",
     children: [lowerExpr(other, "top", warnings)],
   };
 }
@@ -165,9 +165,9 @@ function lowerCall(
 ): Node {
   const { recv, op, args } = call;
 
-  if (op === "lookup") {
+  if (op === "synonym") {
     if (recv.type !== "word") {
-      throw new DslError("? can only mark a word as a lookup", call.span);
+      throw new DslError("? can only mark a word as a synonym", call.span);
     }
     return { id, op: "synonym", text: recv.text };
   }
@@ -184,7 +184,7 @@ function lowerCall(
 
   const loweredRecv = lowerExpr(
     recv,
-    def.literalReceiver ? "literal" : "other",
+    def.receiver === "literal" ? "literal" : "other",
     warnings,
   );
   const loweredArgs = args.map(loweredArg);

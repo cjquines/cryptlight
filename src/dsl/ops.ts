@@ -19,17 +19,11 @@ export type OpDef = {
   name: string;
   /** One-line description, used in completion details. */
   doc: string;
-  /**
-   * Param description, used in completion details, e.g. "word", "…index", "".
-   * TODO: allow this to be optional in the spec, rather than requiring ""
-   */
-  params: string;
+  /** Param description, used in completion details, e.g. "word", "…index". */
+  params?: string;
   lower: OpLower;
-  /**
-   * If this op's receiver is usually a literal.
-   * TODO: the boolean is a bit unseemly, we should probably use "literal" | "lookup"
-   */
-  literalReceiver?: boolean;
+  /** How this op's receiver is usually read, if it's usually one way. */
+  receiver?: "literal" | "synonym";
 };
 
 // Argument validators + combinators.
@@ -150,27 +144,23 @@ export const OPS: OpDef[] = [
   // cryptic transformations
   {
     name: "anagram",
-    params: "",
     doc: "Anagram: THIS*",
     lower: unary("anagram", "anagram"),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "reverse",
-    params: "",
     doc: "Reverse: SIHT<",
     lower: unary("reverse", "reverse"),
   },
   {
     name: "hidden",
-    params: "",
     doc: "Hidden word: _HI_",
     lower: unary("hidden", "substring"),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "homophone",
-    params: "",
     doc: "Homophone",
     lower: unary("homophone", "homophone"),
   },
@@ -189,7 +179,6 @@ export const OPS: OpDef[] = [
   // TODO: actually represent this in the dsl
   {
     name: "wordlike",
-    params: "",
     doc: "Keep only word-like results",
     lower: unary("wordlike", "wordlike"),
   },
@@ -197,119 +186,102 @@ export const OPS: OpDef[] = [
   // exact positional ops
   {
     name: "first",
-    params: "",
     doc: "First letter of each word: T_",
     lower: indicesOp("first", "select", [0]),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "last",
-    params: "",
     doc: "Last letter of each word: _S",
     lower: indicesOp("last", "select", [-1]),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "behead",
-    params: "",
     doc: "Drop the first letter: (-t)HIS",
     lower: indicesOp("behead", "remove", [0]),
   },
   {
     name: "curtail",
-    params: "",
     doc: "Drop the last letter: THI(-s)",
     lower: indicesOp("curtail", "remove", [-1]),
   },
   {
     name: "ends",
-    params: "",
     doc: "First and last letters: T_S",
     lower: indicesOp("ends", "select", [0, -1]),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "inner",
-    params: "",
     doc: "Drop first and last letters: (-t)HI(-s)",
     lower: indicesOp("inner", "remove", [0, -1]),
   },
   {
     name: "heart",
-    params: "",
     doc: "Middle letter or two: _HI_",
     lower: slice("heart", [heart], "keep"),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "heartless",
-    params: "",
     doc: "Drop the middle letter or two: T(-hi)S",
     lower: slice("heartless", [heart], "delete"),
   },
   {
     name: "evens",
-    params: "",
     doc: "Letters 2, 4, …: tHiS",
     lower: alternate("evens", 1),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "odds",
-    params: "",
     doc: "Letters 1, 3, …: ThIs",
     lower: alternate("odds", 0),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "firstHalf",
-    params: "",
     doc: "First half: TH_",
     lower: slice("firstHalf", [range(null, halfway)], "keep"),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "secondHalf",
-    params: "",
     doc: "Second half: _IS",
     lower: slice("secondHalf", [range(halfway, null)], "keep"),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "half",
-    params: "",
     doc: "First or second half: TH_ or _IS",
     lower: slice("half", [range(null, halfway), range(halfway, null)], "keep"),
-    literalReceiver: true,
+    receiver: "literal",
   },
 
   // any-length positional ops
   {
     name: "prefix",
-    params: "",
     doc: "Any proper prefix of each word: TH_",
     lower: unary("prefix", "prefix"),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "suffix",
-    params: "",
     doc: "Any proper suffix of each word: _IS",
     lower: unary("suffix", "suffix"),
   },
   {
     name: "core",
-    params: "",
     doc: "Drop the same number of letters from each end: _HI_",
     lower: unary("core", "centers"),
-    literalReceiver: true,
+    receiver: "literal",
   },
   {
     name: "gut",
-    params: "",
     doc: "Delete any middle substring: T(-hi)S",
     lower: unary("gut", "ends"),
-    literalReceiver: true,
+    receiver: "literal",
   },
 
   // index ops

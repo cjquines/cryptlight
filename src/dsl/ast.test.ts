@@ -188,11 +188,11 @@ describe("patterns", () => {
     ["?? A.??", "^..A...$"],
   ])("_(%s)", (input, pattern) => {
     expect(patternToRegex(input)).toBe(pattern);
-    expect(shape(`_(${input})`)).toEqual({ type: "any", pattern });
+    expect(shape(`_(${input})`)).toEqual({ type: "pattern", pattern });
   });
 
   test("plain _ has no pattern", () => {
-    expect(shape("_")).toEqual({ type: "any", pattern: null });
+    expect(shape("_")).toEqual({ type: "pattern", pattern: null });
   });
 
   test.each(["", "2_3", "a*"])("bad pattern throws: _(%s)", (input) => {
@@ -201,7 +201,7 @@ describe("patterns", () => {
 
   test("a pattern is one token", () => {
     expect(shape("x = _(??A???)")).toMatchObject({
-      right: { type: "any", pattern: "^..A...$" },
+      right: { type: "pattern", pattern: "^..A...$" },
     });
   });
 });

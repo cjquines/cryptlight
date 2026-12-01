@@ -4,8 +4,7 @@ import { parser } from "./parser.js";
 
 /**
  * A word or phrase, possibly quoted, possibly in caps;
- * `lower` converts to either literal or lookup.
- * TODO: we should be consistent abotu use of "synonym" and "lookup"
+ * `lower` converts to either literal or synonym.
  */
 export type Word = {
   type: "word";
@@ -18,11 +17,8 @@ function isCaps(text: string): boolean {
   return /\p{L}/u.test(text) && text === text.toUpperCase();
 }
 
-/**
- * `_(6)` is any string of len 6, similarly `_(??A???)`. Bare `_` is any.
- * TODO: rename this to Pattern
- */
-export type Any = { type: "any"; pattern: string | null };
+/** `_(6)` is any string of len 6, similarly `_(??A???)`. Bare `_` is any. */
+export type Pattern = { type: "pattern"; pattern: string | null };
 
 export function patternToRegex(input: string): string {
   const parts = [];
@@ -52,14 +48,14 @@ export type Arg = { type: "expr"; expr: Expr } | { type: "num"; value: number };
 const sigilToOp: Record<string, string> = {
   Anagram: "anagram",
   Reverse: "reverse",
-  Lookup: "lookup",
+  Synonym: "synonym",
 };
 
 function sigil(node: SyntaxNode): string {
   const s =
     node.getChild("Anagram") ??
     node.getChild("Reverse") ??
-    node.getChild("Lookup");
+    node.getChild("Synonym");
   return sigilToOp[s!.name]!;
 }
 
@@ -113,7 +109,7 @@ export type Each = { type: "each"; recv: Expr; body: Expr };
 export type Hole = { type: "hole" };
 
 export type Expr = (
-  Word | Any | Call | Binary | Intersect | Slice | Each | Hole
+  Word | Pattern | Call | Binary | Intersect | Slice | Each | Hole
 ) & { span: Span };
 export type Span = { from: number; to: number };
 
@@ -131,12 +127,12 @@ export class DslError extends Error {
 const exprNodes = new Set([
   "Word",
   "Literal",
-  "Any",
+  "Pattern",
   "Parenthesized",
   "Postfix",
   "Call",
   "Slice",
-  "EachWord",
+  "Map",
   "Prefix",
   "SigilPrefix",
   "In",
@@ -198,7 +194,7 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
         span,
       };
     }
-    case "Any": {
+    case "Pattern": {
       const raw = text(node);
       let pattern: string | null = null;
       if (raw !== "_") {
@@ -208,7 +204,7 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
           throw new DslError((error as Error).message, span);
         }
       }
-      return { type: "any", pattern, span };
+      return { type: "pattern", pattern, span };
     }
     case "Parenthesized": {
       return nodeToAST(input, exprChildren(node)[0]!);
@@ -239,7 +235,7 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
         span,
       };
     }
-    case "EachWord": {
+    case "Map": {
       let body: Expr = { type: "hole", span };
       const sliceBody = node.getChild("SliceBody");
       if (sliceBody) {

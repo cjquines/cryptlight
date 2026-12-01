@@ -14,7 +14,7 @@ describe("parser", () => {
       `"tad"* + profit<`,
       `Program(Concat(Postfix(Literal, Anagram), Postfix(Word, Reverse)))`,
     );
-    parses(`"mine, informally"?`, `Program(Postfix(Literal, Lookup))`);
+    parses(`"mine, informally"?`, `Program(Postfix(Literal, Synonym))`);
   });
 
   test("prefix sigils and prefix ops", () => {
@@ -55,11 +55,11 @@ describe("parser", () => {
     );
     parses(
       `x[[1]]`,
-      `Program(EachWord(Word, "[[", SliceBody(IndexList(IndexExpr(Number))), "]]"))`,
+      `Program(Map(Word, "[[", SliceBody(IndexList(IndexExpr(Number))), "]]"))`,
     );
     parses(
       `x[[.heart<]]`,
-      `Program(EachWord(Word, "[[", WordChain(WordStep(".", OpName), WordStep(Reverse)), "]]"))`,
+      `Program(Map(Word, "[[", WordChain(WordStep(".", OpName), WordStep(Reverse)), "]]"))`,
     );
     parses(
       `x[(n-1)//2:]`,
@@ -78,7 +78,7 @@ describe("parser", () => {
     );
   });
 
-  test("any", () => {
-    parses(`_ + LOG`, `Program(Concat(Any, Word))`);
+  test("pattern", () => {
+    parses(`_ + LOG`, `Program(Concat(Pattern, Word))`);
   });
 });

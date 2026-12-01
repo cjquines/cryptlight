@@ -8,7 +8,7 @@ const lowered = (input: string) => lower(toAST(input)).node;
 const warnings = (input: string) =>
   lower(toAST(input)).warnings.map((w) => w.code);
 
-/** Lower an input word to either literal or lookup. */
+/** Lower an input word to either literal or synonym. */
 function words(input: string): string[] {
   const out: string[] = [];
   const visit = (node: Node) => {
@@ -25,13 +25,13 @@ function words(input: string): string[] {
 }
 
 describe("lower", () => {
-  test("bare words are lookups; quotes and caps are literals", () => {
+  test("bare words are synonyms; quotes and caps are literals", () => {
     expect(words("weight + time period")).toEqual(["weight?", "time period?"]);
     expect(words('"tad"* + LOG')).toEqual(["TAD", "LOG"]);
     expect(words("profit<")).toEqual(["profit?"]);
   });
 
-  test("? forces a lookup, even on quoted or caps words", () => {
+  test("? forces a synonym, even on quoted or caps words", () => {
     expect(words('"mine, informally"? + brilliance')).toEqual([
       "mine, informally?",
       "brilliance?",
@@ -93,7 +93,7 @@ describe("lower", () => {
       body: {
         op: "slice",
         selections: [{ kind: "at", indices: [1] }],
-        children: [{ op: "word" }],
+        children: [{ op: "hole" }],
       },
       children: [{ op: "synonym", text: "x" }],
     });
@@ -101,7 +101,7 @@ describe("lower", () => {
       op: "eachWord",
       body: {
         op: "reverse",
-        children: [{ op: "slice", children: [{ op: "word" }] }],
+        children: [{ op: "slice", children: [{ op: "hole" }] }],
       },
     });
   });
@@ -162,7 +162,7 @@ describe("lower", () => {
     expect(() => query("pets.nope")).toThrow(/unknown op/);
     expect(() => query("pets.first(3)")).toThrow(/expects 0/);
     expect(() => query("pets.rotate(1, 2)")).toThrow(/0 or 1/);
-    expect(() => query("(pets + dogs)?")).toThrow(/lookup/);
+    expect(() => query("(pets + dogs)?")).toThrow(/synonym/);
     expect(() => query("pets.around(dogs)")).toThrow(/syntax error/);
   });
 });
@@ -180,7 +180,7 @@ describe("warnings", () => {
     ]);
   });
 
-  test("no warning when marked, or where lookups are common", () => {
+  test("no warning when marked, or where synonyms are common", () => {
     expect(warnings('"tad"*')).toEqual([]);
     expect(warnings("TAD*")).toEqual([]);
     expect(warnings("tad?*")).toEqual([]);

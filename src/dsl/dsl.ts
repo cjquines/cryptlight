@@ -5,12 +5,12 @@ import { lower } from "./lower.js";
 
 export { DslError, patternToRegex, toAST } from "./ast.js";
 export type {
-  Any,
   Arg,
   Binary,
   Call,
   Expr,
   Intersect,
+  Pattern,
   Slice,
   Span,
   Word,

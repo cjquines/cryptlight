@@ -17,12 +17,12 @@
 expression {
   Word |
   Literal |
-  Any |
+  Pattern |
   Parenthesized |
   Postfix |
   Call |
   Slice |
-  EachWord |
+  Map |
   Prefix |
   SigilPrefix |
   In |
@@ -41,12 +41,12 @@ Literal { quoted }
 
 Parenthesized { "(" expression ")" }
 
-// TODO: is the asymmetry between lookup being a sigil,
+// TODO: is the asymmetry between synonym being a sigil,
 // and literal being distinguished via quotes, okay?
-Postfix { expression !postfix (Anagram | Reverse | Lookup) }
+Postfix { expression !postfix (Anagram | Reverse | Synonym) }
 Anagram { "*" }
 Reverse { "<" }
-Lookup { "?" }
+Synonym { "?" }
 
 Call { expression !postfix "." OpName ArgList? }
 OpName { identifier }
@@ -73,8 +73,7 @@ IndexBinary {
   IndexExpr !plus ("+" | "-") IndexExpr
 }
 
-// TODO: should call this something like Map or whatever
-EachWord { expression !postfix "[[" (SliceBody | WordChain) "]]" }
+Map { expression !postfix "[[" (SliceBody | WordChain) "]]" }
 WordChain { WordStep+ }
 WordStep { "." OpName ArgList? | Anagram | Reverse }
 
@@ -106,8 +105,8 @@ kw<term> { @specialize[@name={term}]<identifier, term> }
   Number { $[0-9]+ }
   // Only `n` (the word's length), so `n-1` isn't a hyphenated word.
   indexName { "n" }
-  // `_` or `_(??A???)`. One token, so `?` isn't a lookup sigil.
-  Any { "_" ("(" ![)]* ")")? }
+  // `_` or `_(??A???)`. One token, so `?` isn't a synonym sigil.
+  Pattern { "_" ("(" ![)]* ")")? }
   "//" "/"
   "[[" "]]"
   "." "(" ")" "[" "]" ":" "+" "-" "=" "|" "*" "<" "?" ","
