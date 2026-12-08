@@ -1,10 +1,8 @@
 import * as Floating from "@floating-ui/react";
 import type { IndicatorMatch } from "cryptlight";
 import { useState } from "react";
-import "./Flashlight.css";
-import { useStore } from "./store";
 
-/** For phrase ending at `end`. */
+/** Indicator matches for the phrase starting at some token, ending at `end`. */
 type GroupedMatches = {
   end: number;
   phrase: string;
@@ -12,7 +10,7 @@ type GroupedMatches = {
 };
 
 function groupMatches(
-  line: { text: string }[],
+  tokens: { text: string }[],
   matches: IndicatorMatch[],
   start: number,
 ): GroupedMatches[] {
@@ -25,7 +23,7 @@ function groupMatches(
     .sort(([a], [b]) => a - b)
     .map(([end, matches]) => ({
       end,
-      phrase: line
+      phrase: tokens
         .slice(start, end + 1)
         .map((token) => token.text)
         .join("")
@@ -34,14 +32,8 @@ function groupMatches(
     }));
 }
 
-function FlashlightToken({
-  text,
-  phrases,
-}: {
-  text: string;
-  phrases: GroupedMatches[];
-}) {
-  const trimmed = text.trim();
+function Token({ text, phrases }: { text: string; phrases: GroupedMatches[] }) {
+  const trimmed = text.trimEnd();
   const hasTooltip = phrases.length > 0;
   const [tooltipActive, setTooltipActive] = useState(false);
   const { refs, floatingStyles, context } = Floating.useFloating({
@@ -60,7 +52,7 @@ function FlashlightToken({
   return (
     <>
       <span
-        className={`flashlight-token ${hasTooltip ? "has-tooltip" : ""}`}
+        className={`wb-token ${hasTooltip ? "has-tooltip" : ""}`}
         ref={(ref) => {
           refs.setReference(ref);
         }}
@@ -70,7 +62,7 @@ function FlashlightToken({
       </span>
       {hasTooltip && tooltipActive && (
         <div
-          className="flashlight-tooltip"
+          className="wb-tooltip"
           ref={(ref) => {
             refs.setFloating(ref);
           }}
@@ -78,8 +70,8 @@ function FlashlightToken({
           {...getFloatingProps()}
         >
           {phrases.map(({ end, phrase, matches }) => (
-            <div key={end} className="flashlight-tooltip-item">
-              <span className="flashlight-tooltip-phrase">{phrase}:</span>{" "}
+            <div key={end}>
+              <span className="wb-tooltip-phrase">{phrase}:</span>{" "}
               {matches
                 .map((match) => `${match.type} (${String(match.score)})`)
                 .join(", ")}
@@ -92,50 +84,19 @@ function FlashlightToken({
   );
 }
 
-function FlashlightOutput() {
-  const lemmatized = useStore((state) => state.lemmatizedMatcherInput);
-  const output = useStore((state) => state.matcherOutput);
-
-  return (
-    <div className="flashlight-output">
-      {lemmatized.map((line, i) => (
-        <div className="flashlight-line" key={i}>
-          {line.map((token, j) => (
-            <FlashlightToken
-              key={j}
-              text={token.text}
-              phrases={groupMatches(line, output[i] ?? [], j)}
-            />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function Flashlight() {
-  const matcherInput = useStore((state) => state.matcherInput);
-  const setMatcherInput = useStore((state) => state.setMatcherInput);
-  const sendMatcherInput = useStore((state) => state.sendMatcherInput);
-
-  return (
-    <div className="flashlight">
-      <div className="flashlight-input">
-        <textarea
-          value={matcherInput}
-          onChange={(e) => {
-            setMatcherInput(e.target.value);
-          }}
-        />
-        <button
-          onClick={() => {
-            sendMatcherInput();
-          }}
-        >
-          light
-        </button>
-      </div>
-      <FlashlightOutput />
-    </div>
-  );
+/** Clue tokens, each with a tooltip of the indicators starting there. */
+export function ClueText({
+  tokens,
+  indicators,
+}: {
+  tokens: { text: string }[];
+  indicators: IndicatorMatch[];
+}) {
+  return tokens.map((token, i) => (
+    <Token
+      key={i}
+      text={token.text}
+      phrases={groupMatches(tokens, indicators, i)}
+    />
+  ));
 }

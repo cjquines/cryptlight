@@ -331,3 +331,22 @@ export const OPS: OpDef[] = [
 export const OP_BY_NAME = new Map<string, OpDef>(
   OPS.map((op) => [op.name, op] as const),
 );
+
+/** The op each sigil's syntax node stands for. */
+const SIGIL_OPS: Partial<Record<string, string>> = {
+  Anagram: "anagram",
+  Reverse: "reverse",
+  Synonym: "synonym",
+};
+
+/** `synonym` isn't in OPS: `lower` handles it before looking ops up. */
+const SYNONYM_DOC = "Force a lookup (synonym/abbreviation)";
+
+/**
+ * The doc of an op, given an `OpName` syntax node's text, or the name of a
+ * sigil's syntax node (`Anagram`, `Reverse`, `Synonym`).
+ */
+export function opDoc(name: string): string | undefined {
+  const op = SIGIL_OPS[name] ?? name;
+  return op === "synonym" ? SYNONYM_DOC : OP_BY_NAME.get(op)?.doc;
+}

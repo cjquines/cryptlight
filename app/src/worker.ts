@@ -19,12 +19,8 @@ const MIN_CHUNK_MS = 100;
 
 export type WorkerInput =
   | { type: "download" }
-  | {
-      type: "input:indicators";
-      inputID: number;
-      lemmas: string[][];
-    }
-  | { type: "abort"; inputID: number }
+  /** Match indicators in one clue, all at once. */
+  | { type: "indicators:clue"; requestID: number; lemmas: string[] }
   | { type: "wordset:plan"; requestID: number; root: Node }
   | {
       type: "wordset:run";
@@ -40,8 +36,7 @@ export type WorkerInput =
 export type WorkerOutput =
   | { type: "ready"; what: "indicators" | "wordset" }
   | { type: "error"; error: string }
-  | { type: "output:indicators"; inputID: number; chunk: IndicatorMatch[][] }
-  | { type: "output:end"; inputID: number }
+  | { type: "indicators:clue"; requestID: number; matches: IndicatorMatch[] }
   | { type: "wordset:plan"; requestID: number; plan: PlanData }
   | {
       type: "wordset:results";
@@ -64,11 +59,8 @@ self.addEventListener("message", ({ data }: { data: WorkerInput }) => {
     case "download":
       download();
       return;
-    case "input:indicators":
-      matchIndicators(data.inputID, data.lemmas);
-      return;
-    case "abort":
-      abortIndicators(data.inputID);
+    case "indicators:clue":
+      matchClueIndicators(data.requestID, data.lemmas);
       return;
     case "wordset:plan":
       planWordset(data.requestID, data.root);
@@ -106,64 +98,16 @@ function download() {
 // indicators:
 
 let matcher: IndicatorMatcher | null = null;
-let inputID: number | null = null;
-let outputGenerators: (Generator<IndicatorMatch> | null)[] | null = null;
-
-function abortIndicators(abortID: number) {
-  if (abortID === inputID) {
-    send({ type: "output:end", inputID: abortID });
-    inputID = null;
-    outputGenerators = null;
-  }
-}
-
-function matchIndicators(newInputID: number, lemmas: string[][]) {
+function matchClueIndicators(requestID: number, lemmas: string[]) {
   if (!matcher) {
     send({ type: "error", error: "Indicators not ready" });
     return;
   }
-
-  if (inputID !== null && inputID <= newInputID) {
-    return;
-  }
-
-  inputID = newInputID;
-  outputGenerators = lemmas.map((line) => matcher!.match(line));
-
-  const sendChunk = () => {
-    if (inputID === null || outputGenerators === null) return;
-
-    const start = Date.now();
-    const chunk: IndicatorMatch[][] = Array.from({ length: lemmas.length })
-      .fill(null)
-      .map(() => []);
-    while (Date.now() - start <= MIN_CHUNK_MS) {
-      for (let i = 0; i < outputGenerators.length; i++) {
-        const iter = outputGenerators[i];
-        if (iter === null) continue;
-        const indicator = iter.next();
-        if (indicator.done) {
-          outputGenerators[i] = null;
-          break;
-        }
-        chunk[i].push(indicator.value);
-      }
-    }
-
-    if (chunk.some((chunk) => chunk.length > 0)) {
-      send({ type: "output:indicators", inputID, chunk });
-    }
-    if (outputGenerators.every((iter) => iter === null)) {
-      send({ type: "output:end", inputID });
-      inputID = null;
-      outputGenerators = null;
-      return;
-    }
-
-    setTimeout(sendChunk, 0);
-  };
-
-  sendChunk();
+  send({
+    type: "indicators:clue",
+    requestID,
+    matches: Array.from(matcher.match(lemmas)),
+  });
 }
 
 // wordsets:

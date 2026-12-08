@@ -8,6 +8,15 @@ function spanId({ from, to }: Span): NodeId {
   return `${from}-${to}`;
 }
 
+/**
+ * The span of source a node id names, or null for nodes `lower` makes up
+ * (ids like `from-to/any`), which name no source of their own.
+ */
+export function idSpan(id: NodeId): Span | null {
+  const match = /^(\d+)-(\d+)$/.exec(id);
+  return match ? { from: Number(match[1]), to: Number(match[2]) } : null;
+}
+
 export type Warning = {
   span: Span;
   code: "bare-in-literal-position" | "literal-at-top";

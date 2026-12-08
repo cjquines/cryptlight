@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { inflect, uninflect } from "./nlp.js";
+import { inflect, lemmatize, uninflect } from "./nlp.js";
 
 describe("nlp", () => {
   test("uninflect", () => {
@@ -33,5 +33,13 @@ describe("nlp", () => {
     expect(inflect("threaten", "past")).toEqual(["threatened"]);
     expect(inflect("run", "gerund")).toEqual(["running"]);
     expect(inflect("sleepy", "superlative")).toEqual(["sleepiest"]);
+  });
+});
+
+describe("lemmatize", () => {
+  test("keeps every sentence", () => {
+    expect(
+      lemmatize("Paddled? Put into horizontal lines").map((t) => t.text),
+    ).toEqual(["Paddled? ", "Put ", "into ", "horizontal ", "lines"]);
   });
 });

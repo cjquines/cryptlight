@@ -15,9 +15,11 @@ export type {
   Span,
   Word,
 } from "./ast.js";
-export { lower } from "./lower.js";
+export { analyzeQuery, nodeAt } from "./analyze.js";
+export type { QueryAnalysis } from "./analyze.js";
+export { idSpan, lower } from "./lower.js";
 export type { Warning } from "./lower.js";
-export { OPS } from "./ops.js";
+export { opDoc, OPS } from "./ops.js";
 export type { OpDef } from "./ops.js";
 export { parser } from "./parser.js";
 
