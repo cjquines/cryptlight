@@ -1,6 +1,6 @@
 import type { Node, NodeId } from "../node.js";
 import { DslError } from "./ast.js";
-import type { Arg, Binary, Call, Expr, Pattern, Span } from "./ast.js";
+import type { Arg, Binary, Call, Expr, Span } from "./ast.js";
 import type { LoweredArg } from "./ops.js";
 import { OP_BY_NAME } from "./ops.js";
 
@@ -23,14 +23,69 @@ export type Warning = {
 };
 
 /**
- * Lower an expression to a Node, and raise any warnings. The only non-obvious
- * lowering is something like `x = _(??A???)`, which lowers to a `match` on x,
- * not an `intersection`.
+ * Lower an expression to a Node, and raise any warnings. Non-obvious lowerings:
+ * - `x = _(??A???)` is a `match` on x, not an intersection with all words.
+ * - The answer must be word-like, unless the query says otherwise with a `_`.
  */
 export function lower(expr: Expr): { node: Node; warnings: Warning[] } {
   const warnings: Warning[] = [];
   const node = lowerExpr(expr, "top", warnings);
-  return { node, warnings };
+  // An answer with no `_` of its own must still be word-like.
+  if (answerHasPattern(expr)) {
+    return { node, warnings };
+  }
+  return {
+    node: { id: `${node.id}/wordlike`, op: "wordlike", children: [node] },
+    warnings,
+  };
+}
+
+/** `_`, `_(…)`, or either with `?`: what a pattern means, or null. */
+function asPattern(
+  expr: Expr,
+): { pattern: string | null; loose: boolean; span: Span } | null {
+  if (expr.type === "pattern") {
+    return { pattern: expr.pattern, loose: false, span: expr.span };
+  }
+  if (
+    expr.type === "call" &&
+    expr.op === "synonym" &&
+    expr.recv.type === "pattern"
+  ) {
+    return { pattern: expr.recv.pattern, loose: true, span: expr.span };
+  }
+  return null;
+}
+
+/** Whether the answer, or any side of a top-level `=`, is a pattern. */
+function answerHasPattern(expr: Expr): boolean {
+  if (expr.type === "intersect") {
+    return answerHasPattern(expr.left) || answerHasPattern(expr.right);
+  }
+  return asPattern(expr) !== null;
+}
+
+/**
+ * `_` is any wordlist word, `_?` any string of letters; either matches the
+ * pattern, if given.
+ */
+function lowerPattern(
+  pattern: string | null,
+  loose: boolean,
+  span: Span,
+): Node {
+  const id = spanId(span);
+  const source: Node = loose
+    ? { id, op: "any", length: [0, null] }
+    : { id, op: "wordlist" };
+  return pattern === null
+    ? source
+    : {
+        id,
+        op: "match",
+        pattern,
+        children: [{ ...source, id: `${id}/${source.op}` }],
+      };
 }
 
 /**
@@ -59,24 +114,17 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
       return { id, op: literal ? "literal" : "synonym", text: expr.text };
     }
     case "pattern": {
-      const any: Node = { id, op: "any", length: [0, null] };
-      return expr.pattern === null
-        ? any
-        : {
-            id,
-            op: "match",
-            pattern: expr.pattern,
-            children: [{ ...any, id: `${id}/any` }],
-          };
+      return lowerPattern(expr.pattern, false, expr.span);
     }
     case "intersect": {
       const [l, r] = [expr.left, expr.right];
+      const [lp, rp] = [asPattern(l), asPattern(r)];
       // One side is a pattern (or bare `_`): match the other side against it.
-      if (l.type === "pattern" && r.type !== "pattern") {
-        return matchAgainst(l, r, id, warnings);
+      if (lp && !rp) {
+        return matchAgainst(lp, r, id, warnings);
       }
-      if (r.type === "pattern" && l.type !== "pattern") {
-        return matchAgainst(r, l, id, warnings);
+      if (rp && !lp) {
+        return matchAgainst(rp, l, id, warnings);
       }
       const left = go(l, "top");
       const right = go(r, "top");
@@ -115,19 +163,30 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
   }
 }
 
-/** Lowering an `=` to match. */
+/**
+ * Lowering `other = _(…)` to a match on other. Without `?`, other must also
+ * be a wordlist word.
+ */
 function matchAgainst(
-  pattern: Pattern,
+  { pattern, loose, span }: NonNullable<ReturnType<typeof asPattern>>,
   other: Expr,
   id: NodeId,
   warnings: Warning[],
 ): Node {
-  return {
-    id,
-    op: "match",
-    pattern: pattern.pattern ?? "^.*$",
-    children: [lowerExpr(other, "top", warnings)],
-  };
+  let node = lowerExpr(other, "top", warnings);
+  if (!loose) {
+    // Materialize other first: checking a candidate against the wordlist is
+    // cheap, enumerating it isn't.
+    node = {
+      id: pattern === null ? id : `${id}/intersect`,
+      op: "intersect",
+      children: [node, { id: spanId(span), op: "wordlist" }],
+    };
+    if (pattern === null) {
+      return node;
+    }
+  }
+  return { id, op: "match", pattern: pattern ?? "^.*$", children: [node] };
 }
 
 /** How expensive materializing a node is. */
@@ -175,8 +234,14 @@ function lowerCall(
   const { recv, op, args } = call;
 
   if (op === "synonym") {
+    if (recv.type === "pattern") {
+      return lowerPattern(recv.pattern, true, call.span);
+    }
     if (recv.type !== "word") {
-      throw new DslError("? can only mark a word as a synonym", call.span);
+      throw new DslError(
+        "? can only mark a word as a synonym, or loosen _",
+        call.span,
+      );
     }
     return { id, op: "synonym", text: recv.text };
   }

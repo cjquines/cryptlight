@@ -5,6 +5,14 @@ import { DslError, toAST } from "./ast.js";
 import { lower, query } from "./dsl.js";
 
 const lowered = (input: string) => lower(toAST(input)).node;
+
+/** Lower, then drop the default word-like filter on the answer, if any. */
+function unwrapped(input: string): Node {
+  const node = lowered(input);
+  return node.op === "wordlike" && node.id.endsWith("/wordlike")
+    ? node.children[0]
+    : node;
+}
 const warnings = (input: string) =>
   lower(toAST(input)).warnings.map((w) => w.code);
 
@@ -20,7 +28,7 @@ function words(input: string): string[] {
       node.children.forEach(visit);
     }
   };
-  visit(lowered(input));
+  visit(unwrapped(input));
   return out;
 }
 
@@ -40,55 +48,58 @@ describe("lower", () => {
   });
 
   test("in, -, and | lower to insert, delete, and union", () => {
-    expect(lowered("a in b")).toMatchObject({
+    expect(unwrapped("a in b")).toMatchObject({
       op: "insert",
       children: [{ text: "b" }, { text: "a" }],
     });
-    expect(lowered("a - b")).toMatchObject({
+    expect(unwrapped("a - b")).toMatchObject({
       op: "delete",
       children: [{ text: "a" }, { text: "b" }],
     });
-    expect(lowered("b around a")).toMatchObject({
+    expect(unwrapped("b around a")).toMatchObject({
       op: "insert",
       children: [{ text: "b" }, { text: "a" }],
     });
-    expect(lowered("b from a")).toMatchObject({
+    expect(unwrapped("b from a")).toMatchObject({
       op: "delete",
       children: [{ text: "a" }, { text: "b" }],
     });
-    expect(lowered("a | b | (c | d)")).toMatchObject({
+    expect(unwrapped("a | b | (c | d)")).toMatchObject({
       op: "union",
       children: [{ text: "a" }, { text: "b" }, { text: "c" }, { text: "d" }],
     });
   });
 
   test("named positional ops", () => {
-    expect(lowered("x.first")).toMatchObject({ op: "select", indices: [0] });
-    expect(lowered("x.behead")).toMatchObject({ op: "remove", indices: [0] });
-    expect(lowered("x.ends")).toMatchObject({ op: "select", indices: [0, -1] });
-    expect(lowered("x.inner")).toMatchObject({
+    expect(unwrapped("x.first")).toMatchObject({ op: "select", indices: [0] });
+    expect(unwrapped("x.behead")).toMatchObject({ op: "remove", indices: [0] });
+    expect(unwrapped("x.ends")).toMatchObject({
+      op: "select",
+      indices: [0, -1],
+    });
+    expect(unwrapped("x.inner")).toMatchObject({
       op: "remove",
       indices: [0, -1],
     });
-    expect(lowered("x.evens")).toMatchObject({ op: "alternate", offset: 1 });
-    expect(lowered("x.core")).toMatchObject({ op: "centers" });
-    expect(lowered("x.gut")).toMatchObject({ op: "ends" });
-    expect(lowered("x.hidden")).toMatchObject({ op: "substring" });
-    expect(lowered("x.heartless")).toMatchObject({
+    expect(unwrapped("x.evens")).toMatchObject({ op: "alternate", offset: 1 });
+    expect(unwrapped("x.core")).toMatchObject({ op: "centers" });
+    expect(unwrapped("x.gut")).toMatchObject({ op: "ends" });
+    expect(unwrapped("x.hidden")).toMatchObject({ op: "substring" });
+    expect(unwrapped("x.heartless")).toMatchObject({
       op: "slice",
       mode: "delete",
     });
-    expect(lowered("x.rotate")).toMatchObject({ op: "rotate", shift: null });
-    expect(lowered("x.rotate(2)")).toMatchObject({ op: "rotate", shift: 2 });
+    expect(unwrapped("x.rotate")).toMatchObject({ op: "rotate", shift: null });
+    expect(unwrapped("x.rotate(2)")).toMatchObject({ op: "rotate", shift: 2 });
   });
 
   test("slices", () => {
-    expect(lowered('"gems"[:2]')).toMatchObject({
+    expect(unwrapped('"gems"[:2]')).toMatchObject({
       op: "slice",
       mode: "keep",
       selections: [{ kind: "range", start: null, stop: 2, step: null }],
     });
-    expect(lowered("x[[1]]")).toMatchObject({
+    expect(unwrapped("x[[1]]")).toMatchObject({
       op: "eachWord",
       body: {
         op: "slice",
@@ -97,7 +108,7 @@ describe("lower", () => {
       },
       children: [{ op: "synonym", text: "x" }],
     });
-    expect(lowered("x[[.heart<]]")).toMatchObject({
+    expect(unwrapped("x[[.heart<]]")).toMatchObject({
       op: "eachWord",
       body: {
         op: "reverse",
@@ -107,7 +118,7 @@ describe("lower", () => {
   });
 
   test("ids are spans", () => {
-    expect(lowered('"pets".first')).toEqual({
+    expect(unwrapped('"pets".first')).toEqual({
       id: "0-12",
       op: "select",
       indices: [0],
@@ -117,41 +128,104 @@ describe("lower", () => {
 
   test("= materializes the cheaper side", () => {
     const sides = (input: string) => {
-      const node = lowered(input);
+      const node = unwrapped(input);
       return node.op === "intersect" ? node.children.map((c) => c.op) : [];
     };
     expect(sides('"tad"* = escort')).toEqual(["synonym", "anagram"]);
     expect(sides('escort = "tad"*')).toEqual(["synonym", "anagram"]);
   });
 
-  test("= _(pattern) matches the other side against the pattern", () => {
+  test("the answer must be word-like by default", () => {
+    expect(lowered('"tad"* around <profit')).toMatchObject({
+      id: "0-21/wordlike",
+      op: "wordlike",
+      children: [{ id: "0-21", op: "insert" }],
+    });
+    expect(lowered('escort = "tad"*')).toMatchObject({
+      op: "wordlike",
+      children: [{ op: "intersect" }],
+    });
+  });
+
+  test("= _(pattern) matches the other side, and checks the wordlist", () => {
     expect(lowered("x = _(5 5)")).toEqual({
       id: "0-10",
       op: "match",
       pattern: "^.{5}.{5}$",
-      children: [{ id: "0-1", op: "synonym", text: "x" }],
+      children: [
+        {
+          id: "0-10/intersect",
+          op: "intersect",
+          children: [
+            { id: "0-1", op: "synonym", text: "x" },
+            { id: "4-10", op: "wordlist" },
+          ],
+        },
+      ],
     });
     expect(lowered('escort = "tad"* = _(6)')).toMatchObject({
       op: "match",
       pattern: "^.{6}$",
-      children: [{ op: "intersect" }],
+      children: [
+        {
+          op: "intersect",
+          children: [{ op: "intersect" }, { op: "wordlist" }],
+        },
+      ],
     });
-    expect(lowered("x = _")).toMatchObject({
-      op: "match",
-      pattern: "^.*$",
-      children: [{ op: "synonym" }],
+    expect(lowered("x = _")).toEqual({
+      id: "0-5",
+      op: "intersect",
+      children: [
+        { id: "0-1", op: "synonym", text: "x" },
+        { id: "4-5", op: "wordlist" },
+      ],
     });
   });
 
-  test("_(pattern) elsewhere is a match around any", () => {
-    expect(lowered("_(4) + LOG")).toMatchObject({
+  test("= _(pattern)? matches the other side, and nothing else", () => {
+    expect(lowered("x = _(5 5)?")).toEqual({
+      id: "0-11",
+      op: "match",
+      pattern: "^.{5}.{5}$",
+      children: [{ id: "0-1", op: "synonym", text: "x" }],
+    });
+    expect(lowered("_? = x")).toEqual({
+      id: "0-6",
+      op: "match",
+      pattern: "^.*$",
+      children: [{ id: "5-6", op: "synonym", text: "x" }],
+    });
+  });
+
+  test("_ alone is a wordlist word; _? is any string", () => {
+    expect(lowered("_(7)")).toEqual({
+      id: "0-4",
+      op: "match",
+      pattern: "^.{7}$",
+      children: [{ id: "0-4/wordlist", op: "wordlist" }],
+    });
+    expect(lowered("_?")).toEqual({ id: "0-2", op: "any", length: [0, null] });
+  });
+
+  test("_ and _? inside wordplay", () => {
+    expect(lowered('"ate" in _')).toMatchObject({
+      op: "wordlike",
+      children: [
+        {
+          op: "insert",
+          children: [{ id: "9-10", op: "wordlist" }, { op: "literal" }],
+        },
+      ],
+    });
+    expect(unwrapped("_(4)? + LOG")).toMatchObject({
       op: "concat",
       children: [
         {
-          id: "0-4",
+          id: "0-5",
           op: "match",
           pattern: "^.{4}$",
-          children: [{ id: "0-4/any", op: "any" }],
+          children: [{ id: "0-5/any", op: "any" }],
         },
         { op: "literal" },
       ],
@@ -214,8 +288,10 @@ describe("query", () => {
     });
   });
 
+  /** Run a query without the default word-like filter on its answer. */
+  const loose = (input: string) => query(`(${input}) = _?`).all();
   const joined = async (input: string) =>
-    (await query(input).all()).map((d) => d.joined);
+    (await loose(input)).map((d) => d.joined);
 
   test("query works", async () => {
     expect(await joined('"rebel".heartless')).toEqual(["REEL"]);
@@ -236,12 +312,32 @@ describe("query", () => {
   });
 
   test("in works", async () => {
-    expect(await query('"us" in "claim"').all()).toEqual([
+    expect(await loose('"us" in "claim"')).toEqual([
       expect.objectContaining({ description: "C(US)LAIM" }),
       expect.objectContaining({ description: "CL(US)AIM" }),
       expect.objectContaining({ description: "CLA(US)IM" }),
       expect.objectContaining({ description: "CLAI(US)M" }),
     ]);
+  });
+
+  test("the answer is word-like unless _ says otherwise", async () => {
+    expect((await query('"tset"<').all()).map((d) => d.joined)).toEqual([
+      "TEST",
+    ]);
+    expect(await query('"stet"').all()).toEqual([]);
+    expect((await query('"tset"< = _').all()).map((d) => d.joined)).toEqual([
+      "TEST",
+    ]);
+    expect((await query('"stet" = _').all()).map((d) => d.joined)).toEqual([]);
+    expect((await query('"stet" = _?').all()).map((d) => d.joined)).toEqual([
+      "STET",
+    ]);
+  });
+
+  test("_ in wordplay is a word", async () => {
+    expect(
+      (await query('"o" in _(4) = _(5)?').all()).map((d) => d.description),
+    ).toContain("TES(O)T");
   });
 
   test("first is both whole and mapped", async () => {

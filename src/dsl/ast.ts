@@ -17,7 +17,10 @@ function isCaps(text: string): boolean {
   return /\p{L}/u.test(text) && text === text.toUpperCase();
 }
 
-/** `_(6)` is any string of len 6, similarly `_(??A???)`. Bare `_` is any. */
+/**
+ * `_(6)` is any wordlist word of length 6, similarly `_(??A???)`; bare `_` is
+ * any word. With `?`, these are any strings of letters instead.
+ */
 export type Pattern = { type: "pattern"; pattern: string | null };
 
 export function patternToRegex(input: string): string {

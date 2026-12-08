@@ -24,7 +24,7 @@ const EXAMPLE: { text: string; queries: string }[] = [
   },
   {
     text: "5. Victor turned over after half-deterred saint slipped up and can't stand (7)",
-    queries: 'half:"deterred" + _ + saint< = _(7)',
+    queries: 'half:"deterred" + _? + saint< = _(7)',
   },
 ];
 
