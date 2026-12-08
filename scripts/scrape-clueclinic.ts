@@ -5,7 +5,8 @@ import { dataDir } from "./util.js";
 
 type TableSpec = {
   phrases: number[];
-  isStandard: number;
+  /** Column of the standard/advanced flag; without one, all are standard. */
+  isStandard?: number;
   keep?: Record<string, number>;
   merge?: { name: string; columns: number[] };
 };
@@ -80,14 +81,24 @@ const LISTS: List[] = [
     ],
     spec: { phrases: [1, 2, 3], isStandard: 4, keep: { abbreviation: 0 } },
   },
+  {
+    file: "juxtaposition",
+    slugs: ["juxtaposition-indicators"],
+    spec: {
+      phrases: [0, 1],
+      isStandard: 4,
+      keep: { order: 2, direction: 3 },
+    },
+  },
+  {
+    file: "link",
+    slugs: ["link-expressions"],
+    spec: { phrases: [0, 1], keep: { direction: 2 } },
+  },
   // TODO: use these maybe
-  ...[
-    "common-abbreviations",
-    "cryptic-lexicon",
-    "juxtaposition-indicators",
-    "link-expressions",
-    "whimsical-indicators",
-  ].map((slug) => ({ file: slug, slugs: [slug] })),
+  ...["common-abbreviations", "cryptic-lexicon", "whimsical-indicators"].map(
+    (slug) => ({ file: slug, slugs: [slug] }),
+  ),
 ];
 
 const outDir = path.join(dataDir, "clueclinic");
@@ -199,7 +210,8 @@ function normalize(rows: string[][], spec: TableSpec): string[][] {
   ];
   const res = new Map<string, string[]>();
   for (const row of rows) {
-    const standard = isStandard(row[spec.isStandard]!);
+    const standard =
+      spec.isStandard === undefined || isStandard(row[spec.isStandard]!);
     const kept = keep.map(([, i]) => row[i]!);
     const merged = spec.merge
       ? spec.merge.columns.map((i) => row[i]!.trim()).filter(Boolean)
