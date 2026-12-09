@@ -16,7 +16,7 @@ abible AV 1
 abide LIE 1
 abigail ABI 1
 abilityformusic EAR 1
-abilityrequireforjob ET 1
+abilityrequiredforjob ET 1
 abird TIT 1
 abishop AB 2 ARR 1
 abit TAD 3
@@ -47,7 +47,7 @@ abouttogivebirth DUE 1
 aboutturn UU 1
 above SUP 20 ON 4
 abovetherest TOP 1
-abranchofthefightingforce ARM 1
+abranchofthefightforce ARM 1
 abridge ABR 20 CUT 1
 abridgement ABR 20
 abroad OUT 7
@@ -218,11 +218,11 @@ adrug AE 1
 aduck NIL 2
 adult A 50 AGE 1 INA 1 UP 1
 adulterate CUT 1
-adultorientedrock AOR 20
+adultorientrock AOR 20
 advance A 50 PRE 1 SUB 1
 advanced A 50 IA 2
 advanceddegreeinartandbusiness MBA 1
-advanceinyear OLD 1
+advancedinyear OLD 1
 advancepayment SUB 2
 advanceyear AGE 1
 advantage AD 50 IN 1 USE 1 VAN 1
@@ -277,7 +277,7 @@ after ALA 1 EXT 1
 afterdate AD 21
 afterdeath PM 50
 afterextratime AET 20
-afterhavinggainseat IN 1
+afterhavegainseat IN 1
 aftermidnight AM 1
 afternoon PM 57 A 50
 afternoondrink TEA 1
@@ -300,7 +300,7 @@ agirl AMY 1 DI 1 KAY 1 UNA 1 VI 1
 agitation ADO 1
 ago TRY 1
 agood AG 1
-agooddealoflegbeingraise EL 1
+agooddealoflegberaise EL 1
 agoodmany LOT 1
 agoodway FAR 2
 agrand AG 4
@@ -344,8 +344,7 @@ air GAS 1 SKY 2
 airborne AB 20
 aircon AC 1
 aircondition AC 56
-airconditioning AC 50
-aircorps AC 20
+aircorp AC 20
 aircraft ANE 1 JET 3 MIG 1
 aircraftsman AC 20
 aircraftswoman ACW 20
@@ -387,7 +386,7 @@ alberta AB 50
 albertshort AL 1
 album CD 2 EP 1 LP 4
 albummaybe CD 1
-albumorientedrock AOR 20
+albumorientrock AOR 20
 alchemi ME 1
 alcohol ALE 2 GIN 4 RUM 4
 alcoholic DRY 1 SOT 2
@@ -445,15 +444,15 @@ allright OK 66 KAY 1 YES 3
 allsection AS 20
 alltherage HIP 1 HOT 1 IN 2
 allthesame BUT 1 YET 1
-allto TEN 1
+alltoe TEN 1
+alltoeprobable TEN 1
 alltogether SUM 1
-alltoprobable TEN 1
 allure IT 1 SA 1 WIN 1
 ally PAL 1
 almighty GOD 1
 almost LY 1
 almostall AL 1
-almostclose TO 1
+almostclosed TO 1
 almostdeplete LOW 1
 alongside AT 1 BY 8
 alongtime AGE 11 EON 2 ERA 8
@@ -473,7 +472,7 @@ alphabet ABC 20
 alpineclub AC 20
 also AND 56 TOO 42
 alsocall AKA 1
-alsoknowas AKA 50 OR 1
+alsoknownas AKA 50 OR 1
 alter GE 1
 altercation ROW 1
 alternate ALT 20
@@ -523,7 +522,7 @@ americanplan AP 20
 americanport RIO 1
 americanpresident IKE 1
 americanprosecutor DA 1
-americanserving GI 1
+americanserve GI 1
 americanship USS 52
 americansoldier GI 14 JOE 1
 americanspy CIA 6
@@ -615,7 +614,7 @@ anglonorman AN 20
 anglosaxon AS 20
 angola AN 50
 angry HOT 2 MAD 4 RED 1 VEX 1
-angrylooking RED 1
+angrylook RED 1
 angstrom A 50
 angus GUS 1
 anhour HR 2
@@ -641,7 +640,7 @@ aninstant MO 1
 annex ADD 1
 annoy BUG 1 IRK 2 ITE 1
 annual PA 1
-annualmeeting AGM 1
+annualmeet AGM 1
 annualreturn AR 21
 annualservice MOT 1
 anoldwoman AMA 1
@@ -719,7 +718,7 @@ appealforhelp SOS 1
 appealforpeace SH 1
 appear BE 1 ON 8
 appearance AIR 1 HUE 1
-appearashamed RED 1
+appearashame RED 1
 appearin ON 2
 appeartwice CHI 1
 appellationcontrolee AC 20
@@ -732,8 +731,8 @@ appliancebrand GE 1
 appliancecompany GE 1
 application USE 9
 applied APP 20
+appliedto ON 3
 apply ASK 1 USE 3
-applyto ON 3
 appoint SET 1
 apppealforhelp SOS 50
 appreciate DIG 2
@@ -773,7 +772,7 @@ architecturalassociation AA 20
 ardent HOT 1
 area A 50 ANA 1 ION 1 ITA 1 AA 1
 areaaroundhollywood LA 1
-areaofferingshelter LEE 1
+areaoffershelter LEE 1
 areaofreligioussignificance SEE 1
 areasonnotto CON 1
 arecord ACD 1
@@ -789,7 +788,7 @@ argumentfor PRO 1
 argumentinfavour PRO 1
 arid DRY 1
 aridenvironment DRY 1
-aridsetting DRY 1
+aridset DRY 1
 aring AO 1
 aristo NOB 1 OFF 1
 aristocrat NOB 6
@@ -826,7 +825,7 @@ arthur ART 2
 article ART 20 A 50 AN 150 IT 1 TEH 1 THE 137 ANA 1
 artifice CON 1
 artificial ART 21
-artificialcovering WIG 1
+artificialcover WIG 1
 artificialfoster FED 1
 artificialinsemination AI 20
 artificialintelligence AI 23
@@ -855,12 +854,12 @@ asecond AMO 2 AS 1 MO 2
 asectiononfish FIN 1
 aseriesofrace ATT 1
 aseriousoffence SIN 1
+aserveoftea CUP 1
 aservice RN 1
-aservingoftea CUP 1
 asfaras TO 3 TOO 1
 ashade RED 2
 ashadeoverthetop TAN 1
-ashamed RED 1
+ashame RED 1
 aship ASS 1
 ashoot AGO 1
 ashortdistance AMM 1
@@ -888,7 +887,7 @@ asmemberof IN 1
 asmuchaspossible MAX 1
 asmuchasyouplease QL 20
 asmuchasyouwish QV 20
-asnoringsound ZZ 1
+asnorsound ZZ 1
 asocialevent ADO 1
 asocialgroupatschool PTA 1
 asocialist RED 1
@@ -905,7 +904,7 @@ aspade LOY 1
 aspartof IN 2
 aspect HUE 1
 aspiration AIM 1
-asprepare LA 1
+asprepared LA 1
 asresourceinitial AR 1
 assam TEA 1 TES 1
 assault ABH 1 DO 1
@@ -923,11 +922,11 @@ assistantsecretary AS 20
 associate A 50 ASS 20 LLY 1 MIX 1
 associated ASS 20
 associatedpress AP 20
+associatedwith AND 1
+associatedwithus OUR 2
 associatefellow AF 20
 associatemember AM 20
 associateofart AA 20
-associatewith AND 1
-associatewithus OUR 2
 association ASS 20
 assume DON 1
 assumeidentityof BE 1
@@ -1116,9 +1115,9 @@ bachelor B 50 AB 1 ABA 1 BA 5
 bachelorofart BA 50 ABA 1
 bachelorofdivinity BD 20
 bachelorofeducation BE 20 BED 20 EDB 20
-bachelorofengineering BE 20
+bachelorofengineer BE 20
 bacheloroflaw BL 20
-bachelorofletters BL 20
+bachelorofletter BL 20
 bachelorofmedicine BM 20 MB 20
 bachelorofscience BS 20 SCB 20 BSC 50
 bachelorofsurgery BS 20 CHB 20
@@ -1185,7 +1184,7 @@ barb DIG 1
 barbados BDS 50
 barbarian HUN 6
 bare RAW 1
-barecook RED 1
+barecooked RED 1
 bargain GO 1
 baritone BAR 20
 barium BA 50
@@ -1232,6 +1231,7 @@ bay RSE 1
 be B 50 BE 2 ENS 1 MAN 2
 beabsent OFF 1
 beactive DO 1
+beaddictto ON 1
 beaker MUG 1
 beam RAY 16
 beamoflight RAY 3
@@ -1250,7 +1250,8 @@ beattheforefront LED 1
 beatty NED 1
 beautifu WOO 1
 beautifulstone GEM 1
-beaward WIN 1
+beawarded WIN 1
+bebroadcast ON 2
 because AS 6 COS 2 FOR 2
 becauseof FOR 2 IN 2
 beclosed TO 1
@@ -1260,24 +1261,28 @@ becomefaint DIM 1
 becomehard SET 1
 becoming FIT 1
 becomingrotten ING 1
+beconcernwith RE 1
 becooked ON 1
 becriticalof PAN 1
 becurious PRY 1
 bed COT 80 HAY 1 KIP 1 LAY 1 PIT 1
 bedpan POT 1
+bedrawn TIE 1
 bedroom BR 22
-bedshowfirst COT 1
+bedshownfirst COT 1
 bedtime TEN 1
 bee B 50
 beeb BBC 1
 beef OX 11
 beefsupplier COW 1
+beelect IN 1
 beenough DO 3
 beer ALE 115 JAR 1 LE 2
 beercask TUN 2
 beercontainer CAN 1
 beetleperhaps CAR 1
 befalse HIS 1
+befavour IN 1
 befirst LED 1
 befog FOG 1
 before A 50 AN 20 BEF 20 AGO 2 BY 1 ERE 86 LRE 1 OR 2 PRE 35 TO 3
@@ -1304,22 +1309,13 @@ beheadking EX 1
 behind AFT 11 ASS 7 BUM 4 END 1
 behold LO 20 SEE 2
 beill AIL 1
-beindebt OWE 1
+beindebted OWE 1
 beindispose AIL 1
 beinfavourof FOR 1
 beinfluence LED 1
-beingaddictto ON 1
-beingbroadcast ON 2
-beingconcernwith RE 1
-beingdraw TIE 1
-beingelect IN 1
-beingfavour IN 1
-beinglike AS 1
-beingpay PRO 1
-beingperform ON 4
-beingworn ON 4
 belarus BY 50
 belgium B 50
+belike AS 1
 belize BH 50 BZ 1
 bell TOM 1
 belligerentaction WAR 1
@@ -1348,6 +1344,8 @@ benin DY 50
 benosy PRY 2
 bentpipe ELL 1
 beoverweight FAT 1
+bepay PRO 1
+beperform ON 4
 bepopular IN 1
 beprone LIE 1
 bequiet SH 4
@@ -1381,6 +1379,7 @@ beuntruthful LIE 1
 beverage TEA 2
 bewail ED 1
 bewellupwithfashion HEP 1
+beworn ON 4
 bewrong ERR 1
 beyond OFF 1
 beyondbound OUT 1
@@ -1418,7 +1417,7 @@ bigwig NOB 1 VIP 1
 bikerace TT 2
 bill AC 38 ACC 1 ACT 1 AD 28 TAB 22 ADS 1
 billcatch AC 1
-billdiscount BD 20
+billdiscounted BD 20
 billion B 50 BN 20
 billofexchange BE 20
 billoflade BL 20
@@ -1466,7 +1465,7 @@ bitofwheat EAR 1
 bitofwork ERG 1
 bitter ALE 8 RAW 2
 bittercold RAW 1
-bitterhavinglostcapital LE 1
+bitterhavelostcapital LE 1
 bitterherb RUE 1
 bittervetch ERS 1
 bizarre RUM 1
@@ -1624,7 +1623,7 @@ boy B 50 AL 5 BEN 5 CUB 1 DAN 1 ED 5 HE 2 IAN 2 KEN 3 KIT 1 LAD 102 LEO 1 LES 1 
 boybrigade BB 20
 boycott BAN 4
 boyfriend BF 1 MEN 1
-boygrowup MEN 1
+boygrownup MEN 1
 boyorgirl KIM 1
 brace TWO 2
 brag COW 1 OW 1 ED 1
@@ -1657,7 +1656,8 @@ breakfastfood EGG 1
 breaklaw SIN 1
 breast TIT 1
 breath AIR 1
-breathablegas AIR 2
+breathablegas AIR 1
+breathablegase AIR 1
 breathe IS 1
 breeze AIR 4
 brew CHA 1 TEA 2
@@ -1673,7 +1673,8 @@ briefslow RIT 1
 brieftime MO 2
 brigade BDE 20
 bright LIT 4
-brightcolour RED 3
+brightcolour RED 2
+brightcoloured RED 1
 brighten LIT 2
 brilliant ACE 10 DEF 1 FAB 1
 bring GOT 1 LED 1
@@ -1687,7 +1688,7 @@ britain B 50 BR 55 GB 1 UK 7
 britdownunder POM 1
 british B 50 BR 93 GB 2 POM 1 UK 14
 britishacademy BA 20
-britishairways BA 50
+britishairway BA 50
 britishcolumbia BC 20
 britishcompany BP 1
 britishcouncil BC 20
@@ -1699,13 +1700,13 @@ britishregiment RA 1
 britishriver DEE 1
 britishstandard BS 20
 britishtelecom BT 50
-britishwaterways BW 20
+britishwaterway BW 20
 broadcast AIR 37 SOW 10 ON 3
 broadcastbigwig BBC 1
 broadcastcompany SKY 1
 broadcaster BBC 1 ITV 1 SKY 14 TV 1
 broadsheetnewspaper FT 1
-brokeback PON 1
+brokenback PON 1
 bromine BR 50
 bronze BR 20 TAN 22
 brooch PIN 3
@@ -1737,10 +1738,10 @@ buddy ION 1 PAL 6
 buff FAN 1 NUT 1 TAN 1
 buffet HIT 1
 buffoon NIT 1
-buffwipingbrow UDE 1
+buffwipebrow UDE 1
 bug ANT 5 FLU 1 FLY 1 MIC 1 TAP 1
 build HUT 3 UP 1
-buildingsociety BS 20
+buildsociety BS 20
 bulgaria BG 50
 bulk FAT 1
 bulky FAT 1
@@ -1918,8 +1919,7 @@ carol ING 1
 carp ISH 1 KOI 3
 carpathian ME 1
 carpenter PPY 1
-carpet MAT 6 RAP 1 RUG 1
-carpeting RUG 1
+carpet MAT 6 RAP 1 RUG 2
 carriage CGE 20 CAB 3 CAR 2 GIG 1
 carriagereturn CR 51
 carrier ASS 1 BAG 1
@@ -2003,7 +2003,7 @@ centralafricanrepublic RCA 50
 centralamerica CA 50
 centraldig IG 1
 centraleuropeantime MEZ 20
-centralheating CH 60
+centralheat CH 60
 centralpoint NUB 1
 centralpowereradicateinquickfire ID 1
 centraltime CT 20
@@ -2046,7 +2046,7 @@ chancelloroftheexchequer CE 20
 chancetotalk SAY 1
 chaney LON 3
 channel RUT 3
-channelislands CI 50
+channelisland CI 50
 chant OM 1
 chantrhyme RAP 1
 chap ALF 1 BEN 2 BOD 2 DAN 2 ED 2 GUY 7 HE 13 LES 1 MAN 86 NED 1 RAY 1 REG 1 RON 1 SAM 1 SID 1 TED 1 TIM 4 EN 1 MEN 54
@@ -2136,7 +2136,7 @@ chinesegame GO 1
 chineseleader MAO 1
 chineseperson HAN 2
 chineserace HAN 1
-chinesewayofthinking TAO 1
+chinesewayofthink TAO 1
 chip LOB 1
 chlorine CL 54
 chocolate BAR 1
@@ -2280,7 +2280,7 @@ coarseperson APE 1
 coastalinlet RIA 1
 coaster MAT 1
 coat FUR 7 IN 1 MAC 8
-coatingofyolk YK 1
+coatofyolk YK 1
 cobalt CO 51
 cobb TY 1
 cobbler ROT 3
@@ -2303,7 +2303,7 @@ coffinbearer IER 1
 coif DO 1
 coin AS 1 BIT 4
 cold C 50 AC 6 ICY 4 RAW 2
-coldstreamguards CG 20
+coldstreamguard CG 20
 collar NAB 4
 collection LOT 1 MOB 1 SET 5
 collectionofanimal ARK 1
@@ -2509,7 +2509,7 @@ contactsport RU 1
 contagiousdisease CD 20
 contain HAD 1 HAS 1
 container BAG 1 BIN 1 CAN 14 CUP 2 JAR 1 PAN 2 POT 10 SAC 1 TIN 24 TUB 3 URN 3 VAT 4
-containerforboil URN 1
+containerforboiling URN 1
 containerforhotliquid URN 1
 containerforplant POT 2
 containerforwine BIN 1 TUN 1
@@ -2573,8 +2573,7 @@ corpse ODY 1
 corpulent FAT 2
 corral PEN 2
 correspondingmember CM 20
-corrode EAT 1
-corroded ATE 2
+corrode EAT 1 ATE 2
 corrosion ROT 1
 corrupt MAR 1 ROT 15 UL 1
 corruption ROT 8
@@ -2614,8 +2613,8 @@ coupleofbishop ABB 1
 coupleofdaughter DD 1
 coupleoffellow AFF 1 FF 1
 coupleoffemale FF 5
-coupleofleaf GO 1
 coupleoflearner ALL 1 LL 1
+coupleofleave GO 1
 coupleofline LL 3
 coupleofmaleanimal RAM 1
 coupleofnegative NO 1
@@ -2636,11 +2635,11 @@ covariance COV 20
 cove BAY 1
 cover CAP 9 FUR 1 LID 35 RUG 1 TOP 2 HAT 1 MAT 1 ON 10
 covered HID 1
+coveredup HID 1
+coveredwith IN 1
 coverforhead HAT 1
 coveritem HAT 1
 coveroneinchill CE 1
-coverup HID 1
-coverwith IN 1
 coverwithplate TIN 1
 covidalert ING 1
 cow AWE 1 MOO 1
@@ -2835,7 +2834,7 @@ darling PET 8
 dash BIT 3 EN 1 NIP 1 RUN 2 ZIP 1 RAN 7
 dashboardalertcolour RED 1
 data GEN 4
-dataprocessing DP 20
+dataprocess DP 20
 datatransmission DT 20
 date D 50 AD 2 AGE 4 ERA 1 SEE 7
 dated OUT 3 SAW 1
@@ -2889,7 +2888,7 @@ decline AG 1 AGE 2 DIE 2 DIP 3 EBB 1 IDE 1 ROT 2 SAG 10
 decliningyear AGE 1
 decommission EX 1
 decorate ICE 1
-decoratedknightonboardleaving ATE 1
+decoratedknightonboardleave ATE 1
 decoration VC 50
 decorativevase URN 1
 dedicatoryverse ODE 1
@@ -3050,7 +3049,6 @@ dickencharacter PIP 1
 dicky ILL 4 OFF 4
 dictator KIM 1
 dictionary OED 57
-didlie LAY 1
 die D 50 OB 26 END 3 GO 3
 diet CAL 1
 diewithoutissue OSP 20
@@ -3086,28 +3084,28 @@ dinnerjacket DJ 50
 dinosaur REX 1
 diocese SEE 9
 dip SAG 4 UNK 1 ED 1
-diplomainanaesthetics DA 20
+diplomainanaesthetic DA 20
 diplomaofart DA 20
 diplomat CD 1
 diplomaticbehaviour ACT 1
 dipso SOT 1
 dipstick NIT 1
 direct AIM 2 RUN 1 DUE 1
-directat TO 1
 directcurrent DC 50
 directdebit DD 51
 directed LED 2 RAN 2
+directedat TO 1
 directfrom EX 3
 direction N 50 S 50 E 50 W 50 L 50 R 50 EST 1 NE 1 UP 1 WAY 1 ES 1 EN 1 SE 1
 directionfinder DF 20
 directive LAW 1
 director D 50 DIR 22 DD 1
 directorgeneral DG 52
-directthesteering CON 1
+directthesteer CON 1
 dirt MUD 3
 dirtyabode STY 1
 dirtyaccommodation STY 1
-dirtydwelling STY 1
+dirtydwell STY 1
 dirtyhole STY 1
 dirtyhome STY 1
 disagree JAR 1
@@ -3205,8 +3203,9 @@ dogood CAP 1
 dogoodthan TOP 1
 dogperhaps PET 1
 dogwhichisscruffy CUR 1
+dolie LAY 1
 doll KEN 1
-dolledup LAM 1
+dollup LAM 1
 domainname COM 1
 domestic DOM 20
 domesticanimal PET 3
@@ -3226,7 +3225,7 @@ doorkeeper ERS 1
 dope ASS 8 GEN 12 LE 1 NIT 1 POT 3
 dormmonitor RA 1
 dorothy DOT 7
-dosomemodelling SAT 1
+dosomemodel SAT 1
 dosomething ACT 5
 dosomethingbad SIN 1
 dot PIP 1
@@ -3245,7 +3244,7 @@ down EAT 2 LOW 9 NAP 1 SAD 5 ATE 2
 downcast SAD 1
 downfall END 1
 downloadableprogram APP 1
-downycovering NAP 1
+downycover NAP 1
 dowrong ERR 1 SIN 2
 doyouwishme AMI 1
 doze NAP 2
@@ -3302,7 +3301,7 @@ drumset KIT 1
 drumstick LEG 1
 drunk CUT 1 LIT 19 NOT 1 SOT 21
 drunkard SOT 11
-drunke LIT 1
+drunken LIT 1
 dry TT 68 ATT 3 AIR 5 RID 1 SEC 21 TED 1 WRY 1
 drygrass HAY 4
 dryriser DR 20
@@ -3369,7 +3368,7 @@ eastern E 50
 easternreligion ZEN 1
 easterntime ET 20
 eastindian EI 20
-eastindies EI 20
+eastindy EI 20
 eat FED 1 HAD 3 SUP 2 AS 1 HAS 2
 ebony JET 1
 eccentric CAM 3 FEY 1 NUT 3 ODD 3 OON 1 RUM 2
@@ -3408,7 +3407,7 @@ egyptianking TUT 3
 egyptianmonarch TUT 1
 einsteinium ES 20
 eisenhower IKE 3
-elanstripoff LA 1
+elanstrippedoff LA 1
 elated UP 1
 elder BIG 1
 elderly OLD 6
@@ -3441,7 +3440,7 @@ elsewhere OFF 2 OUT 2
 embankment DAM 2
 embargo BAN 10
 embarrassed ED 2 RED 33
-embarrassingsmell BO 1
+embarrasssmell BO 1
 embed SET 1
 embody IS 1
 embrace HUG 4 PM 1
@@ -3458,8 +3457,8 @@ emperor IMP 20 EMP 2
 employ USE 10
 employee MAN 1 MEN 4
 employment OB 1 USE 14
+employmenttrain ET 20
 employmenttrainee ET 20
-employmenttraining ET 20
 empress IMP 20
 empty DRY 1 TIP 1
 emptylocal LL 1
@@ -3486,7 +3485,7 @@ enemy FOE 16
 energy E 50 CHI 1 GO 18 PEP 4 VIM 1 ZIP 2
 energycompany EON 2
 energysource FAT 1
-engagein AT 5
+engagedin AT 5
 engagement GIG 1
 engine JET 1
 engineer ENG 25 RE 34
@@ -3635,7 +3634,7 @@ everything ALL 83
 everythingforgotten ALL 1
 everyyear PA 4
 evidenceoffreezing ICE 1
-evidentembarrass RED 1
+evidentembarrassed RED 1
 evil BAD 6 ILL 6 SIN 14
 evitacharacter CHE 1
 evoke ALA 1
@@ -3795,7 +3794,7 @@ fact GEN 2 TA 1
 factor X 20
 factory LL 1
 faculty EAR 1
-facultyofactuaries FA 20
+facultyofactuary FA 20
 facultytohear EAR 1
 fade DIE 2
 fadefrommemory DIE 1
@@ -3811,9 +3810,9 @@ fair OK 13 SO 1
 fairenough OKE 1
 fairy ELF 3 FAY 1
 fairyqueen MAB 1
-faithfulrecord SIC 1
-faithfulreproduce SIC 1
-faithteaching RE 1
+faithfulrecorded SIC 1
+faithfulreproduced SIC 1
+faithteach RE 1
 fake ACT 1 COD 3 RIG 2
 fakenews LIE 3
 fall TIP 1
@@ -3856,12 +3855,11 @@ farmbuild STY 4
 farmer MEN 1
 farmout LET 1
 farmyardenclosure STY 1
-faroeislands FO 50
+faroeisland FO 50
 farout RAD 1
 farrow MIA 1
 farsideofstreet ET 1
-farth F 50
-farther YON 1
+farth F 50 YON 1
 fartoomuch OTT 1
 fascistgroup SS 1
 fascistorganisation SS 1
@@ -3883,7 +3881,7 @@ fatherandmother MA 1
 fatherdiscard PA 1
 fatherinsitcom TED 1
 fathom F 50 FM 20 FTH 20
-fatleavetogooff UMP 1
+fatlefttogooff UMP 1
 fault SIN 1
 favour ESS 1 IN 11 PET 5 FOR 9 PRO 7
 favourablereport OK 1
@@ -3900,11 +3898,11 @@ feature HAD 1 HAS 1
 featureoffish FIN 1
 featureofphone APP 1
 february FEB 50
-fedup DEF 2
 fee DUE 1
 feed ATE 5 MAN 1 EAT 1
 feedbyalien ET 1
 feedon ATE 1
+feedup DEF 2
 feel BE 1 AIR 4 MAT 1
 feelawful ILL 1
 feelbad AIL 2 ILL 1
@@ -3919,7 +3917,7 @@ feign ACT 1
 feline AT 2 CAT 16
 fellow F 50 AF 3 AL 1 ALE 1 BEN 3 BOD 3 CO 6 DAN 1 DON 32 ED 2 ENT 1 GUY 7 HAP 1 HE 10 IAN 2 JIM 1 JOE 1 JON 1 KEN 2 LAD 2 LE 1 LES 1 MAN 80 RAY 1 REG 1 ROY 1 SIR 1 TED 2 TOM 1 EN 2 FF 7 MEN 32
 fellowdoctor MB 1
-fellowgettingridofleader EN 1
+fellowgetridofleader EN 1
 fellowmedic MB 1
 fellowonceregardasantisocial TED 1
 fellowpolitician MP 1
@@ -4012,15 +4010,14 @@ financialhelp AID 1
 financialpromise IOU 1
 financialrestriction CAP 1
 financialsupport AID 1
-financialtimes FT 50
+financialtime FT 50
 find TE 1
 findfaultwith PAN 1
 findout SEE 1 SUS 1
-fine AOK 51 F 50 OK 106 AF 8 ACE 1 AI 3 TOF 1 FF 3
+fine AOK 51 F 50 OK 106 AF 8 ACE 1 AI 3 TOF 1 FF 3 TOP 3
 finefabric NET 1
 fineforce FF 1
 finespeciman GEM 1
-finest TOP 3
 finish DIE 2 END 44 UP 1
 finishearly ES 1
 finished DID 2 OFF 1 OUT 3 UP 21
@@ -4037,7 +4034,7 @@ fireplug FP 20
 fireremain ASH 1
 fireup LIT 1
 firm ACO 2 CO 104 PRU 1 SET 7
-firmdelivering UPS 1
+firmdeliver UPS 1
 first I 20 IST 49 ONE 1 ST 7 TOP 10
 firstandlastofsoldier SS 1
 firstcell OVA 1
@@ -4053,8 +4050,7 @@ firstlover EVE 1
 firstman DAM 1
 firstnumber ONE 1
 firstpart RUN 1
-firstpeople EWE 1
-firstperson I 50 ME 8
+firstperson I 50 EWE 1 ME 8
 firstplace TOP 1
 firstrate A 50 AI 1
 firsttogo LED 1
@@ -4062,7 +4058,7 @@ firsttwoletter AB 1
 firstwife EX 1
 firstwoman EVE 6
 firstwork OPI 1
-firstworkingday MON 1
+firstworkday MON 1
 fish AKE 1 BEL 1 BY 1 CE 1 COD 45 DAB 5 EAM 1 EEL 37 ELL 1 FRY 2 GAR 14 ID 1 IDE 29 RAY 22 TAI 1 UNA 1 YAR 1
 fishequipment NET 1
 fishstarter FF 1
@@ -4111,7 +4107,7 @@ flog TAN 2
 floodprevention DAM 1
 floodsurvivor HAM 1
 floor FL 22 BED 2 KO 3
-floorcovering MAT 5 RUG 2
+floorcover MAT 5 RUG 2
 flop SAG 1 SIT 1
 floppyhair MOP 1
 floppyhat TAM 1
@@ -4133,8 +4129,8 @@ flutter BET 2
 fly RAN 1 ERS 1 JET 1 KED 2 RUN 1
 flyer TIT 1 RAF 2
 flygroup RAF 1
-flyingofficer FO 20
 flymammal BAT 1
+flyofficer FO 20
 flyperhaps GO 1
 fob TAB 1
 fodder HAY 2
@@ -4164,11 +4160,11 @@ footballauthority FA 1
 footballboss FA 1
 footballclub FC 51
 footballer FA 3
-footballingnation ZIL 1
 footballlineman END 1
 footballofficial REF 3
 footballperson FA 1
 footballteam TIC 1 XI 1
+footbalnation ZIL 1
 footnote PS 2
 footpath WAY 1
 for AT 2 FOR 5 OF 1 ON 1 PER 6 PRO 145 TO 10
@@ -4214,7 +4210,7 @@ forgoodmeasure AND 1
 forinstance AS 1 EG 12 SAY 3
 fork Y 20
 forkout PAY 2
-formalgreeting BOW 1
+formalgreet BOW 1
 formality ICE 1
 formalwear TUX 1
 former EX 148 OLD 18 AGO 1 NCE 1
@@ -4257,7 +4253,7 @@ forus OUR 4
 forward ERT 1 ON 6 TO 1
 forwhatreason WHY 1
 forwoman HEN 1
-foryourtrue MY 1
+foryourstrue MY 1
 fossilfuel GAS 1
 foul BAD 1 ILL 1
 foulden PIT 1
@@ -4295,11 +4291,11 @@ freezing RAW 1
 freezingcold ICY 1
 freezingpoint FP 20
 french FR 74 AF 1 LE 1 NON 1
-frenchabandon FR 1
+frenchabandoned FR 1
 frenchand ET 2
 frenchart ES 1
 frencharticle LE 4 LES 1 UN 4 UNE 1
-frenchchildfemaleabandon ANT 1
+frenchchildfemaleabandoned ANT 1
 frenchcity PAU 1
 frenchcomedy LIE 1
 frenchcompany SA 20
@@ -4358,7 +4354,7 @@ from BY 1 EX 5 OF 10 OFF 2
 fromalongtimeago OLD 1
 fromperspectiveof TO 1
 fromshore OUT 1
-fromthebeginningoftheseason NEW 1
+fromthebeginoftheseason NEW 1
 front BOW 4 VAN 2
 frontline VAN 1
 frontofboat BOW 4
@@ -4375,7 +4371,7 @@ fruitcake NUT 1
 ft US 1
 fuel GAS 8 OIL 7
 fuelforcooker GAS 1
-fuelforheating GAS 1
+fuelforheat GAS 1
 fuelsupply GAS 1
 fulfil MET 2
 full ALL 4 ED 1 UP 1
@@ -4408,7 +4404,7 @@ fury IRE 4
 fuss ADO 26 DO 4 ROW 1
 futon BED 1
 future FUT 20
-fuzzycovering NAP 1
+fuzzycover NAP 1
 g HAS 1 THE 1
 gabon G 50 ING 3
 gadolinium GD 20
@@ -4419,11 +4415,11 @@ gain WIN 2 WON 1
 gaincontrol HAD 1
 gallery TE 1
 gallerydisplay ART 1
-galleryoffering ART 1
+galleryoffer ART 1
 gallium GA 51
 gallivant GAD 1
 gallon G 50 ING 1
-galloped RAN 2
+gallope RAN 2
 galluppoll GP 20
 gamble BET 17 LAY 1 TER 1
 gamblegame CE 1
@@ -4468,7 +4464,7 @@ generalassembly GA 20
 generalaverage GA 20
 generalelectric GE 50
 generalmanager GM 23
-generalmotors GM 20
+generalmotor GM 20
 generalpractitioner GP 53
 generalpublic US 1
 generalsecretary GS 20
@@ -4477,7 +4473,7 @@ generation AGE 4
 generous BIG 1
 genesis GEN 20
 geneticmaterial DNA 2
-geneticmodify GM 50
+geneticmodified GM 50
 genitalarea LAP 1
 genius ACE 1
 gent MAN 3 SIR 4 LOO 2 MEN 2
@@ -4518,33 +4514,32 @@ gerund GER 20
 gerundive GER 20
 gesture NOD 1
 get COP 1 DIG 1 GO 2 SEE 4 WIN 3 HAS 4 HAD 1
+getahead LED 1
 getaloadof EYE 1
 getattach PIN 1
 getaview SEE 1
+getback ME 1
 getbig WAX 1
 getdeservepunishment PAY 1
 getdressin DON 1
 getdroopy SAG 1
+getelect IN 1
 gethigh UP 1
 getholdof COP 1 NAB 1
 gethome IN 1
 getleftbehind LAG 1
 getlost GO 1
-getmarry WED 3
+getmarry WED 8
 getofftheground FLY 1
 getold AGE 6
-geton AGE 10 DON 1
-getoutofbed UP 1
+geton AGE 10 DON 1 OLD 8
+getoutofbed UP 3
 getready SET 1
 getridof AXE 1
 getstick JAM 1
 gettangleup MAT 1
 getthemessage SEE 1
 getthrough AST 1 USE 1
-gettingback ME 1
-gettingelect IN 1
-gettingon OLD 8
-gettingoutofbed UP 2
 gettogether MET 2
 gettogetherwith MET 1
 getup RIG 1
@@ -4559,12 +4554,11 @@ gibsonmaybe MEL 1
 gift ART 1 SOP 3
 gigabyte GB 50
 gilbert GB 20 WS 1
-gine AGO 5 OFF 2
 ginger PEP 2 RED 4
 girl ADA 8 AMY 2 ANN 31 ASS 3 AVA 3 BET 1 DEE 2 DI 32 DOT 1 ELE 1 ELL 1 ENA 6 EVA 3 EVE 10 FAY 1 GAL 50 HEN 1 HER 3 IDA 3 IVY 2 JO 4 JOY 2 KAY 2 MAE 1 MAY 1 MS 1 NAN 2 NY 1 PAM 4 PAT 2 SAL 9 SHE 2 SUE 7 TIT 1 UNA 9 VAL 3 VI 2 VIV 1
 girlcomeout DEB 2
 girlempty GL 1
-girlfriendnolonger EX 1
+girlfriendnolong EX 1
 girth AT 1
 give SAG 2
 giveagunto ARM 1
@@ -4627,7 +4621,7 @@ goby ON 1
 god D 50 JAH 1 PAN 12 RA 6 US 1
 goddess ATE 1
 goddessappear ATE 1
-godown DIE 1 DIP 2 ES 1
+godown DIE 1 DIP 2 ES 1 ED 1
 godownhill SKI 1
 godperson ST 1
 godtype ST 1
@@ -4650,6 +4644,7 @@ golftarget PIN 1 CUP 1
 goliath ME 2
 goliathis IM 1
 goliathwould ID 1
+gone AGO 5 OFF 2
 gong MBE 5 OBE 3 OM 1
 good G 50 CAP 24 ED 1 TOP 6 AG 15 ASG 1 BON 2 CE 1 DOG 1 MAG 1 NOG 1 OK 3 PI 20 GG 7
 goodattempt TRY 1
@@ -4678,9 +4673,7 @@ gorge ATE 1 EAT 1 PIG 1
 gorilla APE 1
 gosh AH 1 COR 4 MY 5 OH 1
 gossip ANA 3 GAB 3 GAS 1 YAK 3
-gotahead LED 1
 gothrough VIA 5 ME 1
-gotmarry WED 5
 gotobedwith LAY 1
 gotocity UP 1
 gounder DIP 1
@@ -4802,7 +4795,7 @@ gunner RA 54
 gunnerignore RA 1
 guthen HN 1
 guy CAT 3 HE 2 LAD 3 MAN 31 RAG 1 RIB 1 TIM 1 HES 1 MEN 25
-guytrytobefunny WIT 1
+guytryingtobefunny WIT 1
 gym PE 77 PT 52
 gymactivity PE 1
 gymclass PE 2
@@ -4816,8 +4809,6 @@ habitualdrunkard SOT 2
 habitualresponse TIC 3
 hack CAB 2 CUT 2 NAG 2
 hackney CAB 2
-hadeffect BIT 2
-hadtoleave RAN 1
 hafnium HF 20
 haggardheroine SHE 1
 hahnium HA 20
@@ -4836,7 +4827,7 @@ half HF 20 ME 1
 halfadozen VI 4
 halfapair ONE 1
 halfapill LET 1
-halfgine IER 1
+halfgone IER 1
 halfmissing OR 1 UE 1
 halfof AMA 1 EM 1 ER 1 ES 1 IP 1 PLE 1
 halfofbed BE 1
@@ -4888,7 +4879,6 @@ harshcriticise DIS 1
 harshreview PAN 3
 harvest MOW 1
 harvestgrass HAY 1
-hasgine OFF 1
 hassium HS 20
 haste HIE 1
 hasten RUN 1 RAN 2
@@ -4909,20 +4899,27 @@ haveadvantage UP 1
 haveagoat DO 1 TRY 1
 havealphabeticalreference ED 1
 haveameal ATE 7 EAT 1 SUP 1
-haveameeting MET 1
+haveameet MET 1
 haveaneffecton HIT 1
 haveanerection UP 3
 haveanimpact BIT 2
 haveanobligation OWE 2
 haveargument ROW 1
 haveastopic ON 1
+havebeelect IN 1
+havebepromote UP 1
 havebreakfast EAT 1
 haveconfidence BET 2
 havecontrol OWN 1
 havecontrolof RAN 1
 havedinner ATE 3 EAT 2 SUP 2
+haveeffect BIT 2
+haveenter IN 2
 haveescaped OUT 1
 havefood ATE 1
+havegain UP 1
+havegainpower IN 1
+havegone OFF 1
 havegrub ATE 1
 haveillumination LIT 1
 haveleft OFF 1
@@ -4932,8 +4929,9 @@ havenohesitation ER 1
 haveopinion BET 1
 havepowerto CAN 1
 haveproblem AIL 1
+havereach AT 1
 haverunfrompublictransport AIN 1
-havese SAW 1
+haveseen SAW 1
 havesexwith BED 1
 havesomefood EAT 1 SUP 1
 havesufficientpower CAN 1
@@ -4941,18 +4939,13 @@ havetheability CAN 1
 havetheabilityto CAN 1
 havetheblue SAD 1
 havethepower CAN 1
+havetoleave RAN 1
 havewarmth HOT 1
 havewhatittake CAN 1
-havingbeenelect IN 1
-havingbeenpromote UP 1
-havingenter IN 2
-havinggain UP 1
-havinggainpower IN 1
-havingreach AT 1
 hawaii HI 52
 hawaiiangarland LEI 1
-hawaiianislands HI 20
-hawking ING 1
+hawaiianisland HI 20
+hawk ING 1
 hawser TIE 1
 hayatedge HY 1
 hazel NUT 1
@@ -5040,7 +5033,7 @@ helmsman COX 1
 help AID 55 SOS 4
 helpa RA 1
 helper AID 2
-helpfordevelopingcountry AID 1
+helpfordevelopcountry AID 1
 helpfulhint TIP 1
 helpfulhintforanactor CUE 1
 helpfulword CUE 1
@@ -5074,7 +5067,7 @@ hesitantremark ER 1
 hesitantword ER 1
 hesitate ER 2 ERS 1 UM 2 UMS 1
 hesitatetosay UM 1
-hesitatinggotup GOT 1
+hesitatinggetup GOT 1
 hesitation ER 67 ERM 1 UM 21 ERS 1
 hesseempty HE 1
 hethat WHO 1
@@ -5201,7 +5194,7 @@ honourable HON 21
 honourofficer OBE 1
 honsh IN 1
 hook BY 1
-hookupwith MET 1
+hookedupwith MET 1
 hooligan OB 1 OUT 1 TED 1
 hoop OO 1
 hooverup EAT 1
@@ -5242,16 +5235,16 @@ hour H 50 HR 61
 house HO 160 HSE 20 AHO 2 INN 1 RA 1 IS 1
 householdanimal PET 1
 housemember MP 1
-houseofcommons HC 20
-houseofkeys HK 20
-houseoflords HL 20
+houseofcommon HC 20
+houseofkey HK 20
+houseoflord HL 20
 houseofparliament HP 100
-houseofrepresentatives HR 20
+houseofrepresentative HR 20
 hovel STY 2
 howamazing COR 1
 however BUT 9 THO 4 YET 1
 howl BAY 1 CRY 1
-howlongonehaslive AGE 1
+howlongonehavelive AGE 1
 howlovely OOH 1
 howold AGE 1
 howoldoneis AGE 2
@@ -5514,8 +5507,8 @@ ingoodhealth FIT 3
 ingoodmood UP 2
 inhonourof FOR 2 TO 1 TOA 1
 init IT 1
-initialgine AB 1
-initiallosetemper OOD 1
+initialgone AB 1
+initiallosttemper OOD 1
 initialspurn EN 1
 initialverylarge OS 1
 injection JAB 2
@@ -5583,10 +5576,9 @@ inspect VET 1
 inspector DI 3
 inspiteof FOR 2
 inspiteofeverything YET 1
-instanceoflying FIB 1
+instanceoflie FIB 1
 instant MO 10 SEC 3 NOW 1
-instantmessage IM 1
-instantmessaging IM 1
+instantmessage IM 2
 instinct ID 2
 instinctive GUT 1
 instinctiveurge ID 1
@@ -5608,7 +5600,7 @@ intelligencequotient IQ 50
 intelligentprimate MAN 1
 intend AIM 3
 intended FOR 2 NT 2
-intendfor TO 1
+intendedfor TO 1
 intensified UP 1
 intensify FAN 1
 intention AIM 3 END 3
@@ -5629,7 +5621,7 @@ internationalautomobilefederation FIA 20
 internationalaward CAP 2
 internationalbody EU 1 TO 1 UN 4
 internationalcommunity EU 1
-internationalcyclingunion UCI 20
+internationalcycleunion UCI 20
 internationalequestrianfederation FEI 20
 internationalorganisation UN 2
 internationalplayer CAP 1
@@ -5700,8 +5692,8 @@ investmentproduct ISA 1
 invoice INV 21
 involuntaryspasm TIC 1
 involved IN 1
-involvein IS 1
-involvewith IN 4
+involvedin IS 1
+involvedwith IN 4
 inwhatfashion HOW 1
 inwhatmanner HOW 1
 inwhatway HOW 1
@@ -5740,25 +5732,25 @@ isay MY 1
 isback SI 2
 isblessedwith HAS 1
 iscandidate RAN 1
-iscompete VIE 1
+iscompeting VIE 1
 iscontemptuousof DIS 1
-isdemand TAX 2
+isdemanding TAX 2
 isee AH 12 AHA 5 IC 3 OH 3
 isfirst LED 21
 isforce HAS 1 HAD 1
-isgettingon AGE 1
-isgine IS 1
+isgeton AGE 1
 isgo RAN 1
+isgone IS 1
 isgripping BIT 1
 isheadof RAN 1
 ishenot THE 1
 ishouldadd PS 1
 isignore IS 1
-isilluminating LIT 1
+isilluminate LIT 1
 isimitatecattle MOO 1
 isincharge LED 1 RAN 1
 isinchargeof LED 1 RAN 3
-isindebtto OWE 2
+isindebtedto OWE 2
 isinpossessionof OWN 1 HAS 1
 isinthepast WAS 1
 isinthevan LED 1
@@ -5774,7 +5766,7 @@ isleofwight IW 20
 isliableto MAY 1
 islost IS 1
 ismarry WED 1
-isnolonger WAS 2
+isnolong WAS 2
 isnomore WAS 1
 isnot IS 1
 isnotcertainto MAY 3
@@ -5794,7 +5786,7 @@ issuccessful WON 3
 issue SON 18 OUT 1
 issueapolicy URE 1
 issueweaponto ARM 1
-istakein IS 1
+istakenin IS 1
 istart IGO 1
 istuckin ATE 1
 isunderobligationto WES 1
@@ -5815,7 +5807,7 @@ itback IT 1 TI 1
 item BIT 1 IT 1 ONE 1
 itemauction LOT 1
 itemforsale LOT 1
-itemofclothing BRA 1 CAP 1 TIE 1 TOP 1
+itemofcloth BRA 1 CAP 1 TIE 1 TOP 1
 itemoffurniture BED 1
 itemofheadgear TAM 1
 itemofneckwear TIE 1
@@ -5832,7 +5824,8 @@ itisnotclear NL 20
 itisnotpermit NL 20
 itravel IGO 1
 itscounterpart UN 1
-itturn TI 1 IT 1
+itturn IT 1
+itturned TI 1
 itupset TI 1
 itwill LL 1
 iunderstand AH 1
@@ -5879,7 +5872,7 @@ jazzstyle RAG 1
 jazzypiece RAG 1
 jeer BOO 1
 jeerat BOO 1
-jelled SET 1
+jel SET 1
 jelly GEL 3 KY 3
 jenny ASS 2
 jerk BOB 1 JIG 1 JOG 1 TIC 38 TUG 1 PE 1
@@ -5966,7 +5959,7 @@ justonthescene NEW 1
 justoutoftheoven HOT 1
 justoverthree PI 1
 justthething IT 3
-justthethingneed IT 1
+justthethingneeded IT 1
 justwhatiswant IT 1
 justwhatoneislookfor IT 1
 justwhen AS 1
@@ -6028,14 +6021,14 @@ kindofshirt TEE 1
 kindoftimber ASH 1
 kineticenergy KE 20
 king K 50 R 50 CR 50 AK 7 AR 7 LOO 1 REX 15 TR 1 TOK 1 KK 1 RR 2
+kingbench KB 20
 kingcharles CR 50
+kingcounsel KC 20
 kingedward ER 20
 kinggeorge GR 20
 kingorqueen AR 1
 kingoutofcapitalcity IEV 1
 kingperhaps ER 1
-kingsisbench KB 20
-kingsiscounsel KC 20
 kingsley BEN 1
 kiplenovel KIM 1
 kiss X 50 AX 2 LIP 1 PET 1
@@ -6093,8 +6086,8 @@ lackingcolour WAN 1
 lackingconfidence SHY 1
 lackingexperience RAW 1
 lackinginformation GEN 1
+lackingininterest DRY 1
 lackinginterest DRY 1
-lackininterest DRY 1
 lackof NIL 1 NO 1
 lacktension SAG 1
 lacrosseteam TEN 5
@@ -6114,7 +6107,7 @@ lament CRY 2
 lamentation LAM 20
 land GET 1 WIN 1 LIT 4 WON 1
 landlord ER 1 RD 1 ERS 1
-landnotbeingwork LEY 1
+landnotbework LEY 1
 landofthedead DIS 1
 landon LIT 1
 landvacate LD 1
@@ -6192,7 +6185,7 @@ layup ILL 3
 lead PB 67 VAN 3 RAN 3
 leadastray LED 1
 leader PM 3 VAN 2
-leaderleaf ITE 1
+leaderleave ITE 1
 leaderlessgang ANG 1
 leaderonpaper ED 1
 leading LDG 20 IST 1 TOP 9 UP 15
@@ -6204,7 +6197,6 @@ leadinglady ER 4
 leadingposition VAN 3
 leadtodebility DE 1
 leaf BAY 1
-leafforadrink TEA 1
 league L 50 AL 2
 leak EEP 1 PEE 4 AN 1
 lean IST 1 LIE 1 TIP 3
@@ -6220,21 +6212,22 @@ leash TIE 1
 least MIN 1
 leather ELK 1 TAN 1
 leave AW 1 GO 48 IGO 2 COS 1 TEA 13 OFF 6
-leavea LA 1
 leavebusiness BUS 1
+leaveforadrink TEA 1
 leavehome LY 1 OFF 1
-leaveout OAF 1
-leavetwice LL 1
 leavewithoutrecord ART 1
 lebanon RL 50
 lecturer L 50 AL 1 DON 6
 left L 50 AL 1 IL 8 ISL 1 LL 1 RED 3
+lefta LA 1
 leftcentre LC 20
 leftfield LF 1
 lefthand LH 20
 lefthanddrive LHD 20
 leftie RED 2
 leftist RED 3
+leftout OAF 1
+lefttwice LL 1
 leftwinger RED 1
 lefty RED 1
 leg GAM 1 ON 11 PIN 24
@@ -6324,7 +6317,7 @@ likeacommercialvehicle ISH 1
 likeafox SLY 1
 likealobster RED 1
 likeapubwithnobeer DRY 1
-likearoadbeingrepair UP 1
+likearoadberepair UP 1
 likeawoman TE 1
 likejelly SET 1
 likely ON 1
@@ -6360,7 +6353,7 @@ lion LEO 5 RO 1 VIP 2
 lionperhaps CAT 1
 lip RIM 7
 liquid L 50 AQ 20 LIQ 20 INK 1
-liquiduseforwashing LYE 1
+liquidusedforwash LYE 1
 liquor LIQ 20 GIN 4 RUM 7
 lira L 50 LR 20
 lire L 50
@@ -6381,7 +6374,7 @@ lithium LI 56
 lithuania LT 51
 litre L 50 AL 4
 little L 50 BIT 4 LET 1 LOW 1 TAD 13 WEE 51
-littlebeing ELF 1
+littlebe ELF 1
 littlebird TIT 5
 littleboy BEN 1 DAN 1 KEN 1 LEN 1 PAT 1 SID 1 TED 1 TIM 1 VIC 1
 littlebrother BRO 2 ORB 1
@@ -6471,7 +6464,7 @@ lol ICE 1
 london EC 1
 londonarea SE 8
 londoncollege LSE 2
-londongardens KEW 1
+londongarden KEW 1
 londonlandmark EYE 1
 londonpolice MET 1
 long L 50 AL 1 BIG 1 DIE 2 YEN 3 OPE 1
@@ -6506,7 +6499,7 @@ lordlieutenant LL 20
 lordmayor LM 20
 lordprovost LP 20
 lordship LDP 20 LP 20
-losangeles LA 51
+losangele LA 51
 losefreshness AGE 1
 loseheart OR 1
 loselove TS 1
@@ -6548,7 +6541,7 @@ lovely FAB 1
 lovemake IT 1 SEX 1
 loveofold EX 1
 lover FAN 5 MAN 1 NUT 1
-lovergine EX 1
+lovergone EX 1
 loveronce EX 1
 loverthatis EX 1
 lovingbook ARY 1
@@ -6600,7 +6593,7 @@ m AC 1 AW 1 HA 1
 mac BUD 1
 macedonia MK 50
 machine CAR 1
-machinefinish MF 20
+machinefinished MF 20
 machinegun MG 20
 machinepart COG 1
 machinery RIG 1
@@ -6623,7 +6616,7 @@ mafioso DON 1
 magazine MAD 1 MAG 9 OK 1 RAG 1
 maggot BOT 1
 magic THE 1
-magicalbeing ELF 1
+magicalbe ELF 1
 magician CH 1
 magistrate JP 1
 magnesium MAG 20 MG 50
@@ -6712,14 +6705,14 @@ malta M 50
 mammal ASS 1 BAT 1 CAT 1
 man GBM 20 IOM 50 OR 106 AL 2 ALE 1 BEN 2 BOB 1 DAN 1 ED 1 GUY 2 HE 78 IAN 9 KEN 1 LE 1 LEN 1 LES 2 MR 1 NED 3 RAY 2 REG 2 RON 6 SAM 2 SIR 1 TED 4 TH 1 TIM 2 TOM 2
 manage DO 1 GET 1 RAN 1 RUN 15 USE 1 ES 1
-manageby RAN 1
 managed DID 4 LED 2 RAN 110 RUN 3
+managedby RAN 1
+managedirector MD 50
+managedto DID 1
 managementbuyin MBI 20
 managementbuyout MBO 20
 manager MGR 21
-manageto DID 1
 managetosecure WIN 1
-managingdirector MD 50
 manbrief NED 1
 manfirst OR 1
 manganese MN 50
@@ -6746,7 +6739,7 @@ manuscript MS 65 MSS 51
 many LOT 2
 manyatime OFT 1
 manytime OFT 1
-maorigathering HUI 1
+maorigather HUI 1
 map AZ 1
 mapbook LAS 1
 mapmaker OS 2
@@ -6762,7 +6755,7 @@ marker PEN 1
 market MKT 20 ELL 1 AD 1 PR 2
 marketslump ASH 2
 markofthebeast MB 20
-markworking MON 1
+markwork MON 1
 marmalademaybe JAM 1
 marriage ON 1
 marriagevow IDO 1
@@ -6796,7 +6789,7 @@ master M 50 AMA 1 ACE 5 MA 4 PRO 2 MAS 1 MM 1
 masterofart MA 50
 masterofceremony MC 50
 masterofeducation MED 20
-masteroffoxhounds MFH 20
+masteroffoxhound MFH 20
 masterofscience MSC 50
 masterofsurgery CHM 20 CM 20 MS 20
 masteroftheroll MR 20
@@ -6805,7 +6798,7 @@ mat RUG 1 TAT 1
 match AL 1 FIT 5 GO 3 IN 1 TIE 10 TIN 1 MET 1
 matchofficial REF 10
 mate BRO 1 MAN 1 PAL 12
-mateafterlosingmother TE 1
+mateafterlosemother TE 1
 matefrenzy RUT 1
 matelot ABS 1
 material RAG 1 REP 10
@@ -6887,12 +6880,12 @@ medium M 50 MED 50 AM 1
 mediumboss ED 3
 mediumchief BBC 1
 mediumexecutive ED 1
-mediumforpainting OIL 1
+mediumforpaint OIL 1
 mediumfrequency MF 20
 mediummanipulation PR 1
 mediumwave MW 20
 meet FIT 1 SEE 3 AGM 5 AT 1 MET 1 SAT 2
-meetingofshareholder AGM 1
+meetofshareholder AGM 1
 meetrequirement OK 1
 meetwith SAT 1
 megabyte MB 51
@@ -6927,7 +6920,7 @@ memory RAM 2 ROM 2
 menagerie ZOO 1
 mend SEW 1
 mendelevium MD 20
-mentalconfuse US 1
+mentalconfused US 1
 merchantnavy MN 20
 merchantvessel MV 20
 mercury HG 51
@@ -6944,7 +6937,7 @@ metalbox TIN 1
 metalcontainer CAN 1 TIN 2
 metallic TIN 1
 metallicrock ORE 2
-metaluseforfoil TIN 1
+metalusedforfoil TIN 1
 metaphor MET 20
 metaphorical MET 20
 metaphysic MET 20
@@ -6967,7 +6960,7 @@ mezzopiano MP 20
 mica MIC 20
 michigan MI 53
 microphone MIC 5
-microsoftoperatingsystem DOS 1
+microsoftoperatesystem DOS 1
 middle MED 20 TUM 1
 middleeast ME 54
 middleenglish ME 20
@@ -7002,8 +6995,7 @@ milliband ED 2
 millibar MB 20
 millilitre ML 21
 millimetre MM 50
-million M 50
-millions M 50 MM 1
+million M 50 MM 1
 millisecond MS 50
 milnecharacter ROO 1
 mimic APE 4 DO 1
@@ -7024,7 +7016,7 @@ minister MIN 5 MP 1 REV 19
 ministerofreligion REV 1
 minnesota MN 50
 minor WEE 2
-minorcarpeting RUG 1
+minorcarpet RUG 1
 minorroad WAY 1
 minorstrike TAP 1
 mint NEW 1
@@ -7057,11 +7049,12 @@ missileexperimental MX 20
 missing ED 1
 missingnote TE 1
 mississippi MS 50
-missopeningofceremonial ITE 1
+missopenofceremonial ITE 1
 missouri MO 52
 misstarget LED 1
 mist FOG 3 OG 1
-mistake ERR 7 OR 1 SIN 1 OUT 1
+mistake ERR 7 OR 1 SIN 1
+mistaken OUT 1
 mister MAN 1
 mistreat MAN 1
 mistress AM 1
@@ -7069,13 +7062,12 @@ mistycondition FOG 1
 mitfordaristocrat HON 1
 mitre HAT 1
 mixedtype PI 1
-mixtureofgas AIR 1
+mixtureofgase AIR 1
 mixtureoftype PI 1
 moan CRY 1
 mob LE 1
 mock APE 1 COD 1 RAG 1 WRY 2
-model SIT 18 TOY 5
-modelled SAT 1
+model SIT 18 TOY 5 SAT 1
 moderate MOD 20
 moderation HO 1
 moderato MOD 20
@@ -7162,7 +7154,7 @@ mostofthe TH 1
 mostsenior TOP 1
 mostsuperior TOP 2
 mother AMA 2 DAM 31 MA 148 MAM 2 MOM 8 MUM 15 UM 1 MAS 2
-motherleaf MA 1
+motherleave MA 1
 motherless MA 1
 motheronafarm DAM 1
 motion ING 1 POO 2
@@ -7237,8 +7229,8 @@ municipalpolice MP 20
 murder HIT 2 OFF 1
 murdochorgan SUN 1
 murmur COO 2 HUM 1
-murmuring HUM 1
-murmuringsound COO 1
+murmure HUM 1
+murmuresound COO 1
 murrayperhaps AL 1
 muscle AB 4 ABS 10 LAT 1 PEC 11 RAL 2
 muscularmovement TIC 1
@@ -7317,7 +7309,7 @@ nationalistgroup ETA 1
 nationalservice RAF 1
 nationaltheatre NT 50
 nationaltrust NT 50
-nationassociate EU 1
+nationassociated EU 1
 native NAT 20 SON 4
 natural NAT 20
 naturalkiller NK 20
@@ -7354,7 +7346,7 @@ neck COL 1
 neckwear TIE 8
 nedtosomeextent NE 1
 needadrink DRY 1
-needingdoctor ILL 1
+needdoctor ILL 1
 needle BUG 1 IRK 1
 needlefish GAR 2
 needtobepay DUE 1
@@ -7379,7 +7371,7 @@ nest BED 1
 net BAG 1
 netcommenterlacktime ER 1
 netherlands NL 52
-netherlandsantilles NA 50
+netherlandsantille NA 50
 netreturn WEB 1
 network LAN 6 NET 1 RY 1 WEB 2
 networkcomputer NC 20
@@ -7398,7 +7390,7 @@ newfoundland NF 50
 newhampshire NH 50
 newjersey NJ 50
 newmexico NM 50
-neworleans NO 20
+neworlean NO 20
 newparagraph NP 20
 newprovidence NP 20
 newreporter CUB 1
@@ -7477,18 +7469,18 @@ noisylot ZOO 1
 noisytalk YAK 1
 noless AS 1
 nolocal PUB 1
-nolonger EX 15 OLD 1
-nolongeravailabletorent LET 1
-nolongerinfashion OUT 2
-nolongerinlove INO 1
-nolongerinpower OUT 1
-nolongeron OFF 1
-nolongeronthemenu OFF 2
-nolongerpopular OUT 1
-nolongerrelevant EX 1
-nolongertake OFF 1
-nolongerwith OLD 1
-nolongeryoung OLD 1
+nolong EX 15 OLD 1
+nolongavailabletorent LET 1
+nolonginfashion OUT 2
+nolonginlove INO 1
+nolonginpower OUT 1
+nolongon OFF 1
+nolongonthemenu OFF 2
+nolongpopular OUT 1
+nolongrelevant EX 1
+nolongtake OFF 1
+nolongwith OLD 1
+nolongyoung OLD 1
 nomatterwhat ANY 1
 nominal NOM 20
 nominative N 50 NOM 20
@@ -7526,7 +7518,7 @@ northernterritory NT 20
 northisland NI 20
 northwest NW 51
 northwestern NW 50
-northwestterritories NT 20 NW 20
+northwestterritory NT 20 NW 20
 norway N 50 NOR 20 ORN 1
 norwegian NOR 20
 norwegianband AHA 1
@@ -7581,8 +7573,8 @@ notforsale NFS 20
 notfrom TO 2
 notfunny DRY 1
 notgeld RE 1
-notgettingat AT 1
-notgettingon ON 1
+notgetat AT 1
+notgeton ON 1
 notgood BAD 2
 notgoodperson ST 1
 notgoout IN 1
@@ -7600,7 +7592,7 @@ nothingforwoman NOW 1
 nothingwhatsoever FA 1
 notice AD 96 ADS 7 PY 1 SEE 28 SPY 5 SAW 9
 noticeofdebt IOU 1
-noticethathadbeeninclude AD 1
+noticethathavebeinclude AD 1
 notime ERA 1 MO 1
 notimeatall MIN 1
 notin IN 2 OFF 1 OUT 15
@@ -7646,7 +7638,7 @@ notstart AGA 1 VER 1
 notstraight GAY 1
 notstunned WED 1
 notsure ER 1
-nottake UP 1
+nottaken UP 1
 notthem US 1
 nottobedeceive FLY 1
 nottoobright DIM 1
@@ -7673,7 +7665,7 @@ nowadays AD 5
 noway ORD 1
 nowaytoprovewhosheis ID 1
 nowherenear FAR 1
-nowheretobese TS 1
+nowheretobeseen TS 1
 nowin HIP 1
 nowshow ON 1
 nuclear N 51 NUC 20
@@ -7869,7 +7861,7 @@ onbehalfof FOR 8 PRO 3
 onboard SS 7
 onboardship SS 3
 once ERE 1 EX 12 PH 1
-oncemisson CE 1
+oncemissingon CE 1
 oncemore RE 1
 oncethe YE 1
 onceyou YE 1
@@ -7878,7 +7870,7 @@ onconditionthat IF 1
 ondemand OD 21
 ondisplay AIR 1
 one I 55 A 50 AI 1 ACE 66 AN 75 ANY 1 ASI 3 ATI 2 EG 1 HEA 1 IAN 1 IFI 1 INI 4 ISA 1 IT 1 ITI 1 ME 3 NOI 2 ONI 4 ONE 5 ORI 2 TI 1 UN 7 UNE 1 YOU 1 IS 1 II 2 UNS 1
-oneactingpoor HAM 1
+oneactpoor HAM 1
 onearticle AN 1
 oneattendroyalty IER 1
 onebangup LAG 1
@@ -7891,7 +7883,7 @@ onecent IC 1
 onecharged ION 3
 oneclassinschool RE 1
 onecold IC 1
-onecomplaining NAG 1
+onecomplain NAG 1
 oneday ID 1 MON 2
 onedesperate DAN 2
 onedismiss ON 1
@@ -7932,7 +7924,7 @@ onemetre IM 1
 onemetrelength IML 1
 onemillimetre IMM 1
 onemonth AUG 1 DEC 1 JAN 1 OCT 1
-oneneedtolisten EAR 1
+oneneededtolisten EAR 1
 onenorthern IN 1
 onenovicedriver IL 1
 oneofeighteenofcourse TEE 1
@@ -7958,7 +7950,7 @@ oneproducegag WIT 1
 oneroad ST 1
 onerotten CAD 1
 oneround IO 1
-onesailing TAR 1
+onesail TAR 1
 onesailor AB 1
 oneschool TON 1
 oneself EGO 2
@@ -7972,20 +7964,20 @@ onethatsitandbrood HEN 1
 onethattweet TIT 1
 onethousand K 50 M 50 IM 1
 onetrailcriminal EYE 1
-onetravelling REP 1
+onetravel REP 1
 onetwice ACE 1
 onetypeofwine RED 1
 oneverygood ST 1
 onewargod TYR 1
-onewashing HER 1
+onewash HER 1
 onewhocontinue ER 1
 onewholove FAN 1
 onewhosell REP 1
 onewhosupport PRO 1
 onewill LL 2
-oneworkinghard BEE 1
+oneworkhard BEE 1
 onewrestfromserver TER 1
-onewriting ME 1
+onewrite ME 1
 oneyear IY 1
 onfire LIT 2
 ongoodtermwith IN 1
@@ -8032,8 +8024,8 @@ openland LEA 1
 openuniversity OU 51
 openwater SEA 1
 operate DO 1 GO 1 MAN 1 RAN 4 ON 9
-operatingroom OR 1
-operatingsystem OS 51
+operateroom OR 1
+operatesystem OS 51
 operation OPS 29 ACT 3 OP 12 SE 1 USE 1
 operationalresearch OR 21
 operationofficer OPS 20
@@ -8042,7 +8034,7 @@ operationroom OPS 20
 operative SPY 1
 operator OP 22
 opinion BET 3 EYE 1 SAY 1
-opinionmillionsexpress ENT 1
+opinionmillionexpress ENT 1
 opponent FOE 1
 opportunist ERS 1
 opportunity OPS 1
@@ -8151,10 +8143,10 @@ overact HAM 1
 overall NET 2
 overawe COW 1
 overcharge OC 20
-overdine OTT 1
+overdone OTT 1
 overdose OD 57
 overdraft OD 53
-overdraw OD 54
+overdrawn OD 54
 overhaul DO 1
 overhead UP 1
 overheadtrain EL 2
@@ -8289,7 +8281,7 @@ partinhospital ENT 1
 partner SO 50 PAL 2 EW 1 NS 1 SES 1
 partnerdispatch EX 1
 partnerinspecialrelationship US 1
-partnernolonger EX 2
+partnernolong EX 2
 partneronce EX 4
 partnerprevious EX 1
 partnerthatis EX 1
@@ -8458,8 +8450,8 @@ personalpaper ID 1
 personalpride EGO 1
 personalproblem BO 2
 personalsecurityguard PIN 1
+personaltrain PT 20
 personaltrainer PT 21
-personaltraining PT 20
 personcarrier CAR 1
 persondisobeyrule AT 1
 persongeneral WE 1
@@ -8474,7 +8466,7 @@ personofsocialdistinction NOB 1
 personofvirtue ST 1
 personofwealth NOB 1
 persononcenurse SEN 1
-personservingattable TER 1
+personserveattable TER 1
 personwhosell REP 1
 personwithaseat AMP 1
 personwithconviction LAG 1
@@ -8493,7 +8485,7 @@ petrol GAS 1 OIL 1
 petshopinitial PS 1
 petty LY 1
 pettyofficer PO 25 APO 1
-pfen PF 20
+pfenn PF 20
 pharaoh TUT 1
 pharmaceuticalsociety PS 20
 phenomenal FAB 1
@@ -8516,7 +8508,7 @@ photographer PAP 1
 photoperhaps ART 1
 physicaleducation PE 51
 physicaltherapy PT 20
-physicaltraining PT 55 GYM 1
+physicaltrain PT 55 GYM 1
 physician DOC 4 DR 3
 physicist ON 1
 pi SP 1
@@ -8525,8 +8517,9 @@ piano P 50
 pianoforte PF 20
 picard LUC 1
 picaroon ME 1
+pickedup GOT 2 ID 1 WON 1
 pickon NAG 1
-pickup PU 20 GOT 2 ID 1 WON 1
+pickup PU 20
 picture PIC 4 SEE 1 ART 15 PIX 1
 pictureetc ART 2
 picturepostcard PPC 20
@@ -8534,8 +8527,7 @@ pie PIE 1
 piece PCE 20 BIT 14 GUN 5 MAN 5 TAD 1 MEN 5
 pieceofadvice TIP 3
 pieceofchocolate BAR 1
-pieceofcloth RAG 2
-pieceofclothing TOG 1
+pieceofcloth RAG 2 TOG 1
 pieceofcorn EAR 1
 pieceofearth SOD 1
 pieceofextrainformation PS 1
@@ -8560,7 +8552,7 @@ pike GED 1
 pile NAP 4
 pileofmoney WAD 1
 pileofrock TOR 1
-pilfer HOT 1
+pilfere HOT 1
 pill TAB 1 EE 1
 pilot ACE 2 FLY 3 PO 1 RAF 1
 pilotofficer PO 20
@@ -8589,13 +8581,13 @@ placeforadrink BAR 1
 placeforalpine ERY 1
 placeforcatchfish NET 1
 placefordrinker PUB 1
-placefordriving TEE 1
+placefordrive TEE 1
 placeforexhibit NEC 1
 placeforflight SKY 1
-placeforlearning UNI 1
+placeforlearn UNI 1
 placefororchestra PIT 1
 placeforresearch LAB 1
-placeforstudying UNI 1
+placeforstudy UNI 1
 placeforswine STY 1
 placefortreatment ENT 1
 placeforusedcar LOT 1
@@ -8604,7 +8596,7 @@ placekidcrash COT 1
 placeofcarnival RIO 1
 placeofcrime DEN 1
 placeofdebauchery STY 1
-placeoflearning UNI 1 MIA 1
+placeoflearn UNI 1 MIA 1
 placeoforchestra PIT 1
 placeofpilgrimage DES 1
 placeofvice DEN 2
@@ -8622,7 +8614,7 @@ plague DOG 1
 plaintivecry OWL 1
 plan AIM 5 IGN 1 MAP 13
 plane JET 15 MIG 1
-planesittingatthefront JET 1
+planesitatthefront JET 1
 plant ET 1 HOP 1 IVY 2 OW 1 PEA 1 PUT 1 RUE 1 SET 2 SOW 2 SPY 2
 plantarea BED 1
 plantcontainer POT 2
@@ -8640,8 +8632,8 @@ playergivenrecognition CAP 1
 playfield REC 2
 playground REC 4
 playgroundchaser IT 1
-playingscore TRY 1
 playonword PUN 7
+playscore TRY 1
 playth TOY 2
 playthefirstcard LED 1
 playthepartof BE 1
@@ -8689,7 +8681,7 @@ policecordon LE 1
 policedepartment PD 21 CID 10
 policeforce MET 5
 policeman DI 55 PC 54 COP 20 DS 1 DIS 1 MET 1
-policemanbacking COP 1
+policemanback COP 1
 policeofficer COP 3 DC 1 DI 1
 policesergeant PS 20
 policeunit CID 1
@@ -8748,7 +8740,7 @@ portionofland CRE 1
 portrait URE 1
 portugal P 50 PG 20
 portuguese PG 20
-portuguesegreeting OLA 1
+portuguesegreet OLA 1
 pose SIT 8 SAT 16
 poseagain SAT 1
 posh U 50 AU 1
@@ -8774,7 +8766,7 @@ possibledivorcee EX 1
 possibleheir SON 1
 possiblepaint ART 1
 possibleproviderofmilk ASS 1
-possiblesandwichfilling HAM 1
+possiblesandwichfill HAM 1
 post AIL 1 END 1 JOB 3 ND 1
 postalorder PO 51
 postaltelegraph PT 20
@@ -8836,7 +8828,7 @@ prescribe SET 1
 present PR 21 AD 2 AT 2 IN 5 NOW 15 OW 1
 presentation ING 1
 presentfor AT 1
-presentinggirl DEB 1
+presentgirl DEB 1
 presentpupil PP 20
 presenttime NOW 2
 preserve ATE 1 CAN 20 JAM 9 TIN 1
@@ -8879,13 +8871,13 @@ primitiveurge ID 1
 prince P 50 PR 56 HAL 7 RAS 2 DI 1
 princeedwardisland PE 20
 princess BEA 1 DI 11 IDA 1
-princewhoproducedanddirect HAL 1
+princewhoproducedanddirected HAL 1
 principal TOP 3
 principaldirector CEO 1
 principle TAO 1
 printunit EN 2
 priorto PRE 1
-priortobecome PRE 1
+priortobecoming PRE 1
 prison AGE 1 AIL 1 CAN 23 JUG 4 PEN 7
 prisoner CON 68 LAG 7 POW 8
 prisonerofwar POW 1
@@ -8966,8 +8958,8 @@ protest IN 1
 protrude JUT 1
 provencal PR 20
 provide DO 2 IF 137 SO 3
-providedthat IF 1
 providestaff MAN 1
+providethat IF 1
 providewithbag FED 1
 province NI 1
 provinceofquebec PQ 20
@@ -9010,7 +9002,7 @@ publish AIR 1 OUT 14 RAN 5
 publisher ED 1
 publisherassociation PA 20
 publisherofonlinetalk TED 1
-pubturnup BAR 1
+pubturnedup BAR 1
 pubworker ER 1
 pucciniopus CA 1
 puce RED 1
@@ -9079,8 +9071,7 @@ quantityofenergy PEP 1
 quantityofmoney SUM 1
 quantityofwine BIN 1 TUN 1
 quantityofwork ERG 2
-quarrel ROW 11
-quarrelling ROW 1
+quarrel ROW 12
 quarry PIT 1
 quart Q 50 QT 20 QU 21
 quarter Q 50 QR 20 QU 20 EN 1 EE 1 NE 1 NN 1
@@ -9093,13 +9084,13 @@ queasy ILL 1
 quebec Q 50 QUE 21 AQ 1
 queen Q 50 QU 81 R 50 AR 3 CAT 3 ER 158 HM 1
 queenandempress RI 20
+queenbench QB 20
 queencollege QC 20
+queencounsel QC 20
 queenelizabeth ER 50
 queengoout ER 1
 queenperhaps CAT 2
 queenpossible CAT 1
-queensisbench QB 20
-queensiscounsel QC 20
 queensland Q 50 QLD 20
 queenvictoria VR 50
 query Q 50 QY 20 ASK 1
@@ -9193,7 +9184,7 @@ read R 50 CON 1 ON 1
 readinhaste ING 1
 readmaterial OOK 1
 ready APT 1 FIT 2 ON 2 SET 16
-readyforcooking HOT 1
+readyforcook HOT 1
 reagan RON 2
 reaganbrief RON 1
 real SO 7
@@ -9221,10 +9212,10 @@ receive GET 2
 received GOT 6 HAD 1 RE 1
 receivedpronunciation RP 20
 recent NEW 2
-recentnick HOT 1
+recentnic HOT 1
 recentpinch HOT 1
 recentstolen HOT 1
-recenttake HOT 1
+recenttaken HOT 1
 receptacle BAG 1 BIN 2 CAN 1 POT 1 URN 1
 recess BAY 2 OOK 1
 recipe R 50 REC 50 AR 3
@@ -9283,12 +9274,13 @@ regulartake ON 2
 regulate SET 1
 regulation LAW 4
 reject BIN 1
-rejectas SA 1
 rejected OUT 2
+rejectedas SA 1
 rejection NO 1
 relate REL 20
 related REL 20
-relateto OF 3 ON 2 RE 5
+relatedto OF 1 ON 1 RE 1
+relateto OF 2 ON 1 RE 4
 relation REL 20 SIS 2 SON 1 IT 4 KIN 8 SEX 2
 relationship IO 1 TIE 7
 relative REL 22 BRO 5 DAD 1 KIN 14 MA 1 NAN 9 ON 1 PA 2 RAN 1 SIB 1 SIS 20 SON 15
@@ -9298,7 +9290,7 @@ relax LIE 1 SIT 2 SAT 4
 released OUT 5
 releasedfrom BE 1 OFF 1
 relief AID 3
-reliefneed PEE 1
+reliefneeded PEE 1
 religious PI 6
 religiousbook NT 1
 religiousclass RE 2
@@ -9310,7 +9302,7 @@ religiouslesson RE 1 RI 1
 religiousmember NUN 1
 religiousschool ZEN 2
 religiousstudy RE 2
-religiousteaching RE 1 RI 1
+religiousteach RE 1 RI 1
 religioustext NT 1 OT 1
 religiouswoman NUN 1
 relish DIP 1
@@ -9397,15 +9389,15 @@ rest LIE 2 SIT 6 SAT 8
 restaurant IT 1
 restaurantemployee TER 1
 restaurantworker TER 1
-restaurantworkernickone TER 1
+restaurantworkernicone TER 1
 restingplace BED 2 OT 1 ST 1
+restingwith AT 1
 restpeaceful RIP 1
 restrain PIN 1 DRY 1
 restraint TIE 3
 restriction BAN 1 BAR 1 CAP 1 GAG 1
 restrictiononcomment GAG 1
 restwell RIP 1
-restwith AT 1
 result END 2
 resultofsunbathe TAN 1
 resume CV 50
@@ -9416,7 +9408,7 @@ retirementplace COT 1
 retreat DEN 20
 return RET 20 PAY 1 AT 1 VE 1 BUS 1
 returnto OT 1
-returntothebeginning DC 20
+returntothebegin DC 20
 rev AX 1 HUP 1 LAY 1 ME 1 MOB 1 OTT 1 SLY 1 TO 1 UNI 1 VAN 1 VO 1 YES 1
 reveal AIR 1 OUT 12
 revelation REV 20
@@ -9433,7 +9425,7 @@ revolutionary CHE 45 MAO 1 RED 25
 revolutionarytype RED 1
 revolver GAT 1
 reward FEE 1 PAY 1
-rewardforworking PAY 1
+rewardforwork PAY 1
 rex R 50
 rhenium RE 50
 rhesus RH 20
@@ -9545,7 +9537,7 @@ royalacademician RA 50
 royalacademy RA 50
 royalartillery RA 50
 royalcouple KER 1
-royalengineers RE 50
+royalengineer RE 50
 royalhighness RH 20
 royalmail RM 20
 royalmarine RM 51
@@ -9618,7 +9610,7 @@ sailorleavearea MAN 1
 sailvessel SS 1
 saint S 50 ST 100 SS 57 AS 1
 saintlytype SS 1
-saladdressing DIP 1
+saladdress DIP 1
 salary PAY 3
 saleagent REP 2
 saledevice AD 1
@@ -9657,7 +9649,7 @@ satire UP 1
 satiricalauthor IFT 1
 satisfactory OK 8
 satisfied DID 1 MET 21 OK 1
-satisfyhisappetite ATE 1
+satisfiedhisappetite ATE 1
 saturated WET 1
 saturday SAT 50
 sauce DIP 1 HP 3 LIP 3 SOY 6
@@ -9690,7 +9682,7 @@ scatter DOT 1 SOW 1
 scene ACT 1
 scenery SET 2
 schedule SET 2 ON 1
-schem ART 1
+scheming ART 1
 schill S 50 SCH 20
 scholar AMA 1 BA 3 DON 1 MA 3 BAS 1
 school SCH 115 ED 2 GAM 3 POD 9 NS 2
@@ -9773,7 +9765,7 @@ seashanty AIR 1
 seasidelocation BAY 1
 season AGE 4
 seat BUM 1 PEW 3 SIT 2
-seaton SAT 1
+seatedon SAT 1
 seatwithhalfmissing SE 1
 seawards OUT 1
 sec MO 1
@@ -9812,7 +9804,7 @@ seedy CD 1 ILL 2
 seek TRY 1
 seekdamage SUE 1
 seekelection RAN 1
-seekingmanandwoman BI 1
+seekmanandwoman BI 1
 seekoffice RAN 1
 seem WAS 1
 seemtobe IS 1
@@ -9824,10 +9816,10 @@ seeyou BYE 2 CU 1
 segment BIT 2
 seize GET 1
 seizure FIT 1
-selectby IN 1
+selectedby IN 1
 selenium SE 50
 self I 50 EGO 1
-selfcatering SC 50
+selfcater SC 50
 selfcontain SC 50
 selfesteem EGO 1
 selleropinion SO 20
@@ -9885,14 +9877,14 @@ sermon SER 21
 serpent BOA 1
 servant AN 1 MAN 10 MEN 1
 serve ACE 1 ON 1
+serveman GI 1
 server TER 4
+servesoldier GI 1
 servewell ACE 1
 service RAF 13 RN 2 USE 5
 serviceflier RAF 1
 serviceman GI 2 GIS 1
 servicepaymaster MOD 1
-servingman GI 1
-servingsoldier GI 1
 sestet SIX 1
 set DUO 1 GEL 20 LAY 7 LOT 1 ON 1 PUT 7 SET 1 TV 3 TVS 1
 setdown LAY 2 LOG 1
@@ -10037,8 +10029,8 @@ shoutofannoyance UGH 1
 shoutofdisapproval BOO 1
 shoutoffright EEK 1
 shoutoftriumph HA 1
-shoveldownfood ATE 1
-show ACT 1 AIR 13 GIG 1 RUN 1 ON 3 LED 1
+shoveledownfood ATE 1
+show ACT 1 AIR 13 GIG 1 RUN 1 ON 2
 showagreement NOD 1
 showapproval NOD 1
 showcomposure SED 1
@@ -10048,12 +10040,14 @@ showdisapproval BOO 4
 showembarrassment RED 2
 showfurtherdisapproval BOO 1
 showhesitation ER 1
+shown LED 1 ON 1
 shownohesitation ER 1
 shownorespect DIS 1
+showntheway LED 2
 showofconsent NOD 1
 showofgratitude TA 1
 showofhesitation ER 1
-showtheway LED 4
+showtheway LED 2
 showtranquillity SED 1
 shred CUT 1
 shrew NAG 2
@@ -10091,7 +10085,7 @@ sight SEE 1 SPY 2
 sign SGD 20 CUE 2 INK 1 LEO 6
 signal CUE 4 NOD 3
 signalagreement NOD 1
-signalcorps SC 20
+signalcorp SC 20
 signalfrequency SF 20
 signalnottogo RED 1
 signalofapproval NOD 1
@@ -10156,7 +10150,7 @@ siren TER 1
 sister SR 28 NUN 29 SIS 6 UNS 1
 sit LIE 1 SIT 1
 sitback TIS 1
-siteassociatewithvice DEN 1
+siteassociatedwithvice DEN 1
 siteforexperiment LAB 2
 sitmember AMP 1
 situate SET 1
@@ -10224,7 +10218,7 @@ smallbed COT 2
 smallbird TIT 3
 smallbite NIP 2
 smallboy ALF 1 RON 1
-smallbuilding HUT 1
+smallbuild HUT 1
 smallbusiness BUS 1
 smallcapital SC 22
 smallchild CH 1 TOT 4
@@ -10235,7 +10229,7 @@ smallcottage COT 1
 smallcreature ANT 1
 smalldog PUP 2
 smalldrink NIP 1 SIP 1
-smalldwelling COT 1 HUT 1
+smalldwell COT 1 HUT 1
 smallequine ASS 1
 smallfirm CO 1
 smallfish FRY 3
@@ -10295,8 +10289,8 @@ snookerplayeruseit CUE 1
 snookerrod CUE 1
 snookershoot POT 1
 snooze NAP 2
-snoring ZZ 2
-snoringsound ZZ 1
+snor ZZ 2
+snorsound ZZ 1
 snowyarea TIC 1
 snub CUT 2
 snuffit DIE 1
@@ -10311,7 +10305,7 @@ sob CRY 5
 sober TT 2
 sobstart SO 1
 socialcreature ANT 1
-socialgathering BEE 1
+socialgather BEE 1
 socialist SOC 20 FTY 1 RED 28
 socialite DEB 2
 socialmediumplatform ER 1
@@ -10320,9 +10314,9 @@ socialtype ANT 1
 socialworker ANT 20 BEE 2
 society S 50 SOC 51 AS 1
 societygirl DEB 8
-societyofantiquaries SA 20
+societyofantiquary SA 20
 societyofart SA 20
-societyofengineers SE 20
+societyofengineer SE 20
 societyofjesus SJ 20
 sock HIT 1
 socko POW 1
@@ -10352,7 +10346,7 @@ soldiermaterial TIN 1
 soldiermaybe ANT 1
 soldierperhaps ANT 1
 soldiersometimes TA 1
-soldierwillbetrap MEN 1
+soldierwillbetrapped MEN 1
 sole ONE 2
 solemnperson OWL 1
 solemnpromise VOW 2
@@ -10424,10 +10418,10 @@ somethingcorny EAR 2
 somethingdeceptive CON 1
 somethingdifficult RUB 1
 somethingdone ACT 1
-somethingdraw TIE 1
+somethingdrawn TIE 1
 somethingeasy NIC 1
 somethingelasticate BRA 1
-somethingelectricalcharge ION 1
+somethingelectricalcharged ION 1
 somethingfishy COD 2 IDE 1
 somethingfoodgoin POT 1
 somethingformouse MAT 1
@@ -10438,14 +10432,14 @@ somethinghairy BUN 1
 somethinginapen INK 1
 somethinglay EGG 1
 somethingmovingbetweenbank EXE 1
-somethingnormalse PAR 1
+somethingnormalseen PAR 1
 somethingonewouldtip HAT 1
 somethingperform ACT 1
 somethingpoisonous ASP 1
 somethingprecious GEM 1
 somethingrisky BET 1
 somethingroll DIE 1
-somethingseinthetrench MUD 1
+somethingseeninthetrench MUD 1
 somethingsexless IT 1
 somethingshady HUE 1
 somethingsharp PIN 2
@@ -10469,7 +10463,7 @@ somethingtoruminateon CUD 1
 somethingtosleepon COT 1
 somethingtosmoke POT 1
 somethingtowriteon PAD 1
-somethinguseforwriting PEN 1
+somethingusedforwrite PEN 1
 somethingvaluable GEM 1
 somethingverycold ICE 1
 somethingviscous TAR 1
@@ -10519,7 +10513,7 @@ sortofvalley RIA 1
 sortofwine RED 1
 soul KA 3
 sound HUM 2 SE 1
-soundannoyed BAH 1
+soundannoy BAH 1
 sounddevice MIC 1
 sounddisapprove BOO 1 TUT 1 TSK 1
 soundequipment AMP 2 MIC 1
@@ -10527,7 +10521,7 @@ soundfromcow MOO 1
 soundgoodtome MIN 1
 soundlikeacrow CAW 3
 soundlikeduck KED 1
-soundmadebyfarmanimal MOO 1
+soundmakebyfarmanimal MOO 1
 soundofbird COO 1
 soundofblow POW 1
 soundofcow MOO 1
@@ -10573,7 +10567,7 @@ sovereignty RAJ 1
 soviet RED 3
 sovietplane MIG 1
 sow ELT 1
-sozzled LIT 1
+sozzle LIT 1
 space EM 7 EN 12 GAP 5 SKY 1
 spacebetween AL 1
 spaceforprinter ENS 1
@@ -10621,8 +10615,7 @@ specificgravity SG 20
 spectacle OO 3
 speculate BET 2 USE 1
 speculation BET 5
-sped RAN 1
-speed ACE 1 ATE 1 MPH 16 REV 1
+speed RAN 1 ACE 1 ATE 1 MPH 16 REV 1
 speedcompetition ATT 1
 speedoflight C 50
 speedunit MPH 1
@@ -10639,7 +10632,7 @@ spin MAE 1 PR 9 URN 1
 spinaround ERT 1
 spinner TOP 11
 spirit ELF 3 FAY 1 GIN 21 GO 3 GOD 1 IMP 2 KA 5 PEP 1 RUM 18
-spiritleaveout ES 1
+spiritleftout ES 1
 spiritualleader MA 1
 spiritualpath ZEN 1
 spit ROW 1 GOB 2
@@ -10777,22 +10770,22 @@ stifle LAS 1
 stifleexpressionofjoy HA 1
 stigma AIN 1
 still AY 1 BUT 6 ERT 1 ET 1 PIC 2 YET 35
-stilltobecook RAW 1
-stillworking ON 1
+stilltobecooked RAW 1
+stillwork ON 1
 sting CON 2
 stinger BEE 1
-stinginginsect BEE 1
+stinginsect BEE 1
 stink BO 1 HUM 2 OFF 1
 stinker CAD 1
 stir ADO 3
 stitch SEW 5
 stitchtogether SEW 1
-stkittsandnevis SCN 20
+stkittandnevis SCN 20
 stlucia WL 50
 stock OLD 1 SET 1
+stockfabric NET 1
+stockfiller LEG 1
 stocking BAS 1
-stockingfabric NET 1
-stockingfiller LEG 1
 stoke S 50
 stoked FED 1
 stolen HOT 12
@@ -10840,7 +10833,7 @@ strikebreaker RAT 1
 striker BAT 1
 striking OUT 5
 string ROW 2 TIE 1
-stringedinstrument OUD 1
+stringeinstrument OUD 1
 strip ROB 1
 stripleadfromwood IR 1
 strive VIE 1
@@ -10864,8 +10857,8 @@ study CON 65 DEN 91 DO 2 EYE 1
 studysacredbook RE 1
 stuff AL 1 JAM 3 KIT 1 PAD 4 RAM 22
 stuffyatmosphere FUG 1
-stumpby ST 2
 stumped ST 4
+stumpedby ST 2
 stun KO 2
 stunblow KO 1
 stunnedresponse AWE 1
@@ -10877,7 +10870,7 @@ sturmabteilung SA 1
 sty PEN 1
 style ART 1 DUB 1 LAN 1 TON 1 WAY 4 ALA 1
 styleandvigour LAN 1
-styleofwriting PEN 1
+styleofwrite PEN 1
 stylish FLY 1 HIP 1 IN 11
 sub BUN 1 END 1
 subdue COW 2
@@ -10962,8 +10955,8 @@ supporter BRA 26 CUP 1 FAN 20 LEG 4 TEE 3
 supporterfor FAN 1
 supporterofafemale BRA 1
 supporteroncourse TEE 1
+supportfordrive TEE 1
 supportfordriver TEE 1
-supportfordriving TEE 1
 supportforgolfer TEE 1
 supportgroup AA 1
 supporting FOR 40 PRO 22
@@ -11022,7 +11015,7 @@ swimmer COD 3 EEL 6 RAY 2
 swindle CON 12 DO 6
 swindler CON 1
 swine HOG 5 PIG 4 RAT 1 SOD 1
-swinedwelling STY 1
+swinedwell STY 1
 swissbank UBS 1
 swissgirl IDI 1
 swissmountain ALP 1
@@ -11056,7 +11049,7 @@ tagon ADD 2
 tail CUE 1 DOG 2 END 2 NS 1
 tailor CUT 1
 taiwan RC 50
-take R 50 REC 50 DO 1 EAT 1 GET 1 NAB 1 ROB 3 WIN 1 ATE 3 GOT 2 ON 2 HAD 1 LED 1
+take R 50 REC 50 DO 1 EAT 1 GET 1 NAB 1 ROB 3 WIN 1 ON 2 ATE 2 GOT 1 HAD 1 LED 1
 takeachair SIT 1
 takeachance BET 2
 takeaction SUE 1
@@ -11084,11 +11077,12 @@ takeinfare FED 1
 takelegalaction SUE 2
 takelunch EAT 1
 takemeal ATE 1
+taken ATE 1 GOT 1
+takenonby IN 1
 takenote LOG 1 TE 1
 takenothingfrompoint UTH 1
 takenourishment FED 1
 takeoff APE 3 GO 1
-takeonby IN 1
 takepart IN 1
 takepartin DO 1
 takepill POP 1
@@ -11129,7 +11123,7 @@ tar AB 51
 tardy ATE 1
 tare T 50
 target AIM 4 END 3
-targetat FOR 1
+targetedat FOR 1
 tart PIE 3
 tartsometimes PIE 1
 task JOB 1 UTY 1
@@ -11170,7 +11164,7 @@ teaspoon TSP 2
 tech IT 1
 techgadget PAD 1
 technetium TC 20
-technicaldrawing TD 20
+technicaldraw TD 20
 technicalknockout TKO 20
 technique ART 3 WAY 1
 technologicalsubject IT 1
@@ -11240,7 +11234,7 @@ territorialdecoration TD 20
 territory TER 22
 terror AWE 1 IMP 1
 terrorist ETA 1 IS 1
-terroristpartoverlook TER 1
+terroristpartoverlooked TER 1
 tesla T 50
 test AL 1 MOT 7 OUT 1 RAL 1 TRY 26
 testament NT 2 OT 1
@@ -11252,8 +11246,8 @@ testthepatienceof TRY 1
 texanbehind ASS 1
 texas TX 51
 text SMS 3
-textingyour UR 1
 textmessage SMS 1
+textyour UR 1
 thailand T 50
 thain TIN 1
 thaitemple WAT 1
@@ -11341,7 +11335,7 @@ thefemale HER 3 SHE 2
 thefemaleprinciple YIN 1
 thefinalpart END 1
 thefinalround END 1
-thefinancialtimes US 1
+thefinancialtime US 1
 thefinish END 2
 thefirstfemale EVE 1
 thefirstlady EVE 6
@@ -11463,12 +11457,12 @@ theymakeit FF 20
 theyoung FRY 1
 theyrunfootball FA 1
 thick DIM 2 FAT 3
-thickeningagent AGO 1
+thickenagent AGO 1
 thickjuice SAP 1
 thickness PLY 1
 thinfabric ZE 1
 thing IT 1
-thingbake PIE 1
+thingbaked PIE 1
 thingdone ACT 1
 thingnotspecified IT 1
 thingthatisoflittlevalue TAT 1
@@ -11520,7 +11514,7 @@ thread RE 1
 three III 1 TRI 1
 threeconsecutiveletter CED 1 FGH 1
 threenote BAC 1
-threequarters WNE 1
+threequarter WNE 1
 threequeen ER 1
 threeseconds SSS 1
 threesister SSS 1
@@ -11546,7 +11540,8 @@ ticket TAG 1
 tide SEA 1
 tidy DO 2
 tie BOW 1
-tietheknot WED 2
+tiedtheknot WED 1
+tietheknot WED 1
 tiger CAT 1
 tigerpossible CAT 1
 tightspot JAM 1
@@ -11617,12 +11612,12 @@ tobearrange TBA 2
 tobeat CAP 1 TAN 1
 tobecome GET 1
 tobecomplete END 1
-tobefit APT 1
+tobefitting APT 1
 tobefree WE 1
 tobeginwith IN 1
 tobegiven GET 1
 tobegivento FOR 1
-tobeguide LED 1
+tobeguided LED 1
 tobeindispose AIL 1
 tobeselloverseas TED 1
 tobeshutdown END 1
@@ -11788,7 +11783,7 @@ tooblige TIE 1
 toobtain BAG 1 GET 4
 tooffer BID 1
 tool AWL 5 BIT 1 HOE 6 SAW 2
-toolforcut AXE 1
+toolforcutting AXE 1
 toolthatcut DIE 1
 toomuch OTT 66
 tooperate GO 1
@@ -11972,8 +11967,8 @@ transportofficer TO 20
 transpose TR 20
 transvestite TV 50
 trap ESH 1 GIN 7 NET 17 PIN 1
-trapbyguy MAN 1
 traphavelostfocus TH 1
+trappedbyguy MAN 1
 trash AGE 1 BIN 2 PAP 1
 trashypaper RAG 1
 trashypublication RAG 1
@@ -11981,7 +11976,7 @@ travel AGO 1 GO 38 IGO 1 PLY 1 OUT 1
 travelaimless GAD 1
 travelbyplane FLY 1
 traveller REP 15
-travellingman REP 1
+travelman REP 1
 travelsalesman REP 4
 travelthrough VIA 1
 treacherousperson RAT 1
@@ -12056,11 +12051,12 @@ turn U 20 ACT 1 GO 37 IGO 1 TRY 1 GOS 1
 turncoat RAT 2
 turndown DIM 1
 turned IT 1 OFF 1
+turnedon LIT 4
 turnedsour OFF 1
-turnon LIT 4
+turnedup PU 1
 turnout GO 1 PEN 1
 turnover TO 21
-turnup ID 1 PU 1
+turnup ID 1
 turtle IN 1
 tutor DON 1
 tux DJ 1
@@ -12072,7 +12068,7 @@ twenty ORE 1
 twerp ASS 1 GIT 1
 twice BI 1 BIS 5 TO 1
 twicecontact GET 1
-twiceleave LL 1
+twiceleft LL 1
 twig GET 1
 twinsetter ME 1
 twist YAW 1
@@ -12122,7 +12118,7 @@ twohusband HH 1
 twoindividual II 1
 twokindoffuel GAS 1
 twoking KR 1
-twolackitsnumberone AIR 1
+twolackingitsnumberone AIR 1
 twolake LL 2
 twolecturer LL 1
 twoletter XL 1 XS 1
@@ -12175,7 +12171,7 @@ typeofbean URD 1
 typeofchart PIE 1
 typeofgrass OAT 1
 typeoflight UV 1
-typeofpainting OIL 1
+typeofpaint OIL 1
 typeofpoem ODE 1
 typeofskirt RA 1
 typeofslip IOU 1
@@ -12195,7 +12191,7 @@ unabletomove SET 1
 unacceptable OFF 1 OUT 4
 unaccustom NEW 2
 unaltered RAW 1
-unashamed OUT 1
+unashame OUT 1
 unattach OFF 1
 unavailable OUT 1
 unbalanced MAD 1
@@ -12257,18 +12253,18 @@ union NUM 1 NUS 1 TU 1
 unionist U 50
 unionvow IDO 1
 unique ONE 1
-uniquesellingpoint USP 1
+uniquesellpoint USP 1
 unit AMP 1 ONE 17
 unite TIE 1
 united U 50 ONE 6 UTD 3 WED 2
-unitedarabemirates UAE 50
+unitedarabemirate UAE 50
 unitedfreechurch UF 20
 unitedkingdom UK 50
-unitednations UN 52
+unitednation UN 52
 unitedpresbyterian UP 20
 unitedpress UP 20
 unitedservice US 20
-unitedstates US 50
+unitedstate US 50
 unitofelectricalcurrent AMP 1
 unittrust UT 1
 unity ONE 1
@@ -12346,13 +12342,15 @@ uruguay ROU 50
 us FT 2 MAN 1 US 3 WE 1
 uscity LA 4 NY 1
 use DO 1 BY 1 ON 1 VIA 1
-useacopyingmachine XES 1
+useacopymachine XES 1
 useaneedle SEW 1
 used OLD 1
+usedto DID 1
 usedtobe WAS 24
 usedtohave HAD 1
 usedtomodel SAT 1
 usedtooth BIT 1
+usedup OUT 1
 useforone USE 1
 usefulhint TIP 1
 useless BUM 2 DUD 3 US 4
@@ -12361,8 +12359,7 @@ usemicrowave ZAP 1
 useofcomputer IT 1
 useofneedle JAB 1
 userinterface UI 1
-useto DID 1
-useup EAT 1 OUT 1
+useup EAT 1
 usher LED 1
 uspal BUD 1
 ussoldier GI 51
@@ -12383,7 +12380,7 @@ valuablereserve OIL 1
 valuableresource ORE 1
 valuablerock ORE 1
 value USE 3
-valuenormalexpect PAR 1
+valuenormalexpected PAR 1
 valve TAP 1
 vampireperhaps BAT 1
 vanadium V 50
@@ -12393,7 +12390,7 @@ vapour GAS 1
 variable VAR 20 X 50 Y 50 Z 50 AZ 1
 variablequantity YY 1
 variant VAR 20
-variantreading VL 20
+variantread VL 20
 variety VAR 20
 vase URN 15
 vasecontainash URN 1
@@ -12520,7 +12517,7 @@ villainy SIN 1
 vince AMI 1
 vineyard CRU 3
 vintage CRU 2 OLD 1
-vinylrecording LP 1
+vinylrecord LP 1
 viol GU 1
 violent HOT 1
 violet VI 1
@@ -12535,7 +12532,7 @@ virus BUG 3 FLU 2 HIV 2
 viscount VIS 20
 viscousstuff GOO 1
 visible YON 1
-visibleembarrass RED 8
+visibleembarrassed RED 8
 visit DO 2 SEE 4 DID 1 AT 4 IN 3
 visitrestaurant ATE 1
 visittotheatre OP 1
@@ -12568,8 +12565,8 @@ voteagainst CON 2 NAY 3 NO 1
 votefor AYE 2 YEA 2
 voteinfavour AY 1
 voteragainst NAY 1
+votesystem PR 4
 votetooffice IN 1
-votingsystem PR 4
 vow IDO 4
 vowel IOU 1
 vowtomarry IDO 1
@@ -12590,7 +12587,7 @@ wallop TAN 1
 wally ASS 2
 wander AY 1 ERR 1 GAD 2 OVE 1
 want ED 2 ILL 1 FOR 1
-wantingmother MA 1
+wantmother MA 1
 wantwork OP 1
 war NAM 1
 warm HOT 1 SUN 4
@@ -12656,7 +12653,6 @@ well ER 1 FIT 2 OH 1 OK 1 SO 8 SPA 2
 welsh W 50
 welshman DAI 6
 welshriver USK 2
-wentdown ED 1
 west W 50 MAE 9 TOW 1
 westafrica WA 20
 westcentral WC 20
@@ -12665,7 +12661,7 @@ western W 50
 westernaustralia WA 50
 westernregion WR 20
 westernsamoa WS 50
-westindies WI 50
+westindy WI 50
 westvirginia WV 50 WVA 50
 wet DRY 1
 wetbread SOP 1
@@ -12713,7 +12709,7 @@ whatyouislookfor IT 1
 whatyoumightfindoncollar TIE 1
 wheel O 50 OO 50 COG 2 CAR 10
 wheeldrive WD 20
-wheelvehicle TER 1
+wheelevehicle TER 1
 whelp CUB 1
 when AS 246 IF 1
 whenbat IN 1
@@ -12731,7 +12727,7 @@ wherepigis STY 1
 wherepiglive STY 1
 whererestcanbehave COT 1
 wheresheepmightbe PEN 1
-wheresickpersonisconfined BED 1
+wheresickpersonisconfine BED 1
 wheresurfergo URL 1
 wherethepigis STY 1
 wheretowritesolution RID 1
@@ -12761,8 +12757,8 @@ whizz ACE 1 PRO 1
 who WHO 1
 whoever ANY 1
 whole ALL 5 ONE 1 SUM 2
-wholeaf MAN 1
 wholeamount SUM 1
+wholeave MAN 1
 whomightitbe DR 1
 whop BIG 1
 whopper LIE 2
@@ -12791,9 +12787,9 @@ will LL 1
 willbrief LL 1
 willendless WIL 1
 william WM 51
+willingtogetinvolved ON 1
+willingtoparticipate ON 1
 willow BAT 1
-willtogetinvolved ON 1
-willtoparticipate ON 1
 wilt SAG 1
 wily SLY 1
 win W 50 NET 1 WIN 1 TOP 1 UP 33
@@ -12822,7 +12818,7 @@ witch BAG 1 HAG 9
 witchcraft OBI 1
 with W 50 AND 167 CON 2 CUM 3 OF 2 ON 1
 withan AN 1
-withdraw OFF 1
+withdrawn OFF 1
 witheditoroutside ED 1
 witheraway DIE 1
 withhalfmissing TH 1
@@ -12833,7 +12829,7 @@ withmarbleintact MAD 1
 without SEN 20 WO 25 X 20 EX 7 IT 1 NO 3
 withoutaday SD 20
 withoutblemish NEW 1
-withoutchange IS 1
+withoutchanging IS 1
 withoutcharge REE 1
 withoutdate SA 20
 withoutfixeddate SD 20
@@ -12864,17 +12860,17 @@ wittyperson WAG 1
 wittyremark MOT 2
 wittyword MOT 1
 wizard ACE 3 HEX 1 IN 1
-wizardsehere OZ 1
+wizardseenhere OZ 1
 wolfe TOM 1
 woman W 50 ADA 1 ALI 1 AN 1 ANN 12 DI 8 ENA 5 EVA 2 EVE 8 GAL 2 HEN 6 HER 17 IVY 1 JO 1 MAY 1 MS 1 SAL 1 SHE 26 SUE 3 UNA 1 VAL 1 VI 5
 womandetectin UNA 1
 womaninhabit NUN 1
-womanisinstitute WI 50
 womanmakefirstappearance DEB 1
 womanonly HEN 3
 womantempt EVE 1
 womanwill LL 1
 women W 50
+womeninstitute WI 50
 wonder AWE 11
 wonderful ACE 2 FAB 6
 wood ASH 27 BER 2 ELM 5 FIR 6 LOG 2 OAK 5
@@ -12896,9 +12892,9 @@ wordofrejection NO 1
 wordofreservation BUT 1
 wordofretraction NOT 1
 wordofthank TA 1
-wordofunderstanding OH 1
+wordofunderstand OH 1
 wordplay PUN 4
-wordprocessing WP 20
+wordprocess WP 20
 wordprocessor WP 50
 work OP 306 WK 24 ACT 6 DIG 1 DO 3 ERG 1 GO 24 JOB 4 OFF 1 ON 300 PLY 16 RUN 7 TOW 1 USE 1 RAN 3 ART 1 OPS 3
 workat DO 3 PLY 1
@@ -12913,11 +12909,11 @@ workhard FAG 2
 workhousefare UEL 1
 workinagallery ART 1
 workingarden HOE 1
-workingparty BEE 1
 worklaborious OIL 1
 workofpoet ODE 1
 workon DO 1 AT 2
 workout GET 1
+workparty BEE 1
 workperformbycompany REP 1
 workshop LAB 1
 worksteady PLY 1
@@ -12961,8 +12957,8 @@ writeinstrument PEN 1
 writematerial INK 3
 writeonthewall TAG 2
 writer BIC 5 INK 1 ME 6 NIB 9 PEN 121 POE 2
+writestuff INK 1
 writetip NIB 1
-writingstuff INK 1
 writtenmatter MS 1
 wrong AL 1 BAD 1 BUM 2 DOX 1 OFF 1 OUT 6 SIN 50 UP 1 ILL 1
 wrongdo SIN 3
@@ -13006,7 +13002,7 @@ younganimal CUB 4 PUP 2
 youngbear CUB 2 UB 1
 youngchap LAD 2
 youngchild TOT 4
-youngconservatives YC 20
+youngconservative YC 20
 youngcreature CUB 1
 youngdog PUP 2
 youngeel VER 1
@@ -13030,19 +13026,20 @@ youngsheep HOG 1
 youngsocialite DEB 1
 youngster BOY 5 CUB 16 LAD 9 PUP 3 SON 4 TOT 4 ADS 1 FRY 1
 youngwoman GAL 6
-younolonger YE 2
+younolong YE 2
 youonce YE 2
-your YR 64 YRS 50 THY 11
-yourandmy OUR 2
+your YR 64 THY 11
 yourcompiler ME 1
 yourholiness SV 20
 yourman HIM 1
 yourold THY 3
 yourpresentmission NG 1
 yourrelative KIN 1
+yours YRS 50
+yoursandmy OUR 2
 yoursetter IM 1 ME 4
-yourtrue IM 1 ME 47
-yourtrueis IM 1
+yourstrue IM 1 ME 47
+yourstrueis IM 1
 yourwriter ME 1
 youshouldnottalk SH 1
 youth BOY 3 ING 1 KID 1 LAD 35 SON 1 UP 1
