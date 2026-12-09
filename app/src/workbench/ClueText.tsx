@@ -1,40 +1,68 @@
 import * as Floating from "@floating-ui/react";
-import type { IndicatorMatch } from "cryptlight";
-import { useState } from "react";
+import { type IndicatorMatch, indicatorTypes } from "cryptlight";
+import { type CSSProperties, useState } from "react";
 
-/** Indicator matches for the phrase starting at some token, ending at `end`. */
-type GroupedMatches = {
+/** Below this score, a match is in the tooltip but not highlighted. */
+const MIN_SCORE = 5;
+/** At or above this score, a match is highlighted at full strength. */
+const FULL_SCORE = 60;
+/** Highlight strength of a match at `MIN_SCORE`. */
+const MIN_STRENGTH = 0.2;
+
+function strength(score: number): number {
+  if (score < MIN_SCORE) return 0;
+  const t = Math.min(1, (score - MIN_SCORE) / (FULL_SCORE - MIN_SCORE));
+  return MIN_STRENGTH + (1 - MIN_STRENGTH) * t;
+}
+
+/** Indicator matches for one phrase. */
+type Phrase = {
+  start: number;
   end: number;
-  phrase: string;
+  text: string;
   matches: IndicatorMatch[];
 };
 
-function groupMatches(
+/** Matches covering token `i`, by phrase, most likely first. */
+function phrasesAt(
   tokens: { text: string }[],
   matches: IndicatorMatch[],
-  start: number,
-): GroupedMatches[] {
-  const byEnd = new Map<number, IndicatorMatch[]>();
+  i: number,
+): Phrase[] {
+  const byPhrase = new Map<string, Phrase>();
   for (const match of matches) {
-    if (match.start !== start) continue;
-    byEnd.set(match.end, [...(byEnd.get(match.end) ?? []), match]);
-  }
-  return [...byEnd]
-    .sort(([a], [b]) => a - b)
-    .map(([end, matches]) => ({
-      end,
-      phrase: tokens
-        .slice(start, end + 1)
+    if (match.start > i || match.end < i) continue;
+    const key = `${String(match.start)}-${String(match.end)}`;
+    const phrase = byPhrase.get(key) ?? {
+      start: match.start,
+      end: match.end,
+      text: tokens
+        .slice(match.start, match.end + 1)
         .map((token) => token.text)
         .join("")
         .trim(),
-      matches: matches.sort((a, b) => b.score - a.score),
-    }));
+      matches: [],
+    };
+    phrase.matches.push(match);
+    byPhrase.set(key, phrase);
+  }
+  const phrases = [...byPhrase.values()];
+  for (const phrase of phrases)
+    phrase.matches.sort((a, b) => b.score - a.score);
+  return phrases.sort((a, b) => b.matches[0].score - a.matches[0].score);
 }
 
-function Token({ text, phrases }: { text: string; phrases: GroupedMatches[] }) {
+function Token({ text, phrases }: { text: string; phrases: Phrase[] }) {
   const trimmed = text.trimEnd();
   const hasTooltip = phrases.length > 0;
+  const highlight = Math.max(
+    0,
+    ...phrases.flatMap((phrase) =>
+      phrase.matches
+        .filter((match) => indicatorTypes[match.type].syntax !== null)
+        .map((match) => strength(match.score)),
+    ),
+  );
   const [tooltipActive, setTooltipActive] = useState(false);
   const { refs, floatingStyles, context } = Floating.useFloating({
     open: tooltipActive,
@@ -53,6 +81,7 @@ function Token({ text, phrases }: { text: string; phrases: GroupedMatches[] }) {
     <>
       <span
         className={`wb-token ${hasTooltip ? "has-tooltip" : ""}`}
+        style={{ "--strength": highlight } as CSSProperties}
         ref={(ref) => {
           refs.setReference(ref);
         }}
@@ -69,12 +98,18 @@ function Token({ text, phrases }: { text: string; phrases: GroupedMatches[] }) {
           style={floatingStyles}
           {...getFloatingProps()}
         >
-          {phrases.map(({ end, phrase, matches }) => (
-            <div key={end}>
-              <span className="wb-tooltip-phrase">{phrase}:</span>{" "}
-              {matches
-                .map((match) => `${match.type} (${String(match.score)})`)
-                .join(", ")}
+          {phrases.map(({ start, end, text, matches }) => (
+            <div key={`${String(start)}-${String(end)}`}>
+              <span className="wb-tooltip-phrase">{text}:</span>{" "}
+              {matches.map((match, i) => (
+                <span key={match.type}>
+                  {i > 0 && ", "}
+                  <code>
+                    {indicatorTypes[match.type].syntax ?? match.type}
+                  </code>{" "}
+                  {match.score}
+                </span>
+              ))}
             </div>
           ))}
         </div>
@@ -84,7 +119,10 @@ function Token({ text, phrases }: { text: string; phrases: GroupedMatches[] }) {
   );
 }
 
-/** Clue tokens, each with a tooltip of the indicators starting there. */
+/**
+ * Clue tokens, highlighted by how likely an indicator covers them, each with
+ * a tooltip of the indicators covering it.
+ */
 export function ClueText({
   tokens,
   indicators,
@@ -96,7 +134,7 @@ export function ClueText({
     <Token
       key={i}
       text={token.text}
-      phrases={groupMatches(tokens, indicators, i)}
+      phrases={phrasesAt(tokens, indicators, i)}
     />
   ));
 }
