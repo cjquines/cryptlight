@@ -32,8 +32,12 @@
   color: #888;
 }
 
-.wb-token.has-tooltip {
-  background-color: var(--yellow-subtle);
+.wb-token {
+  background-color: color-mix(
+    in srgb,
+    var(--yellow-emphasized) calc(var(--strength, 0) * 100%),
+    transparent
+  );
 }
 
 .wb-tooltip {

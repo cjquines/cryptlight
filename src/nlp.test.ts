@@ -42,4 +42,19 @@ describe("lemmatize", () => {
       lemmatize("Paddled? Put into horizontal lines").map((t) => t.text),
     ).toEqual(["Paddled? ", "Put ", "into ", "horizontal ", "lines"]);
   });
+
+  test("lemmatizes a word the same in context", () => {
+    expect(lemmatize("Pig eating young fish").map((t) => t.lemma)).toEqual([
+      "pig",
+      "eat",
+      "young",
+      "fish",
+    ]);
+  });
+
+  test("keeps one lemma per word", () => {
+    expect(lemmatize("It isn't here").map((t) => t.lemma)).not.toContainEqual(
+      expect.stringMatching(/\s/),
+    );
+  });
 });

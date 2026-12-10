@@ -1,6 +1,6 @@
 import nlp from "compromise";
 
-export function lemmatize(text: string): {
+function lemmatizeInContext(text: string): {
   text: string;
   lemma: string;
 }[] {
@@ -21,6 +21,31 @@ export function lemmatize(text: string): {
         lemma: t.root ?? t.normal,
       })) ?? [],
   );
+}
+
+const wordLemmas = new Map<string, string>();
+
+/**
+ * Lemmatize each word of `text` on its own, so a word gets the same lemma
+ * wherever it appears: in context, compromise can leave "eating" as "eating".
+ */
+export function lemmatize(text: string): {
+  text: string;
+  lemma: string;
+}[] {
+  return lemmatizeInContext(text).map(({ text, lemma }) => {
+    const word = text.trim();
+    let isolated = wordLemmas.get(word);
+    if (isolated === undefined) {
+      // a contraction can lemmatize to several terms on its own
+      const terms = lemmatizeInContext(word)
+        .map((l) => l.lemma)
+        .filter(Boolean);
+      isolated = lemma && terms.length === 1 ? terms[0]! : lemma;
+      wordLemmas.set(word, isolated);
+    }
+    return { text, lemma: isolated };
+  });
 }
 
 /**

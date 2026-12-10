@@ -1,6 +1,10 @@
 export { downloadIndicators, downloadWordsetData } from "#download";
-export { IndicatorMatcher } from "./indicators.js";
-export type { IndicatorMatch, IndicatorType } from "./indicators.js";
+export { IndicatorMatcher, indicatorTypes } from "./indicators.js";
+export type {
+  IndicatorMatch,
+  IndicatorType,
+  IndicatorTypeInfo,
+} from "./indicators.js";
 export { lemmatize } from "./nlp.js";
 export { build, planToJSON, walk } from "./node.js";
 export type { Node, NodeId, PlanData } from "./node.js";
