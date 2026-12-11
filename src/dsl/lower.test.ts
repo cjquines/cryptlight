@@ -244,12 +244,12 @@ describe("lower", () => {
 describe("warnings", () => {
   test("bare words where literals are expected", () => {
     expect(warnings("tad*")).toEqual(["bare-in-literal-position"]);
-    expect(warnings("unbroken chain.hidden")).toEqual([
+    expect(warnings("(unbroken chain).hidden")).toEqual([
       "bare-in-literal-position",
     ]);
     expect(warnings("x[0]")).toEqual(["bare-in-literal-position"]);
     expect(warnings("finish.first")).toEqual(["bare-in-literal-position"]);
-    expect(warnings("torrid news[[.heart]]")).toEqual([
+    expect(warnings("(torrid news)[[.heart]]")).toEqual([
       "bare-in-literal-position",
     ]);
   });

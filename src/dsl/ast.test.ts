@@ -148,6 +148,34 @@ describe("ast", () => {
     expect(() => toAST(q)).toThrow(DslError);
   });
 
+  test.each([
+    ["pai kia.heartless", { from: 0, to: 7 }],
+    ["pai kia?", { from: 0, to: 7 }],
+    ["pai kia*", { from: 0, to: 7 }],
+    ["torrid news[[1]]", { from: 0, to: 11 }],
+    ["x + big cat[0]", { from: 4, to: 11 }],
+    ["secondHalf:the people", { from: 11, to: 21 }],
+    ["*tad pole", { from: 1, to: 9 }],
+    ["TO KEEP UP.curtail", { from: 0, to: 10 }],
+  ])(
+    "a prefix or postfix op on a multi-word phrase needs parens: %j",
+    (q, span) => {
+      expect(() => toAST(q)).toThrow(
+        expect.objectContaining({ constructor: DslError, span }),
+      );
+    },
+  );
+
+  test.each([
+    "(pai kia).heartless",
+    '"torrid news"[[1]]',
+    "secondHalf:(the + people + present)",
+    "rice cake - heavy",
+    "x.replace(big cat, dog)",
+  ])("grouped or infix: %j", (q) => {
+    expect(() => toAST(q)).not.toThrow();
+  });
+
   test("errors carry spans", () => {
     expect(() => toAST("pets + (dogs")).toThrow(
       expect.objectContaining({ span: { from: 12, to: 12 } }),

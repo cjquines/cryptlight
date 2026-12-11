@@ -165,6 +165,32 @@ function children(node: SyntaxNode): SyntaxNode[] {
   return out;
 }
 
+/** Nodes whose operand is marked by an op before or after it, not between. */
+const unaryNodes = new Set([
+  "Postfix",
+  "Call",
+  "Slice",
+  "Map",
+  "Prefix",
+  "SigilPrefix",
+]);
+
+/**
+ * A multi-word phrase has no visible edge, so a prefix or postfix op on one
+ * must have it in parens: `(pai kia).heartless`, not `pai kia.heartless`.
+ */
+function checkGrouping(input: string, node: SyntaxNode): void {
+  const operand = exprChildren(node)[0];
+  const phrase = operand && input.slice(operand.from, operand.to);
+  if (operand?.name !== "Word" || !/\s/.test(phrase!)) {
+    return;
+  }
+  throw new DslError(`wrap ${JSON.stringify(phrase)} in parens`, {
+    from: operand.from,
+    to: operand.to,
+  });
+}
+
 function nodeToAST(input: string, node: SyntaxNode): Expr {
   const span = { from: node.from, to: node.to };
   const text = (n: SyntaxNode) => input.slice(n.from, n.to);
@@ -175,6 +201,10 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
     args,
     span,
   });
+
+  if (unaryNodes.has(node.name)) {
+    checkGrouping(input, node);
+  }
 
   switch (node.name) {
     case "Word": {
