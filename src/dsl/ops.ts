@@ -176,12 +176,6 @@ export const OPS: OpDef[] = [
       return { id, op: "rotate", shift, children: [r] };
     },
   },
-  // TODO: actually represent this in the dsl
-  {
-    name: "wordlike",
-    doc: "Keep only word-like results",
-    lower: unary("wordlike", "wordlike"),
-  },
 
   // exact positional ops
   {
