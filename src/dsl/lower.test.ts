@@ -263,6 +263,15 @@ describe("warnings", () => {
     expect(warnings("rice cake - heavy")).toEqual([]);
   });
 
+  test("literals where synonyms are expected", () => {
+    expect(warnings('"rein".homophone')).toEqual([
+      "literal-in-synonym-position",
+    ]);
+    expect(warnings("homophone:REIN")).toEqual(["literal-in-synonym-position"]);
+    expect(warnings("rain.homophone")).toEqual([]);
+    expect(warnings('"rein"? .homophone')).toEqual([]);
+  });
+
   test("a literal as the whole query", () => {
     expect(warnings('"tad"')).toEqual(["literal-at-top"]);
     expect(warnings('escort = "tad"')).toEqual(["literal-at-top"]);

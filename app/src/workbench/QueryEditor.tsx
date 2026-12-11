@@ -37,6 +37,7 @@ import { dsl, opAt } from "./language.ts";
 // TODO(CJ): write these messages.
 const WARNING_MESSAGES: Record<Warning["code"], string> = {
   "bare-in-literal-position": "bare-in-literal-position",
+  "literal-in-synonym-position": "literal-in-synonym-position",
   "literal-at-top": "literal-at-top",
 };
 

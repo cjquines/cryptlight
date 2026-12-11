@@ -22,7 +22,10 @@ export type OpDef = {
   /** Param description, used in completion details, e.g. "word", "…index". */
   params?: string;
   lower: OpLower;
-  /** How this op's receiver is usually read, if it's usually one way. */
+  /**
+   * How this op's receiver is usually read, if it's usually one way; the
+   * other reading gets a warning.
+   */
   receiver?: "literal" | "synonym";
 };
 
@@ -163,6 +166,7 @@ export const OPS: OpDef[] = [
     name: "homophone",
     doc: "Homophone",
     lower: unary("homophone", "homophone"),
+    receiver: "synonym",
   },
   {
     name: "rotate",

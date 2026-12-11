@@ -19,7 +19,10 @@ export function idSpan(id: NodeId): Span | null {
 
 export type Warning = {
   span: Span;
-  code: "bare-in-literal-position" | "literal-at-top";
+  code:
+    | "bare-in-literal-position"
+    | "literal-in-synonym-position"
+    | "literal-at-top";
 };
 
 /**
@@ -90,13 +93,14 @@ function lowerPattern(
 
 /**
  * Where an expression sits, for warnings: at the top (or a side of `=`), in a
- * position that's almost always literal, or anywhere else.
+ * position that's almost always literal or almost always a synonym (per op;
+ * see `OpDef.receiver`), or anywhere else.
  *
  * TODO: i really dislike this design. things should know which *context* they
  * appear in instead, and we should also have an *expected type* of things
  * in a given context?
  */
-type Position = "top" | "literal" | "other";
+type Position = "top" | "literal" | "synonym" | "other";
 
 function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
   const id = spanId(expr.span);
@@ -107,6 +111,9 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
       const literal = expr.caps || expr.quoted;
       if (literal && pos === "top") {
         warnings.push({ span: expr.span, code: "literal-at-top" });
+      }
+      if (literal && pos === "synonym") {
+        warnings.push({ span: expr.span, code: "literal-in-synonym-position" });
       }
       if (!literal && pos === "literal") {
         warnings.push({ span: expr.span, code: "bare-in-literal-position" });
@@ -256,11 +263,7 @@ function lowerCall(
       ? { type: "num", value: arg.value }
       : { type: "node", node: lowerExpr(arg.expr, "other", warnings) };
 
-  const loweredRecv = lowerExpr(
-    recv,
-    def.receiver === "literal" ? "literal" : "other",
-    warnings,
-  );
+  const loweredRecv = lowerExpr(recv, def.receiver ?? "other", warnings);
   const loweredArgs = args.map(loweredArg);
   try {
     return def.lower(loweredRecv, loweredArgs, id);
