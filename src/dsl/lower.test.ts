@@ -313,6 +313,9 @@ describe("query", () => {
       "SREG",
     ]);
     expect(await joined('"friend".drop(2, 5)')).toEqual(["FREN"]);
+    expect(await joined('"friend"![2, 5]')).toEqual(["FREN"]);
+    expect(await joined('![1:-1]"deviant"')).toEqual(["DT"]);
+    expect(await joined('[:2]"gems"')).toEqual(["GE"]);
     expect(await joined('"pine elm yew"[[1]]')).toEqual(["ILE"]);
     expect(await joined('"any major tycoons"[[.heart]]')).toEqual(["NJO"]);
     expect(await joined('"torrid news"[[.heart]]<')).toEqual(["WERR"]);

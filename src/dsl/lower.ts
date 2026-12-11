@@ -149,7 +149,7 @@ function lowerExpr(expr: Expr, pos: Position, warnings: Warning[]): Node {
         id,
         op: "slice",
         selections: [expr.selection],
-        mode: "keep",
+        mode: expr.mode,
         children: [go(expr.recv, "literal")],
       };
     }

@@ -130,6 +130,23 @@ describe("ast", () => {
         stop: { op: "/", left: "n", right: 2 },
       },
     });
+    expect(shape('"friend"![2, 5]')).toMatchObject({
+      type: "slice",
+      mode: "delete",
+      selection: { kind: "at", indices: [2, 5] },
+    });
+    expect(shape('[:2]"gems"')).toMatchObject({
+      type: "slice",
+      mode: "keep",
+      recv: { text: "gems" },
+      selection: { kind: "range", stop: 2 },
+    });
+    expect(shape("![0, -1]x")).toMatchObject({ mode: "delete" });
+    // Postfix binds tighter than prefix.
+    expect(shape("[0]x[1:]")).toMatchObject({
+      selection: { indices: [0] },
+      recv: { type: "slice", selection: { kind: "range", start: 1 } },
+    });
     expect(shape("x[-n]")).toMatchObject({
       selection: { indices: [{ op: "-", left: 0, right: "n" }] },
     });
@@ -156,6 +173,7 @@ describe("ast", () => {
     ["x + big cat[0]", { from: 4, to: 11 }],
     ["secondHalf:the people", { from: 11, to: 21 }],
     ["*tad pole", { from: 1, to: 9 }],
+    ["![0]big cat", { from: 4, to: 11 }],
     ["TO KEEP UP.curtail", { from: 0, to: 10 }],
   ])(
     "a prefix or postfix op on a multi-word phrase needs parens: %j",

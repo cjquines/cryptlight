@@ -62,6 +62,18 @@ describe("parser", () => {
       `Program(Map(Word, "[[", WordChain(WordStep(".", OpName), WordStep(Reverse)), "]]"))`,
     );
     parses(
+      `"friend"![2, 5]`,
+      `Program(Slice(Literal, Complement, "[", SliceBody(IndexList(IndexExpr(Number), ",", IndexExpr(Number))), "]"))`,
+    );
+    parses(
+      `[:2]"gems"`,
+      `Program(PrefixSlice("[", SliceBody(Range(":", IndexExpr(Number))), "]", Literal))`,
+    );
+    parses(
+      `![0]x`,
+      `Program(PrefixSlice(Complement, "[", SliceBody(IndexList(IndexExpr(Number))), "]", Word))`,
+    );
+    parses(
       `x[(n-1)//2:]`,
       `Program(Slice(Word, "[", SliceBody(Range(IndexExpr(IndexBinary(IndexExpr(IndexParens(IndexExpr(IndexBinary(IndexExpr(IndexName), IndexExpr(Number))))), IndexExpr(Number))), ":")), "]"))`,
     );

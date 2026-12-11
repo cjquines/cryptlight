@@ -102,8 +102,13 @@ function checkMixing(node: SyntaxNode): void {
 /** `left = right`. */
 export type Intersect = { type: "intersect"; left: Expr; right: Expr };
 
-/** `recv[selection]`. */
-export type Slice = { type: "slice"; recv: Expr; selection: Selection };
+/** `recv[selection]` keeps the selected letters; `recv![selection]` drops them. */
+export type Slice = {
+  type: "slice";
+  recv: Expr;
+  selection: Selection;
+  mode: "keep" | "delete";
+};
 
 /** `recv[[body]]`. */
 export type Each = { type: "each"; recv: Expr; body: Expr };
@@ -138,6 +143,7 @@ const exprNodes = new Set([
   "Map",
   "Prefix",
   "SigilPrefix",
+  "PrefixSlice",
   "In",
   "Around",
   "Concat",
@@ -173,6 +179,7 @@ const unaryNodes = new Set([
   "Map",
   "Prefix",
   "SigilPrefix",
+  "PrefixSlice",
 ]);
 
 /**
@@ -257,7 +264,8 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
     case "Prefix": {
       return call(exprChildren(node)[0]!, text(node.getChild("OpName")!));
     }
-    case "Slice": {
+    case "Slice":
+    case "PrefixSlice": {
       return {
         type: "slice",
         recv: nodeToAST(input, exprChildren(node)[0]!),
@@ -265,6 +273,7 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
           input,
           node.getChild("SliceBody")!.firstChild!,
         ),
+        mode: node.getChild("Complement") ? "delete" : "keep",
         span,
       };
     }
@@ -273,7 +282,7 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
       const sliceBody = node.getChild("SliceBody");
       if (sliceBody) {
         const selection = selectionToAST(input, sliceBody.firstChild!);
-        body = { type: "slice", recv: body, selection, span };
+        body = { type: "slice", recv: body, selection, mode: "keep", span };
       } else {
         for (const step of node
           .getChild("WordChain")!
