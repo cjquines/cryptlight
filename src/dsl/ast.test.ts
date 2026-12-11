@@ -100,8 +100,8 @@ describe("ast", () => {
     expect(shape("x[1::2]")).toMatchObject({
       selection: { kind: "range", start: 1, stop: null, step: 2 },
     });
-    expect(shape("x[0, -1]")).toMatchObject({
-      selection: { kind: "at", indices: [0, -1] },
+    expect(shape("x[1, -1]")).toMatchObject({
+      selection: { kind: "at", indices: [1, -1] },
     });
     expect(shape("x[[1]]")).toMatchObject({
       type: "each",
@@ -141,11 +141,11 @@ describe("ast", () => {
       recv: { text: "gems" },
       selection: { kind: "range", stop: 2 },
     });
-    expect(shape("![0, -1]x")).toMatchObject({ mode: "delete" });
+    expect(shape("![1, -1]x")).toMatchObject({ mode: "delete" });
     // Postfix binds tighter than prefix.
-    expect(shape("[0]x[1:]")).toMatchObject({
-      selection: { indices: [0] },
-      recv: { type: "slice", selection: { kind: "range", start: 1 } },
+    expect(shape("[1]x[2:]")).toMatchObject({
+      selection: { indices: [1] },
+      recv: { type: "slice", selection: { kind: "range", start: 2 } },
     });
     expect(shape("x[-n]")).toMatchObject({
       selection: { indices: [{ op: "-", left: 0, right: "n" }] },
@@ -170,10 +170,10 @@ describe("ast", () => {
     ["pai kia?", { from: 0, to: 7 }],
     ["pai kia*", { from: 0, to: 7 }],
     ["torrid news[[1]]", { from: 0, to: 11 }],
-    ["x + big cat[0]", { from: 4, to: 11 }],
+    ["x + big cat[1]", { from: 4, to: 11 }],
     ["secondHalf:the people", { from: 11, to: 21 }],
     ["*tad pole", { from: 1, to: 9 }],
-    ["![0]big cat", { from: 4, to: 11 }],
+    ["![1]big cat", { from: 4, to: 11 }],
     ["TO KEEP UP.curtail", { from: 0, to: 10 }],
   ])(
     "a prefix or postfix op on a multi-word phrase needs parens: %j",
@@ -194,6 +194,18 @@ describe("ast", () => {
     expect(() => toAST(q)).not.toThrow();
   });
 
+  test.each([
+    ["x[0]", { from: 2, to: 3 }],
+    ["x[1, 0]", { from: 5, to: 6 }],
+    ["x[0:2]", { from: 2, to: 3 }],
+    ["x[:-0]", { from: 3, to: 5 }],
+    ["[0]x", { from: 1, to: 2 }],
+  ])("indices start at 1: %j", (q, span) => {
+    expect(() => toAST(q)).toThrow(
+      expect.objectContaining({ message: "indices start at 1", span }),
+    );
+  });
+
   test("errors carry spans", () => {
     expect(() => toAST("pets + (dogs")).toThrow(
       expect.objectContaining({ span: { from: 12, to: 12 } }),
@@ -212,10 +224,10 @@ describe("ast", () => {
   });
 
   test("args", () => {
-    expect(shape("x.drop(0, 2, -1)")).toMatchObject({
+    expect(shape("x.drop(1, 2, -1)")).toMatchObject({
       op: "drop",
       args: [
-        { type: "num", value: 0 },
+        { type: "num", value: 1 },
         { type: "num", value: 2 },
         { type: "num", value: -1 },
       ],

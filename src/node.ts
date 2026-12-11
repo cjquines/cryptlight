@@ -10,7 +10,11 @@ export type IndexExpr =
   | "n"
   | { op: "+" | "-" | "*" | "/" | "//"; left: IndexExpr; right: IndexExpr };
 
-/** Letters at list of indices, or a Python-style range. */
+/**
+ * Letters at a list of 1-based indices, or an inclusive range of them;
+ * negatives count from the end, so -1 is the last letter. An index that
+ * evaluates to 0 selects nothing.
+ */
 export type Selection =
   | { kind: "at"; indices: IndexExpr[] }
   | {

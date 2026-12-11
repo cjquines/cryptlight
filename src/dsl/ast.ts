@@ -338,11 +338,19 @@ function nodeToAST(input: string, node: SyntaxNode): Expr {
 }
 
 function selectionToAST(input: string, body: SyntaxNode): Selection {
+  // Indices count from 1, so a literal 0 is a mistake, probably a 0-based one.
+  const index = (node: SyntaxNode): IndexExpr => {
+    const value = indexToAST(input, node);
+    if (value === 0) {
+      throw new DslError("indices start at 1", {
+        from: node.from,
+        to: node.to,
+      });
+    }
+    return value;
+  };
   if (body.name === "IndexList") {
-    return {
-      kind: "at",
-      indices: body.getChildren("IndexExpr").map((e) => indexToAST(input, e)),
-    };
+    return { kind: "at", indices: body.getChildren("IndexExpr").map(index) };
   }
   const slots: (IndexExpr | null)[] = [null, null, null];
   let slot = 0;
@@ -350,7 +358,7 @@ function selectionToAST(input: string, body: SyntaxNode): Selection {
     if (child.name === ":") {
       slot++;
     } else if (child.name === "IndexExpr") {
-      slots[slot] = indexToAST(input, child);
+      slots[slot] = slot < 2 ? index(child) : indexToAST(input, child);
     }
   }
   const [start, stop, step] = slots;

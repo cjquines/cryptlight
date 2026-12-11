@@ -525,7 +525,8 @@ export abstract class Wordset {
   }
 
   /**
-   * Python-style slicing by index. General case of prefix, select, evens, etc.
+   * Slicing by 1-based index, with inclusive ranges. General case of prefix,
+   * select, evens, etc.
    */
   slice(spec: SliceSpec): Wordset {
     return new IndexSlice(this, spec);
@@ -2347,14 +2348,20 @@ function evalIndex(expr: IndexExpr, n: number): number[] {
   return [...out];
 }
 
-/** Every way `selection` can pick letters from a word of length `n`. */
+/**
+ * Every way `selection` can pick letters from a word of length `n`, as
+ * 0-based positions. See `Selection` for its 1-based indices.
+ */
 function* selected(selection: Selection, n: number): Generator<Set<number>> {
+  // 1-based index to 0-based position; 0 is no position.
+  const position = (i: number) => (i > 0 ? i - 1 : i < 0 ? n + i : null);
+
   if (selection.kind === "at") {
     const options = selection.indices.map((expr) => evalIndex(expr, n));
     for (const indices of Iter.product(...options)) {
-      const normal = indices.map((i) => (i < 0 ? n + i : i));
-      if (normal.every((i) => i >= 0 && i < n)) {
-        yield new Set(normal);
+      const positions = indices.map(position);
+      if (positions.every((p) => p !== null && p >= 0 && p < n)) {
+        yield new Set(positions as number[]);
       }
     }
     return;
@@ -2362,15 +2369,18 @@ function* selected(selection: Selection, n: number): Generator<Set<number>> {
 
   const bound = (expr: IndexExpr | null, fallback: number) =>
     expr === null ? [fallback] : evalIndex(expr, n);
-  const clamp = (i: number) => Math.min(n, Math.max(0, i < 0 ? n + i : i));
-  for (const start of bound(selection.start, 0)) {
-    for (const stop of bound(selection.stop, n)) {
+  for (const start of bound(selection.start, 1)) {
+    for (const stop of bound(selection.stop, -1)) {
       for (const step of bound(selection.step, 1)) {
         if (step <= 0) {
           throw new Error(`slice step must be positive, got ${step}`);
         }
+        const [from, to] = [position(start), position(stop)];
+        if (from === null || to === null) {
+          continue;
+        }
         const run = new Set<number>();
-        for (let i = clamp(start); i < clamp(stop); i += step) {
+        for (let i = Math.max(0, from); i <= Math.min(n - 1, to); i += step) {
           run.add(i);
         }
         yield run;

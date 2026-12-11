@@ -247,7 +247,7 @@ describe("warnings", () => {
     expect(warnings("(unbroken chain).hidden")).toEqual([
       "bare-in-literal-position",
     ]);
-    expect(warnings("x[0]")).toEqual(["bare-in-literal-position"]);
+    expect(warnings("x[1]")).toEqual(["bare-in-literal-position"]);
     expect(warnings("finish.first")).toEqual(["bare-in-literal-position"]);
     expect(warnings("(torrid news)[[.heart]]")).toEqual([
       "bare-in-literal-position",
@@ -279,6 +279,8 @@ describe("warnings", () => {
   });
 
   test.each([
+    ["pets.drop(0)", { from: 0, to: 12 }],
+    ["pets.replaceAt(0, x)", { from: 0, to: 20 }],
     ["pets + dogs.nope", { from: 7, to: 16 }],
     ["pets + dogs.head(3)", { from: 7, to: 19 }],
     ["(pets + dogs)? + cats", { from: 0, to: 14 }],
@@ -312,11 +314,19 @@ describe("query", () => {
       "SMOG",
       "SREG",
     ]);
-    expect(await joined('"friend".drop(2, 5)')).toEqual(["FREN"]);
-    expect(await joined('"friend"![2, 5]')).toEqual(["FREN"]);
-    expect(await joined('![1:-1]"deviant"')).toEqual(["DT"]);
+    expect(await joined('"friend".drop(3, 6)')).toEqual(["FREN"]);
+    expect(await joined('"friend".drop(-1)')).toEqual(["FRIEN"]);
+    expect(await joined('"tsar".replaceAt(1, "b")')).toEqual(["BSAR"]);
+    expect(await joined('"friend"![3, 6]')).toEqual(["FREN"]);
+    expect(await joined('![2:-2]"deviant"')).toEqual(["DT"]);
+    expect(await joined('"deviant"[2:-2]')).toEqual(["EVIAN"]);
+    expect(await joined('"salzburg"[1, -1]')).toEqual(["SG"]);
+    expect(await joined('"agogo"[2::2]')).toEqual(["GG"]);
     expect(await joined('[:2]"gems"')).toEqual(["GE"]);
-    expect(await joined('"pine elm yew"[[1]]')).toEqual(["ILE"]);
+    expect(await joined('"pine elm yew"[[2]]')).toEqual(["ILE"]);
+    expect(await joined('"deviant".heart')).toEqual(["I"]);
+    expect(await joined('"shrieked".heart')).toEqual(["IE"]);
+    expect(await joined('"deviant".secondHalf')).toEqual(["IANT", "ANT"]);
     expect(await joined('"any major tycoons"[[.heart]]')).toEqual(["NJO"]);
     expect(await joined('"torrid news"[[.heart]]<')).toEqual(["WERR"]);
     expect(await joined('"shrieked".secondHalf<')).toEqual(["DEKE"]);

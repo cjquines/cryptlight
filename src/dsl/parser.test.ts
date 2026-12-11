@@ -50,7 +50,7 @@ describe("parser", () => {
       `Program(Slice(Literal, "[", SliceBody(Range(":", IndexExpr(Number))), "]"))`,
     );
     parses(
-      `"salzburg"[0, -1]`,
+      `"salzburg"[1, -1]`,
       `Program(Slice(Literal, "[", SliceBody(IndexList(IndexExpr(Number), ",", IndexExpr(IndexNeg(IndexExpr(Number))))), "]"))`,
     );
     parses(
@@ -70,7 +70,7 @@ describe("parser", () => {
       `Program(PrefixSlice("[", SliceBody(Range(":", IndexExpr(Number))), "]", Literal))`,
     );
     parses(
-      `![0]x`,
+      `![1]x`,
       `Program(PrefixSlice(Complement, "[", SliceBody(IndexList(IndexExpr(Number))), "]", Word))`,
     );
     parses(

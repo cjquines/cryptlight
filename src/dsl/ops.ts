@@ -70,6 +70,19 @@ function numbers(op: string, args: LoweredArg[]): number[] {
   });
 }
 
+/**
+ * DSL indices count from 1, but the `remove` and `replaceAt` nodes take 0-based
+ * positions; negatives count from the end in both.
+ */
+function positions(op: string, indices: number[]): number[] {
+  return indices.map((i) => {
+    if (i === 0) {
+      throw new Error(`${op}: indices start at 1`);
+    }
+    return i > 0 ? i - 1 : i;
+  });
+}
+
 function replaceAt(op: string, r: Node, args: LoweredArg[], id: NodeId): Node {
   if (args.length < 2) {
     throw new Error(`${op} expects indices and a replacement word`);
@@ -84,7 +97,12 @@ function replaceAt(op: string, r: Node, args: LoweredArg[], id: NodeId): Node {
     }
     return arg.value;
   });
-  return { id, op: "replaceAt", indices, children: [r, to.node] };
+  return {
+    id,
+    op: "replaceAt",
+    indices: positions(op, indices),
+    children: [r, to.node],
+  };
 }
 
 const nullary =
@@ -130,14 +148,23 @@ const range = (start: IndexExpr | null, stop: IndexExpr | null): Selection => ({
   step: null,
 });
 
-const heartStart: IndexExpr = {
-  op: "//",
-  left: { op: "-", left: "n", right: 1 },
-  right: 2,
-};
-const heart = range(heartStart, { op: "-", left: "n", right: heartStart });
+// Middle letter (odd) or two (even): 1-based (n+1)//2 to n - (n-1)//2.
+const heart = range(
+  { op: "//", left: { op: "+", left: "n", right: 1 }, right: 2 },
+  {
+    op: "-",
+    left: "n",
+    right: { op: "//", left: { op: "-", left: "n", right: 1 }, right: 2 },
+  },
+);
 
-const halfway: IndexExpr = { op: "/", left: "n", right: 2 };
+const halves = {
+  first: range(null, { op: "/", left: "n", right: 2 }),
+  second: range(
+    { op: "+", left: { op: "/", left: "n", right: 2 }, right: 1 },
+    null,
+  ),
+};
 
 /**
  * Source of truth for DSL ops. Operators (`in`, `+`, `-`, `|`, `=`), slices,
@@ -241,19 +268,19 @@ export const OPS: OpDef[] = [
   {
     name: "firstHalf",
     doc: "First half: TH_",
-    lower: slice("firstHalf", [range(null, halfway)], "keep"),
+    lower: slice("firstHalf", [halves.first], "keep"),
     receiver: "literal",
   },
   {
     name: "secondHalf",
     doc: "Second half: _IS",
-    lower: slice("secondHalf", [range(halfway, null)], "keep"),
+    lower: slice("secondHalf", [halves.second], "keep"),
     receiver: "literal",
   },
   {
     name: "half",
     doc: "First or second half: TH_ or _IS",
-    lower: slice("half", [range(null, halfway), range(halfway, null)], "keep"),
+    lower: slice("half", [halves.first, halves.second], "keep"),
     receiver: "literal",
   },
 
@@ -290,7 +317,7 @@ export const OPS: OpDef[] = [
     lower: (r, a, id) => ({
       id,
       op: "remove",
-      indices: numbers("drop", a),
+      indices: positions("drop", numbers("drop", a)),
       children: [r],
     }),
   },

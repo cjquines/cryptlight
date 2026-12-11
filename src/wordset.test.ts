@@ -415,23 +415,40 @@ describe("wordset", () => {
     const keep = (selections: Selection[]) =>
       ({ selections, mode: "keep" }) as const;
 
-    test("python-style ranges", async () => {
+    test("1-based inclusive ranges", async () => {
       expect(
         await joined(Wordset.literal("gems").slice(keep([range(null, 2)]))),
       ).toEqual(["GE"]);
       expect(
-        await joined(Wordset.literal("agogo").slice(keep([range(1, null, 2)]))),
+        await joined(Wordset.literal("agogo").slice(keep([range(2, null, 2)]))),
       ).toEqual(["GG"]);
       expect(
-        await joined(Wordset.literal("deviant").slice(keep([range(1, -1)]))),
+        await joined(Wordset.literal("deviant").slice(keep([range(2, -2)]))),
       ).toEqual(["EVIAN"]);
+      expect(
+        await joined(Wordset.literal("deviant").slice(keep([range(-3, null)]))),
+      ).toEqual(["ANT"]);
+      expect(
+        await joined(Wordset.literal("gems").slice(keep([range(-9, 9)]))),
+      ).toEqual(["GEMS"]);
+    });
+
+    test("an index of 0 selects nothing", async () => {
+      expect(
+        await joined(
+          Wordset.literal("gems").slice(keep([{ kind: "at", indices: [0] }])),
+        ),
+      ).toEqual([]);
+      expect(
+        await joined(Wordset.literal("gems").slice(keep([range(0, 2)]))),
+      ).toEqual([]);
     });
 
     test("listed indices", async () => {
       expect(
         await joined(
           Wordset.literal("salzburg").slice(
-            keep([{ kind: "at", indices: [0, -1] }]),
+            keep([{ kind: "at", indices: [1, -1] }]),
           ),
         ),
       ).toEqual(["SG"]);
@@ -459,7 +476,7 @@ describe("wordset", () => {
     test("delete mode", async () => {
       expect(
         await Wordset.literal("rebel")
-          .slice({ selections: [range(2, 3)], mode: "delete" })
+          .slice({ selections: [range(3, 3)], mode: "delete" })
           .all(),
       ).toEqual([
         expect.objectContaining({ words: ["REEL"], description: "RE(-b)EL" }),
@@ -467,7 +484,7 @@ describe("wordset", () => {
     });
 
     test("slices the whole phrase", async () => {
-      const second = keep([{ kind: "at", indices: [1] }]);
+      const second = keep([{ kind: "at", indices: [2] }]);
       expect(
         await joined(Wordset.literal("pine elm yew").slice(second)),
       ).toEqual(["I"]);
@@ -476,7 +493,7 @@ describe("wordset", () => {
 
   test("eachWord", async () => {
     const second: SliceSpec = {
-      selections: [{ kind: "at", indices: [1] }],
+      selections: [{ kind: "at", indices: [2] }],
       mode: "keep",
     };
     expect(
